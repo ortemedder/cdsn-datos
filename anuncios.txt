@@ -1,0 +1,34 @@
+# ANUNCIOS DEL ALMIRANTAZGO · salen al final del informe de la IA, uno distinto cada día
+# Se editan desde el Almirantazgo (pestaña 📢 Anuncios) o aquí mismo.
+# Formato de cada anuncio:
+#   1.ª línea      = titular
+#   ~ línea        = subtítulo (cursiva)
+#   pie: …         = pie pequeño
+#   resto          = texto (**negrita** se pone en negrita)
+# Una línea con solo --- separa un anuncio del siguiente. Las líneas con # no salen.
+
+¡CMDR! ¿TUS VUELOS NO CUENTAN?
+~ Cada salto que no llega a EDDN es un sistema que vigilamos a ciegas.
+**Instala EDMC** (Elite Dangerous Market Connector) y en **Archivo → Ajustes → EDDN** marca:
+☑ Enviar datos de estación a EDDN · ☑ Enviar datos de sistemas y escaneos a EDDN
+pie: Gratis · funciona solo mientras juegas · EDMarketConnector
+---
+¿HAS COLONIZADO UN SISTEMA?
+~ Que el Almirantazgo sepa que es tuyo.
+Díselo al almirante: tu nombre figurará como **arquitecto** y la web te avisará en **A avisar hoy** si tu sistema está en peligro.
+pie: Tu sistema, tu escudo
+---
+¿ELECCIONES? DEJA LAS ARMAS EN EL HANGAR
+~ En unas elecciones, disparar no suma.
+Cuentan las **misiones** para CDSN, el **comercio con beneficio** y los **datos de exploración** vendidos en estaciones de CDSN.
+pie: Votar también es combatir
+---
+UN SISTEMA CON DATOS VIEJOS ES UN SISTEMA CIEGO
+~ ¿Ves ⏳ junto a un sistema? Te necesita.
+Basta con **saltar y atracar** con EDMC encendido: el dato se renueva y el próximo parte acertará más.
+pie: Un salto, un dato
+---
+LA CRÓNICA SE ESCRIBE CON VOSOTROS
+~ ¿Una gesta, un ascenso, una victoria?
+Cuéntasela al almirante y saldrá en los **comunicados del Almirantazgo**, con su sello.
+pie: Veritas est vita

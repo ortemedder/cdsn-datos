@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.5"
+VER = "c1.6"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -379,7 +379,10 @@ def preparar(F, H, A, tope):
             partes[k] = partes[k][:len(partes[k]) * 3 // 4] + [f"... (recortado por tamaño)"]
             texto = montar(partes)
     foto = {n: [round(s_.get("inf") or 0, 2), round((s_.get("inf") or 0) - (s_.get("segunda_inf") or 0), 2)] for n, s_ in sis.items()}
-    return texto, {"al_dia": len(al_dia), "ctrl": len(ctrl), "tick": tg, "car": len(texto), "oblig": OB, "critico": bool(OB),
+    # c1.6: orden de los puntos del parte (lo hace el código al recibirlo): 0 = se puede perder hoy, luego el grupo
+    orden = {n: (0 if (ALx.get(n) or {}).get("critico") else grupo(n)) for n in sis}
+    orden = {n: r for n, r in orden.items() if r < 99}
+    return texto, {"al_dia": len(al_dia), "ctrl": len(ctrl), "tick": tg, "car": len(texto), "oblig": OB, "critico": bool(OB), "orden": orden,
                    "foto": foto,
                    "tokens_aprox": int(len(texto) / 3.2), "nombres": list(S.d),
                    "dic_s": [n for n, _ in sorted(S.d.items(), key=lambda t: t[1])],
@@ -610,6 +613,23 @@ def numeracion(C, fecha):
     return d.year + 1286 - 3311, (d - datetime.strptime(ini, "%Y-%m-%d")).days + 1
 
 
+def ordena_puntos(p, orden):
+    """c1.6: puntos del parte en el orden de siempre: primero lo que se puede perder hoy (0), luego imprescindibles nivel 1,
+    nivel 2, sistemas de CMDRs de CDSN (20), históricos (50) y el resto (99). Sin tokens: lo hace el código."""
+    P = p.get("puntos") or []
+    if len(P) < 2 or not orden:
+        return
+    low = {n.lower(): r for n, r in orden.items()}
+    def rango(x):   # sistemas del punto: los enlaces [[X]] y el sistema con que empieza el título («Burr: …»)
+        t = json.dumps(x, ensure_ascii=False)
+        L = [n.lower() for n in re.findall(r"\[\[(.+?)\]\]", t)]
+        t0 = str((x.get("titulo") if isinstance(x, dict) else x) or "").split(":")[0].strip().lower()
+        if t0:
+            L += [n for n in low if n == t0 or n.startswith(t0 + " ")]
+        return min([low.get(n, 99) for n in L] or [99])
+    p["puntos"] = [x for _, _, x in sorted((rango(x), i, x) for i, x in enumerate(P))]
+
+
 def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
     C = lee("cronica_ia.json", {"ver": VER, "partes": []})
     inf = est.get("info") or info_ahora or {"tick": 0, "al_dia": None, "ctrl": None}
@@ -636,6 +656,7 @@ def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
             if falta:
                 p["hacer"] = falta + H
                 p["anadidas"] = len(falta)
+            ordena_puntos(p, est.get("orden") or {})
         if mot:
             p.update({"roto": True, "motivo": mot, "bruto": txt[:1500]})
             est["roto"] = True    # c1.4: un parte roto no cuenta para la regla de 8 h (se puede mandar el siguiente)
@@ -753,6 +774,7 @@ def main():
            "dic_s": info["dic_s"], "dic_f": info["dic_f"], "oblig": info.get("oblig") or [],
            "edicion": ed, "tick_parte": info.get("ult_tick") or 0 if libre else info["tick"],
            "foto": info.get("foto") or {},
+           "orden": info.get("orden") or {},
            "ult_normal": info.get("ult_normal") or 0 if libre else int(time.time()),
            "especial": {"cuenta": cuenta, "nota": nota} if ed == "ESP" else None,
            "ult_normal_prev": info.get("ult_normal") or 0,

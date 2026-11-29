@@ -15,7 +15,7 @@ pie: Gratis · funciona solo mientras juegas · EDMarketConnector
 ---
 ¿HAS COLONIZADO UN SISTEMA?
 ~ Que el Almirantazgo sepa que es tuyo.
-Díselo al almirante: tu nombre figurará como **arquitecto** y la web te avisará en **A avisar hoy** si tu sistema está en peligro.
+Díselo al almirante: tu nombre figurará como **arquitecto** y la web te avisará en **Llamada a Filas** si tu sistema está en peligro.
 pie: Tu sistema, tu escudo
 ---
 ¿ELECCIONES? DEJA LAS ARMAS EN EL HANGAR

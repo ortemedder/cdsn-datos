@@ -18,4 +18,4 @@ fecha: 2026-11-29
 icono: 📖
 titulo: ¿QUE HA VENDIDO?
 quien: CERO PATATERO
-Se rumorea que nuestro CMDR vendió su ANACONDA MKII totalmente ingenierizada, las prisas no son buenas
+Se rumorea que nuestro vendió su ANACONDA MKII totalmente ingenierizada, las prisas no son buenas

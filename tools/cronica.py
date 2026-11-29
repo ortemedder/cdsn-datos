@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.7"
+VER = "c1.8"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -173,8 +173,9 @@ def preparar(F, H, A, tope):
            "✉": "misiones, comercio con beneficio y datos de exploración en estaciones de CDSN (sin violencia)"}
     OB = []
     for n, x in ALx.items():
-        if n in sis and x["critico"]:
-            if x["tit"].startswith("HUECO"):
+        # c1.8: también es obligatoria toda alerta grave en un bastión (nivel 1 o 2), no solo lo que se puede perder hoy
+        if n in sis and (x["critico"] or (x["niv"] == 2 and x.get("imp") in (1, 2))):
+            if x["tit"].startswith("HUECO") or x["tit"] == "EXPANSIÓN ENEMIGA":
                 acc = "mantener la influencia de CDSN alta para que la facción que entre lo haga lo más baja posible"
             elif x["ico"] in ACC:
                 acc = ACC[x["ico"]]

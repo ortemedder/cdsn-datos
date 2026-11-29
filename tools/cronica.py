@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.8"
+VER = "c1.9"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -75,6 +75,14 @@ class Dic:
 
     def lista(self):
         return "\n".join(f"{self.p}{i} = {n}" for n, i in sorted(self.d.items(), key=lambda t: t[1]))
+
+
+def tick_sig(F, tg):
+    """c1.9: el mismo próximo tick que la web y el Almirantazgo (escucha v12.7: tick_prox); si no, el de la galaxia + 24 h."""
+    p, ahora = F.get("tick_prox") or (tg + 86400 if tg else 0), time.time()
+    while p and p < ahora - 1800:
+        p += 86400
+    return p or tg + 86400
 
 
 def preparar(F, H, A, tope):
@@ -364,7 +372,7 @@ def preparar(F, H, A, tope):
     def montar(p):
         cab = (f"DATOS DE CABALLEROS DE SION (CDSN) · generados {hoy:%d/%m/%Y %H:%M} (hora de España)\n"
                f"Último tick global: {datetime.fromtimestamp(tg, MAD):%d/%m %H:%M} · siguiente tick hacia "
-               f"{datetime.fromtimestamp(tg + 86400, MAD):%d/%m %H:%M}\n"
+               f"{datetime.fromtimestamp(tick_sig(F, tg), MAD):%d/%m %H:%M}\n"
                f"Sistemas controlados por CDSN: {len(ctrl)}. De ellos, con dato nuevo recibido después del último tick: {len(al_dia)} "
                f"(los demás aún no los ha visitado nadie que suba datos; su información es de antes del tick)\n")
         cuerpo = "\n\n".join(f"== {k} ==\n" + "\n".join(v) for k, v in p.items())

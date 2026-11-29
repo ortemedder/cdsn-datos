@@ -8,7 +8,7 @@
 import json, os, re, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
-VER = "a1.2"
+VER = "a1.3"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAC = "Caballeros de Sion"
 DIAS_CONF = 7
@@ -89,6 +89,8 @@ def cargar_ops():
     """a1.2: operaciones.txt -> {sistema_en_minúsculas: {"sys","txt","hasta"}} solo las que siguen vigentes.
     Formato: Sistema = qué hacemos · hasta DD/MM[/AAAA]. Sin fecha: 7 días desde el cambio del archivo."""
     out = {}
+    if (lee("ajustes.json", {}) or {}).get("operaciones") is False:   # a1.3: interruptor general del Almirantazgo
+        return out
     try:
         mt = os.path.getmtime(ruta("operaciones.txt"))
         L = open(ruta("operaciones.txt"), encoding="utf-8").read().splitlines()
@@ -96,7 +98,7 @@ def cargar_ops():
         return out
     hoy = datetime.now(timezone.utc)
     for l in L:
-        if "=" not in l or l.lstrip().startswith("#"):
+        if "=" not in l or l.lstrip().startswith("#") or l.lstrip().lower().startswith("[off]"):   # a1.3: [off] = apagada
             continue
         a, b = [x.strip() for x in l.split("=", 1)]
         if not a or not b:

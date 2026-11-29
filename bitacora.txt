@@ -4,6 +4,7 @@
 # Formato de cada entrada (empieza con ---):
 #   fecha: AAAA-MM-DD     icono: 🏆     titulo: …     sistema: …     quien: …     id: … (solo las automáticas)
 #   y debajo, el texto.
+# Una línea [off] justo debajo de --- = entrada apagada (se guarda, pero no sale).
 # Las líneas «# descartada: id» son propuestas que el almirante no quiere (no se vuelven a proponer).
 # descartada: trafico-Tucanae Sector RU-O b6-3-2026-10-12
 # descartada: trafico-Yin Sector XJ-A c21-2026-10-23

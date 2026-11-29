@@ -5,3 +5,16 @@
 #   fecha: AAAA-MM-DD     icono: 🏆     titulo: …     sistema: …     quien: …     id: … (solo las automáticas)
 #   y debajo, el texto.
 # Las líneas «# descartada: id» son propuestas que el almirante no quiere (no se vuelven a proponer).
+# descartada: trafico-Tucanae Sector RU-O b6-3-2026-10-12
+# descartada: trafico-Yin Sector XJ-A c21-2026-10-23
+# descartada: trafico-Trianguli Sector SU-O a6-1-2026-11-02
+# descartada: trafico-Hyades Sector SU-N b7-5-2026-11-10
+# descartada: trafico-Hyades Sector SU-N b7-0-2026-11-23
+# descartada: trafico-HIP 107328-2026-11-25
+
+---
+fecha: 2026-11-29
+icono: 📖
+titulo: ¿QUE HA VENDIDO?
+quien: CERO PATATERO
+Se rumorea que nuestro CMDR vendió su ANACONDA MKII totalmente ingenierizada, las prisas no son buenas

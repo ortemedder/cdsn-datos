@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.6"
+VER = "c1.7"
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -93,7 +93,7 @@ def preparar(F, H, A, tope):
         return sum(v for k, v in tr.items() if k >= (hoy - timedelta(days=dias)).strftime("%Y-%m-%d"))
 
     partes = {}
-    # --- imprescindibles (imprescindibles.txt, a mano) e historicos (heredados de arquitectos.txt) ---
+    # --- bastiones (imprescindibles.txt, a mano) e historicos (heredados de arquitectos.txt) ---
     niv, n_act = {}, 1
     try:
         with open(ruta("imprescindibles.txt"), encoding="utf-8") as f:
@@ -120,8 +120,8 @@ def preparar(F, H, A, tope):
         if ns:
             Li.append(f"nivel {v}: " + ", ".join(ns))
     Li.append("históricos (anteriores a la colonización): " + (", ".join(S(n) for n in sis if n.lower() in her) or "-"))
-    partes["SISTEMAS IMPRESCINDIBLES (los elige el almirante; nivel 1 = los más importantes) E HISTÓRICOS"] = Li
-    # huecos: otra faccion en retirada en un historico o imprescindible -> puede entrar una faccion de fuera
+    partes["BASTIONES (los elige el almirante; nivel 1 = los más importantes) E HISTÓRICOS"] = Li
+    # huecos: otra faccion en retirada en un historico o bastión -> puede entrar una faccion de fuera
     amz = {}
     for desde, v in (F.get("vecinos") or {}).items():
         for e in v.get("exp") or []:
@@ -139,7 +139,7 @@ def preparar(F, H, A, tope):
             Lh.append(f"{S(n)}: se retira {', '.join(FA(r) for r in ret)} · {len(E)} facciones en expansión pueden llegar"
                       + (f" (la más cercana {FA(E[0][0])} a {E[0][1]:.1f} al)" if E else ""))
     if Lh:
-        partes["HUECOS EN HISTÓRICOS/IMPRESCINDIBLES (otra facción se retira: puede entrar una de fuera y quitarnos influencia)"] = Lh
+        partes["HUECOS EN HISTÓRICOS/BASTIONES (otra facción se retira: puede entrar una de fuera y quitarnos influencia)"] = Lh
     # sistemas de CMDRs de CDSN: el arquitecto es miembro (miembros.txt de cdsn-web); el arquitecto no cambia nunca
     miem = {}
     try:
@@ -162,7 +162,7 @@ def preparar(F, H, A, tope):
     Lc = [f"{S(n)}: {cmdr[n.lower()]}" for n in sis if n.lower() in cmdr]
     if Lc:
         partes["SISTEMAS DE CMDRS DE CDSN (su arquitecto es del escuadrón: si su sistema está en peligro, «avisar a» ese CMDR)"] = Lc
-    # grupos de prioridad: 1 imprescindibles nivel 1, 2 nivel 2..., 20 CMDRs de CDSN, 50 historicos, 99 resto
+    # grupos de prioridad: 1 bastiones nivel 1, 2 nivel 2..., 20 CMDRs de CDSN, 50 historicos, 99 resto
     def grupo(n):
         return niv.get(n.lower()) or (20 if n.lower() in cmdr else 50 if n.lower() in her else 99)
     # tareas obligatorias: lo que se puede perder hoy, con las MISMAS alertas que la web (tools/alertas.py, a1.0)
@@ -428,7 +428,7 @@ nunca las presentes como un ataque ni como un peligro; explícalas como lo que s
 «Por orden del Almirante: …». Sigue las demás reglas igual (cifras y nombres solo de los datos).
 - Si es el SITREP FLASH (parte extraordinario): céntrate SOLO en la SITUACIÓN FLASH que lo ha provocado; titular sobre eso, \
 entradilla de 2 frases, 1 a 3 puntos y como mucho 3 tareas en «hacer». Nada de repasar el resto de sistemas.
-- Los sistemas IMPRESCINDIBLES (sobre todo los de nivel 1) son los que el almirante no quiere perder: cualquier peligro en ellos \
+- Los BASTIONES (sobre todo los de nivel 1) son los sistemas que el almirante no quiere perder: cualquier peligro en ellos \
 va antes que el resto, aunque sea pequeño, y dilo. Los HISTÓRICOS también pesan más que un sistema cualquiera. Si en uno de ellos \
 otra facción se retira (HUECOS), avisa del riesgo de que entre una facción de fuera, sobre todo si hay expansiones cerca.
 
@@ -436,7 +436,7 @@ Responde SOLO con un objeto JSON válido, sin texto antes ni después, con esta 
 {{"titular": "frase corta", "entradilla": "2-3 frases con lo esencial del día",
  "puntos": [{{"titulo": "...", "texto": "..."}}],      (3 a 5 puntos clave)
  "hacer": ["[[Sistema]] · qué hacer · por qué", "..."], (máximo 5; primero las TAREAS OBLIGATORIAS en su orden; luego por \
-grupos: imprescindibles nivel 1, nivel 2, sistemas de CMDRs de CDSN, históricos y el resto; nada de «revisar» o «visitar»: di \
+grupos: bastiones nivel 1, nivel 2, sistemas de CMDRs de CDSN, históricos y el resto; nada de «revisar» o «visitar»: di \
 la actividad concreta (combate, misiones, comercio, exploración); si el sistema es de un CMDR de CDSN, añade «avisar a NOMBRE»)
  "oportunidad": "una oportunidad para crecer o ayudar a CDSN",
  "riesgo": "bajo" | "medio" | "alto"}}"""
@@ -462,7 +462,7 @@ def api(metodo, camino, cuerpo=None, url=None):
 
 def params(modelo, texto, cfg, critico=True, edicion="PM"):
     nombre = {"AM": "SITREP AM, el parte matutino", "ESP": "SITREP ESPECIAL, un parte pedido a mano por el almirante", "FLASH": "SITREP FLASH, un parte extraordinario fuera de hora porque ha \
-pasado algo muy grave en un sistema imprescindible"}.get(edicion, "SITREP PM, el parte vespertino")
+pasado algo muy grave en un bastión"}.get(edicion, "SITREP PM, el parte vespertino")
     sal = cfg.get("flash_salida", 12000) if edicion == "FLASH" else cfg.get("max_salida", 12000)
     if edicion == "FLASH":
         critico = True
@@ -500,7 +500,7 @@ def hora_hoy(ahora, hhmm):
 
 def flash(cfg, info, ahora):
     """c1.3: SITREP FLASH. Sale si: han pasado >= flash_horas (10) desde el último parte; en alertas.json hay un FLASH
-    (alerta crítica en un imprescindible, dato fresco, sin operación propia) activo desde hace >= flash_confirma (60) min;
+    (alerta crítica en un bastión, dato fresco, sin operación propia) activo desde hace >= flash_confirma (60) min;
     no estaba ya en el parte anterior; no ha salido otro FLASH hoy; y el PM no toca en menos de 4 h."""
     if not cfg.get("flash", True):
         return ""
@@ -614,7 +614,7 @@ def numeracion(C, fecha):
 
 
 def ordena_puntos(p, orden):
-    """c1.6: puntos del parte en el orden de siempre: primero lo que se puede perder hoy (0), luego imprescindibles nivel 1,
+    """c1.6: puntos del parte en el orden de siempre: primero lo que se puede perder hoy (0), luego bastiones nivel 1,
     nivel 2, sistemas de CMDRs de CDSN (20), históricos (50) y el resto (99). Sin tokens: lo hace el código."""
     P = p.get("puntos") or []
     if len(P) < 2 or not orden:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # alertas.py a1.2 - Calcula UNA sola vez las alertas de cada sistema de CDSN y las guarda en alertas.json.
-# Mismas reglas que tenía la web (app.js v1.43: alerta0, alerta, hueco, imprescindibles, CMDRs de CDSN), para que
+# Mismas reglas que tenía la web (app.js v1.43: alerta0, alerta, hueco, bastiones, CMDRs de CDSN), para que
 # la web, el radar y el parte de la IA lean las mismas alertas. Lo lanza GitHub Actions cada vez que el escucha sube
 # faccion.json (.github/workflows/alertas.yml).
 #   python3 tools/alertas.py          -> escribe alertas.json
@@ -8,7 +8,7 @@
 import json, os, re, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
-VER = "a1.3"
+VER = "a1.4"
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAC = "Caballeros de Sion"
 DIAS_CONF = 7
@@ -53,7 +53,7 @@ def mes(n):
     return MIN_ES.get(n, n)
 
 
-# ---------- listas a mano: imprescindibles, arquitectos, miembros ----------
+# ---------- listas a mano: bastiones, arquitectos, miembros ----------
 def cargar_listas():
     niv, n_act = {}, 1
     try:
@@ -326,7 +326,7 @@ def hueco(s, niv, es_hist, AMZ):
         if e["n"] not in vistos:
             vistos.add(e["n"])
             E.append(e)
-    tipo = "IMPRESCINDIBLE" if niv.get(n.lower()) else "HISTÓRICO"
+    tipo = "BASTIÓN" if niv.get(n.lower()) else "HISTÓRICO"
     txt = ", ".join(f"{x['n']} se retira ({c1(x.get('inf'))} %)" for x in V) + " · " + (
         f"{len(E)} facci{'ón en expansión puede' if len(E) == 1 else 'ones en expansión pueden'} llegar, la más cercana {E[0]['n']} a {c1(E[0]['ly'])} al"
         if E else "ninguna expansión enemiga cerca, por ahora")
@@ -393,23 +393,23 @@ def alerta(s, ctx):
         if a[0] == 2:
             return a
         if inf and 0 < inf < 10:
-            return [2, "PRESENCIA EN PELIGRO", f"{c1(inf)} % (por debajo del 10 %) · ◇ imprescindible", "gr"]
+            return [2, "PRESENCIA EN PELIGRO", f"{c1(inf)} % (por debajo del 10 %) · ◇ bastión", "gr"]
         if prev is not None and prev - inf >= 1.5:
-            return [2, "BAJADA", f"{c1(inf - prev)} desde ayer · ◇ imprescindible", "gr"]
+            return [2, "BAJADA", f"{c1(inf - prev)} desde ayer · ◇ bastión", "gr"]
         if a[1] in ("EXPANSIÓN ENEMIGA", "BAJADA", "ACTIVIDAD INUSUAL"):
-            return [2, a[1], a[2] + " · ◇ imprescindible", "gr"] + a[4:7]
+            return [2, a[1], a[2] + " · ◇ bastión", "gr"] + a[4:7]
         return a
     if nv != 1:
         return a
     if a[0] == 1 and a[1] in ("BAJADA", "ACTIVIDAD INUSUAL", "PROBABLE POWERPLAY"):
-        return [2, a[1], a[2] + " · ◆ imprescindible", "gr"] + a[4:7]
+        return [2, a[1], a[2] + " · ◆ bastión", "gr"] + a[4:7]
     if a[0]:
         return a
     vent = inf - (s.get("segunda_inf") or 0)
     if s.get("ctrl") and vent < 10:
-        return [2, "VENTAJA BAJA", f"solo {c1(vent)} sobre {s.get('segunda')} · ◆ imprescindible", "gr"]
+        return [2, "VENTAJA BAJA", f"solo {c1(vent)} sobre {s.get('segunda')} · ◆ bastión", "gr"]
     if prev is not None and prev - inf >= 1.5:
-        return [2, "BAJADA", f"{c1(inf - prev)} desde ayer · ◆ imprescindible", "gr"]
+        return [2, "BAJADA", f"{c1(inf - prev)} desde ayer · ◆ bastión", "gr"]
     return a
 
 
@@ -473,7 +473,7 @@ def main():
     if nn:
         print(f"{nn} sistemas nuevos de CDSN")
     out = calcula(F, lee("anarquicos.json", {}) or {})
-    # a1.2: FLASH = alerta crítica en un imprescindible (nivel 1 o 2) con dato fresco (<6 h) y sin operación propia.
+    # a1.2: FLASH = alerta crítica en un bastión (nivel 1 o 2) con dato fresco (<6 h) y sin operación propia.
     # "desde" se guarda entre pasadas: el parte FLASH de la IA solo sale si sigue activo 1 h después (cronica.py).
     prev = (lee("alertas.json", {}) or {}).get("flash") or {}
     S = F.get("sistemas") or {}

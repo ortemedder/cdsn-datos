@@ -1,0 +1,7 @@
+# BITÁCORA DE CDSN · anécdotas y efemérides del escuadrón (salen en La Crónica, sección 📖 Bitácora)
+# Se edita desde el Almirantazgo (pestaña 📖 Bitácora): ahí aparecen las propuestas automáticas
+# (récords, victorias, sistemas nuevos) para aprobarlas o descartarlas, y se escriben anécdotas nuevas.
+# Formato de cada entrada (empieza con ---):
+#   fecha: AAAA-MM-DD     icono: 🏆     titulo: …     sistema: …     quien: …     id: … (solo las automáticas)
+#   y debajo, el texto.
+# Las líneas «# descartada: id» son propuestas que el almirante no quiere (no se vuelven a proponer).

@@ -1,0 +1,9 @@
+{
+  "_ayuda": "Interruptores generales de la web (se cambian desde el Almirantazgo, pestaña ⚙ Ajustes). true = encendido, false = apagado. El SITREP FLASH automático está en cronica_config.json (flash).",
+  "anuncios": true,
+  "bitacora": true,
+  "llamada": true,
+  "comunicados": true,
+  "operaciones": true,
+  "nueva_version": true
+}

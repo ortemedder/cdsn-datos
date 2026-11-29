@@ -6,6 +6,7 @@
 #   pie: …         = pie pequeño
 #   resto          = texto (**negrita** se pone en negrita)
 # Una línea con solo --- separa un anuncio del siguiente. Las líneas con # no salen.
+# Una línea [off] dentro de un anuncio = apagado (se guarda, pero no sale).
 
 ¡CMDR! ¿TUS VUELOS NO CUENTAN?
 ~ Cada salto que no llega a EDDN es un sistema que vigilamos a ciegas.

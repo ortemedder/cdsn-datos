@@ -5,6 +5,7 @@
 # Una línea por operación:   Sistema = qué estamos haciendo · hasta DD/MM
 #   - "hasta" es opcional (sin fecha dura 7 días desde que se escribe; mejor ponerla).
 #   - Al pasar la fecha, la operación se ignora sola (puedes borrar la línea cuando quieras).
+#   - [off] al principio de la línea = apagada (se guarda, pero no se aplica).
 #   - Mientras dure: la web pone 🛡 OPERACIÓN PROPIA en lugar de bajada / posible ataque / hueco,
 #     no salta el parte FLASH por ese sistema, y la IA lo explica en el parte.
 #

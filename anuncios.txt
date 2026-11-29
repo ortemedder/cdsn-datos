@@ -32,3 +32,9 @@ LA CRÓNICA SE ESCRIBE CON VOSOTROS
 ~ ¿Una gesta, un ascenso, una victoria?
 Cuéntasela al almirante y saldrá en los **comunicados del Almirantazgo**, con su sello.
 pie: Veritas est vita
+---
+¿Te cuentan que KERWIN a terminado la Vulture?
+~ ¡Es un un gran bulo, es falso!
+Hay que terminar con esas mentiras que empañan nuestra convivencia, ignóralo, la Vulture sigue en en taller.
+pie: Veritas est vita
+---

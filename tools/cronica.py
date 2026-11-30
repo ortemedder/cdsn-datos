@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.14"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.15"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -376,6 +376,17 @@ def preparar(F, H, A, tope):
         if n in sis:
             L.append(f"{S(n)}: overlaps cerca " + ", ".join(f"{o[1]} en {S(o[0])} a {o[2]}ly" for o in l[:3]))
     partes["MINERÍA (anillos, hotspots, compras, overlaps)"] = L or ["sin datos"]
+    # c1.15: puntos de minería (overlaps) DENTRO de nuestros sistemas, destacados
+    OV = {(x.get("sys"), x.get("m")): x for x in ((A or {}).get("overlaps") or [])}
+    est_min = []
+    for n, l in ((A or {}).get("ovl_cerca") or {}).items():
+        for o in l:
+            if n in sis and o[0] == n and o[2] < 0.5:
+                x = OV.get((o[0], o[1])) or {}
+                est_min.append(f"[[{n}]]: {MINER.get(o[1].lower().replace(' ', '').replace('ltd', 'lowtemperaturediamond'), o[1])} en el anillo {x.get('anillo', '?').replace(' ring ', ' ')}"
+                               + (f" · {x['nota']}" if x.get("nota") else " · solape de hotspots"))
+    if est_min:
+        partes["⭐ PUNTOS DE MINERÍA EN NUESTROS SISTEMAS (solapes de hotspots: lo mejor para minar)"] = est_min
     # --- anarquías ---
     L = []
     for n, a in sorted(((A or {}).get("anarquicos") or {}).items(), key=lambda t: t[1].get("min", 99)):
@@ -503,6 +514,8 @@ nunca las presentes como un ataque ni como un peligro; explícalas como lo que s
 «Por orden del Almirante: …». Sigue las demás reglas igual (cifras y nombres solo de los datos).
 - Si es el SITREP FLASH (parte extraordinario): céntrate SOLO en la SITUACIÓN FLASH que lo ha provocado; titular sobre eso, \
 entradilla de 2 frases, 1 a 3 puntos y como mucho 3 tareas en «hacer». Nada de repasar el resto de sistemas.
+- Si mencionas un sistema que tiene un ⭐ PUNTO DE MINERÍA, o hay que subir influencia en él, recomienda minar allí (mineral y \
+anillo) y vender lo minado en una estación de CDSN: cuenta entero como beneficio y sube nuestra influencia.
 - Si una tarea es de comercio o minería en un bastión y hay RUTAS COMERCIALES o MINERALES para él en los datos, di la \
 ruta concreta (qué comprar, dónde y cuánto se gana por tonelada) en vez de «comercio con beneficio»; si el precio tiene más \
 de 7 días, dilo.

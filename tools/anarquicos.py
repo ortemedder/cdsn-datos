@@ -111,6 +111,8 @@ def main():
             if l.strip() and not l.startswith("#"):
                 c = [x.strip() for x in l.split("|")] + ["", "", "", ""]
                 ovl.append({"m": c[0], "sys": c[1], "anillo": c[2], "quien": c[3], "pos": pos_antes.get(c[1])})
+                if c[4]:
+                    ovl[-1]["nota"] = c[4]                 # v1.2: nota opcional (quinta columna)
     except FileNotFoundError:
         pass
     conocidas = {n: s.get("pos") for n, s in fac.get("sistemas", {}).items() if s.get("pos")}

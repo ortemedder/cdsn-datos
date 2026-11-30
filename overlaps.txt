@@ -1,4 +1,4 @@
-# Overlaps de hotspots (edtools.cc Miner's Tool, CMDR VicTic) - mineral | sistema | anillo | quien lo encontro
+# Overlaps de hotspots (edtools.cc Miner's Tool, CMDR VicTic) - mineral | sistema | anillo | quien lo encontro | nota (opcional, la lee la IA)
 Platinum | Omicron Capricorni B | B1 ring A | CMDR Nexdemise
 Platinum | Col 285 Sector KM-V d2-106 | 5 ring A | CMDR Churly
 Platinum | HIP 59425 | 2 ring A | CMDR Nexdemise
@@ -19,7 +19,7 @@ Platinum | Parrot's Head Sector EL-Y d83 | 1 ring A triple | CMDR Nexdemise
 Platinum | Eol Prou SS-T d3-1762 | 1A | CMDR Tharrn
 Platinum | Eol Prou IW-W e1-291 | 8A | CMDR Fuchsov
 Painite | GCRV 1568 | AB1 ring A | /u/red_yvonne
-Painite | Hyades Sector DB-X d1-112 | 2 ring A | /u/xomm
+Painite | Hyades Sector DB-X d1-112 | 2 ring A | /u/xomm | doble solape de painita (láser): de los mejores puntos de painita del juego (también en edmining.com)
 Painite | HR 8461 | 6 ring A | /u/Polish_Dan
 Painite | Col 285 Sector UZ-P d5-90 | A6A | CMDR artemwaynes
 Painite | Col 285 Sector WP-E c12-17 | 1 ring A | CMDR Lukeforce

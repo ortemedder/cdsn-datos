@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.12"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.13"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -367,8 +367,9 @@ def preparar(F, H, A, tope):
             L.append(f"{S(n)}: anillos " + ", ".join(f"{k.replace(n + ' ', '')}({v.get('c')},{v.get('res', '?')})" for k, v in an.items())
                      + (" · hotspots " + ", ".join(f"{k.replace(n + ' ', '')}:" + "+".join(f"{m}x{c}" for m, c in v.items() if m != 't')
                                                 for k, v in hot.items()) if hot else ""))
-        compra = [f"{e}:{m['n']} {m['p']}" for e, x in (s.get("estaciones") or {}).items()
-                  for m in ((x.get("mer") or {}).get("min") or [])[:3] if m.get("d")]
+        compra = [f"{e}:{m['n']} {m['p']} (precio de hace {int((time.time() - ((x.get('mer') or {}).get('t') or 0)) / 86400)} días)"   # c1.13: con fecha
+                  for e, x in (s.get("estaciones") or {}).items()
+                  for m in ((x.get("mer") or {}).get("min") or [])[:3] if m.get("d") and (x.get("mer") or {}).get("t")]
         if compra:
             L.append(f"{S(n)}: compran {'; '.join(compra[:4])}")
     for n, l in ((A or {}).get("ovl_cerca") or {}).items():

@@ -55,6 +55,7 @@ jobs:
         if: steps.mira.outputs.saltar != 'si'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           CRONICA_CUENTA: ${{ github.event.inputs.cuenta }}
           CRONICA_NOTA: ${{ github.event.inputs.nota }}
         run: python3 tools/cronica.py "${{ github.event.inputs.modo || 'auto' }}"

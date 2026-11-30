@@ -1,0 +1,10 @@
+{
+ "faccion": "Caballeros de Sion",
+ "puerto": 8090,
+ "edsm_horas": 6,
+ "github": "ortemedder/cdsn-datos",
+ "github_min": 15,
+ "resumen_hora": 21,
+ "relleno_hora": 7,
+ "relleno_min": 20
+}

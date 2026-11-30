@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.13"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.14"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -708,6 +708,33 @@ def ordena_puntos(p, orden):
     p["puntos"] = [x for _, _, x in sorted((rango(x), i, x) for i, x in enumerate(P))]
 
 
+WEB = "https://ortemedder.github.io/cdsn-web/"
+
+
+def discord_parte(p, cfg):
+    """c1.14: publica el parte en el Discord de CDSN (secreto DISCORD_WEBHOOK; se apaga en Ajustes: «discord_parte»)."""
+    url = os.environ.get("DISCORD_WEBHOOK", "").strip()
+    if not url or p.get("roto") or p.get("perdido") or not p.get("titular"):
+        return
+    if (lee("ajustes.json", {}) or {}).get("discord_parte") is False:
+        return
+    ed = {"AM": "SITREP AM", "PM": "SITREP PM", "FLASH": "🚨 SITREP FLASH", "ESP": "📡 SITREP ESPECIAL"}.get(p.get("edicion"), "Parte de inteligencia")
+    rie = {"alto": "🔴 riesgo alto", "medio": "🟠 riesgo medio", "bajo": "🟢 riesgo bajo"}.get(p.get("riesgo") or "", "")
+    limpia = lambda x: re.sub(r"\[\[(.+?)\]\]", r"**\1**", str(x))
+    H = [limpia(h).split(" · ")[0] + " · " + limpia(h).split(" · ")[1] if " · " in limpia(h) else limpia(h) for h in (p.get("hacer") or [])[:3]]
+    pub = p.get("publicar_t") or 0
+    cuando = f" (se publica a las {datetime.fromtimestamp(pub, MAD):%H:%M})" if pub > time.time() + 120 else ""
+    txt = (f"🛰 **LA CRÓNICA DE SION · {ed} N.º {p.get('numero') or ''}**{cuando}" + (f" · {rie}" if rie else "") + "\n"
+           f"**{limpia(p.get('titular'))}**\n" + "".join(f"➜ {h[:180]}\n" for h in H) + f"📰 Parte completo: {cfg.get('web', WEB)}")
+    try:
+        req = urllib.request.Request(url, data=json.dumps({"content": txt[:1900], "allowed_mentions": {"parse": []}}).encode(),
+                                     headers={"Content-Type": "application/json", "User-Agent": "cdsn-cronica"}, method="POST")
+        urllib.request.urlopen(req, timeout=20).read()
+        print("  Discord: parte publicado")
+    except Exception as e:
+        print("  Discord:", e)
+
+
 def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
     C = lee("cronica_ia.json", {"ver": VER, "partes": []})
     inf = est.get("info") or info_ahora or {"tick": 0, "al_dia": None, "ctrl": None}
@@ -766,6 +793,7 @@ def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
     C["partes"] = [x for x in C["partes"] if x.get("fecha", "") >= lim]
     C.update({"ver": VER, "modelo": cfg.get("modelo"), "t": int(time.time())})
     escribe("cronica_ia.json", C)
+    discord_parte(p, cfg)
     print(f"  parte de {modelo}: {tin} tokens de entrada, {tout} de salida, {p['coste']} $"
           + (f", nombres dudosos: {p['dudosos']}" if p["dudosos"] else "")
           + (f" · ROTO: {p['motivo']}" if p.get("roto") else "") + (" · PERDIDO" if p.get("perdido") else ""))

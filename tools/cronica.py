@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.16"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.17"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -85,7 +85,7 @@ def tick_sig(F, tg):
     return p or tg + 86400
 
 
-MINER = {"platinum": "platino", "painite": "painita", "osmium": "osmio", "lowtemperaturediamond": "diamantes de baja temperatura",
+MINER = {"platinum": "platino", "lowtemperaturediamond": "diamantes de baja temperatura", "painite": "painita", "osmium": "osmio", "lowtemperaturediamond": "diamantes de baja temperatura",
          "rhodplumsite": "rodplumsita", "serendibite": "serendibita", "monazite": "monacita", "musgravite": "musgravita",
          "grandidierite": "grandidierita", "benitoite": "benitoíta", "alexandrite": "alejandrita", "opal": "ópalos del vacío",
          "tritium": "tritio", "bromellite": "bromelita", "palladium": "paladio", "gold": "oro", "silver": "plata"}
@@ -155,6 +155,19 @@ def anillos_bastiones(F, niv):
                        + (f"láser {', '.join(las)}" if las else "láser: nada valioso" + ("" if res == "Virgen" else " (no es prístino)"))
                        + (f" · núcleo {', '.join(nuc)}" if nuc else "") + (f" · hotspots {', '.join(hs)}" if hs else ""))
     return out
+
+
+def hotspots_nuestros(F, niv):
+    """c1.17: hotspots (edtools, hotspots_cerca.json) en anillos de sistemas donde está CDSN, bastiones primero."""
+    J = lee("hotspots_cerca.json", {})
+    S = {n for n, s in (F.get("sistemas") or {}).items() if not s.get("fuera")}
+    G = {}
+    for m, L in (J.get("m") or {}).items():
+        for d, sis, an, tipo, n, ls, pri, ovr in L:
+            if sis in S:
+                ls_ = f"{ls:,}".replace(",", ".")
+                G.setdefault(sis, []).append(f"{MINER.get(m, m)} ×{n} en {an} ({tipo}{', prístino' if pri else ''}{', SOLAPE' if ovr else ''}, {ls_} ls)")
+    return [f"[[{k}]]: " + "; ".join(v) for k, v in sorted(G.items(), key=lambda t: (niv.get(t[0].lower(), 9), -len(t[1])))]
 
 
 def preparar(F, H, A, tope):
@@ -286,6 +299,12 @@ def preparar(F, H, A, tope):
             partes["ANILLOS DE NUESTROS BASTIONES: QUÉ SE PUEDE MINAR (láser solo en anillos prístinos; los hotspots multiplican el rendimiento)"] = La[:12]
     except Exception as e:
         print("Anillos:", e)
+    try:
+        Lh = hotspots_nuestros(F, niv)
+        if Lh:
+            partes["HOTSPOTS DE MINERÍA EN NUESTROS SISTEMAS (edtools; ×N = hotspots de ese mineral en el anillo; más = mejor)"] = Lh[:14]
+    except Exception as e:
+        print("Hotspots:", e)
     OPS = [o for o in AL.cargar_ops().values() if o["sys"] in sis]     # c1.3: operaciones propias (operaciones.txt)
     if OPS:
         partes["OPERACIONES PROPIAS DE CDSN (las hace el escuadrón a propósito; lo que pase por ellas NO es un ataque)"] = [

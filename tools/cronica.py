@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.15"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.16"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -111,7 +111,7 @@ def rutas_bastiones(F, niv, max_ly=40, n=3):
                 k = c["n"].lower()
                 dem.append((k, c["p"], s, en, e, m.get("t", 0)))
                 if k in MINER and (k not in mins or c["p"] > mins[k][0]):
-                    mins[k] = (c["p"], s, en, m.get("t", 0))
+                    mins[k] = (c["p"], s, en, m.get("t", 0), c.get("d"))
     best = {}
     for k, pb, sa, ea, ta in sup:
         for k2, ps, sb, eb, e, tb in dem:
@@ -130,9 +130,31 @@ def rutas_bastiones(F, niv, max_ly=40, n=3):
           f"[[{r[2]}]] ({r[3]}) · +{mil(r[0])} cr/t · {r[6]:.1f} ly · precios de hace {r[7]} días".replace(".0 ly", " ly").replace(" ly", " ly")
           .replace(f"{r[6]:.1f} ly", f"{r[6]:.1f} ly".replace(".", ",")) for r in R]
     M = sorted(mins.items(), key=lambda x: -x[1][0])[:n]
-    Lm = [f"{MINER[k]}: {mil(p)} cr/t en [[{s['sys']}]] ({en}) · precio de hace {int((ahora - t) / 86400)} días"
-          for k, (p, s, en, t) in M]
+    Lm = [f"{MINER[k]}: {mil(p)} cr/t en [[{s['sys']}]] ({en})" + (f" · demanda {mil(d)} t" if d else "")
+          + f" · precio de hace {int((ahora - t) / 86400)} días" for k, (p, s, en, t, d) in M]
     return Lr, Lm
+
+
+def anillos_bastiones(F, niv):
+    """c1.16: qué minerales valiosos se pueden sacar en los anillos de nuestros bastiones (minerales.json + anillos del escucha)."""
+    MJ = lee("minerales.json", {})
+    T, val = MJ.get("m") or {}, MJ.get("valiosos") or []
+    out = []
+    for n, s in sorted((F.get("sistemas") or {}).items(), key=lambda t: niv.get(t[0].lower(), 9)):
+        if not niv.get(n.lower()) or s.get("fuera"):
+            continue
+        for an, a in (s.get("anillos") or {}).items():
+            c, res = a.get("c"), a.get("res")
+            hot = {k.lower(): v for k, v in ((s.get("hot") or {}).get(an) or {}).items() if k != "t"}
+            las = [T[k]["es"] for k in val if k in T and c in T[k]["laser"] and res == "Virgen"]
+            nuc = [T[k]["es"] for k in val if k in T and c in T[k]["nucleo"]]
+            hs = [f"{T[k]['es'] if k in T else k} x{v}" for k, v in hot.items()]
+            if not (las or nuc or hs):
+                continue
+            out.append(f"[[{n}]] anillo {an.replace(n + ' ', '').replace(' Ring', '')} ({c}, reservas {res or '?'}): "
+                       + (f"láser {', '.join(las)}" if las else "láser: nada valioso" + ("" if res == "Virgen" else " (no es prístino)"))
+                       + (f" · núcleo {', '.join(nuc)}" if nuc else "") + (f" · hotspots {', '.join(hs)}" if hs else ""))
+    return out
 
 
 def preparar(F, H, A, tope):
@@ -258,6 +280,12 @@ def preparar(F, H, A, tope):
             partes["MINERALES QUE MEJOR PAGAN NUESTROS BASTIONES (lo minado cuenta entero como beneficio)"] = Lm
     except Exception as e:
         print("Rutas:", e)
+    try:
+        La = anillos_bastiones(F, niv)
+        if La:
+            partes["ANILLOS DE NUESTROS BASTIONES: QUÉ SE PUEDE MINAR (láser solo en anillos prístinos; los hotspots multiplican el rendimiento)"] = La[:12]
+    except Exception as e:
+        print("Anillos:", e)
     OPS = [o for o in AL.cargar_ops().values() if o["sys"] in sis]     # c1.3: operaciones propias (operaciones.txt)
     if OPS:
         partes["OPERACIONES PROPIAS DE CDSN (las hace el escuadrón a propósito; lo que pase por ellas NO es un ataque)"] = [
@@ -516,6 +544,9 @@ nunca las presentes como un ataque ni como un peligro; explícalas como lo que s
 entradilla de 2 frases, 1 a 3 puntos y como mucho 3 tareas en «hacer». Nada de repasar el resto de sistemas.
 - Si mencionas un sistema que tiene un ⭐ PUNTO DE MINERÍA, o hay que subir influencia en él, recomienda minar allí (mineral y \
 anillo) y vender lo minado en una estación de CDSN: cuenta entero como beneficio y sube nuestra influencia.
+- Lo minado solo sube a CDSN si se vende en una ESTACIÓN DE CDSN (venderlo a un portanaves no sube a ninguna facción). \
+Mira la demanda: no conviene vender de golpe más de un 5 % de lo que pide la estación (baja el precio). Para recomendar dónde \
+minar usa los ⭐ PUNTOS DE MINERÍA y los ANILLOS DE NUESTROS BASTIONES (mineral, anillo y método: láser o núcleo).
 - Si una tarea es de comercio o minería en un bastión y hay RUTAS COMERCIALES o MINERALES para él en los datos, di la \
 ruta concreta (qué comprar, dónde y cuánto se gana por tonelada) en vez de «comercio con beneficio»; si el precio tiene más \
 de 7 días, dilo.

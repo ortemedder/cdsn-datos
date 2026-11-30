@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.10"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.11"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -190,6 +190,12 @@ def preparar(F, H, A, tope):
             else:
                 acc = "subir influencia: misiones de CDSN, comercio con beneficio y datos de exploración"
             OB.append((n, f"{acc} · {x['tit']}: {x['txt']}"))
+    # c1.11: bastión sin datos desde hace más de 3 días y medio (84 h): tarea de bastión «pasar con EDMC»
+    ya = {n for n, _ in OB}
+    for n, s_ in sis.items():
+        if n.lower() in niv and n not in ya and ahora - (s_.get("t") or 0) > 84 * 3600:
+            OB.append((n, f"DATO OBSOLETO: sin datos desde hace {(ahora - (s_.get('t') or 0)) / 86400:.0f} días · "
+                          "pasar por el sistema con EDMC encendido (basta con saltar y atracar) para saber cómo está"))
     partes["ALERTAS (las mismas que ve la web; niv 2 = grave, 1 = aviso; las expansiones enemigas leves no van)"] = [
         f"{S(n)}: {x['niv']} {x['tit']} · {x['txt']}" for n, x in sorted(ALx.items(), key=lambda t: (-t[1]['niv'], t[1]['grupo']))
         if n in sis and x["niv"] and not (x["niv"] == 1 and x["tit"] == "EXPANSIÓN ENEMIGA")] or ["ninguna"]

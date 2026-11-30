@@ -1,4 +1,5 @@
 # Overlaps de hotspots (edtools.cc Miner's Tool, CMDR VicTic) - mineral | sistema | anillo | quien lo encontro | nota (opcional, la lee la IA)
+# Osmio: no hay hotspots conocidos; se mina en cualquier anillo Metálico o Rico en metales de reservas Virgen (Pristine). La IA y la web los sacan solos de los anillos de nuestros sistemas.
 Platinum | Omicron Capricorni B | B1 ring A | CMDR Nexdemise
 Platinum | Col 285 Sector KM-V d2-106 | 5 ring A | CMDR Churly
 Platinum | HIP 59425 | 2 ring A | CMDR Nexdemise

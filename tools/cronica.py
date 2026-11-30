@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.15"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.16"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -385,8 +385,15 @@ def preparar(F, H, A, tope):
                 x = OV.get((o[0], o[1])) or {}
                 est_min.append(f"[[{n}]]: {MINER.get(o[1].lower().replace(' ', '').replace('ltd', 'lowtemperaturediamond'), o[1])} en el anillo {x.get('anillo', '?').replace(' ring ', ' ')}"
                                + (f" · {x['nota']}" if x.get("nota") else " · solape de hotspots"))
+    # c1.16: osmio (sin hotspots conocidos): anillos metálicos o ricos en metales con reservas vírgenes de nuestros sistemas
+    for n, s_ in sis.items():
+        osm = [k.replace(n + " ", "").replace(" Ring", "") for k, v in (s_.get("anillos") or {}).items()
+               if v.get("res") == "Virgen" and v.get("c") in ("Metálico", "Rico en metales")]
+        if osm:
+            est_min.append(f"[[{n}]]: osmio en anillo{'s' if len(osm) > 1 else ''} {', '.join(osm)} "
+                           "(metálico o rico en metales, reservas vírgenes: el osmio no tiene hotspots, se mina ahí)")
     if est_min:
-        partes["⭐ PUNTOS DE MINERÍA EN NUESTROS SISTEMAS (solapes de hotspots: lo mejor para minar)"] = est_min
+        partes["⭐ PUNTOS DE MINERÍA EN NUESTROS SISTEMAS (solapes de hotspots y anillos para osmio)"] = est_min
     # --- anarquías ---
     L = []
     for n, a in sorted(((A or {}).get("anarquicos") or {}).items(), key=lambda t: t[1].get("min", 99)):

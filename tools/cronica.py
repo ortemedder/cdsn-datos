@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.11"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.12"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -83,6 +83,56 @@ def tick_sig(F, tg):
     while p and p < ahora - 1800:
         p += 86400
     return p or tg + 86400
+
+
+MINER = {"platinum": "platino", "painite": "painita", "osmium": "osmio", "lowtemperaturediamond": "diamantes de baja temperatura",
+         "rhodplumsite": "rodplumsita", "serendibite": "serendibita", "monazite": "monacita", "musgravite": "musgravita",
+         "grandidierite": "grandidierita", "benitoite": "benitoíta", "alexandrite": "alejandrita", "opal": "ópalos del vacío",
+         "tritium": "tritio", "bromellite": "bromelita", "palladium": "paladio", "gold": "oro", "silver": "plata"}
+
+
+def rutas_bastiones(F, niv, max_ly=40, n=3):
+    """c1.12: las n mejores rutas (<= 40 ly) que acaban en una estación de CDSN de un bastión, y los n minerales que mejor pagan."""
+    import math
+    FAC = "Caballeros de Sion"
+    S = [s for s in (F.get("sistemas") or {}).values() if not s.get("fuera") and s.get("pos")]
+    sup, dem, mins = [], [], {}
+    ahora = time.time()
+    for s in S:
+        for en, e in (s.get("estaciones") or {}).items():
+            m = e.get("mer") or {}
+            if not m:
+                continue
+            for c in m.get("barato") or []:
+                sup.append((c["n"].lower(), c["p"], s, en, m.get("t", 0)))
+            if e.get("f") != FAC or not niv.get((s.get("sys") or "").lower()):
+                continue
+            for c in (m.get("vende") or []) + (m.get("alta") or []):
+                k = c["n"].lower()
+                dem.append((k, c["p"], s, en, e, m.get("t", 0)))
+                if k in MINER and (k not in mins or c["p"] > mins[k][0]):
+                    mins[k] = (c["p"], s, en, m.get("t", 0))
+    best = {}
+    for k, pb, sa, ea, ta in sup:
+        for k2, ps, sb, eb, e, tb in dem:
+            if k != k2 or ps <= pb or (sa is sb and ea == eb):
+                continue
+            d = math.dist(sa["pos"], sb["pos"])
+            if d > max_ly:
+                continue
+            key = (sb["sys"], eb)
+            if key not in best or ps - pb > best[key][0]:
+                puesto = "Outpost" in (e.get("tipo") or "") or not ((e.get("pads") or {}).get("Large", 1))
+                best[key] = (ps - pb, k, sa["sys"], ea, sb["sys"], eb, d, int((ahora - min(ta, tb)) / 86400), puesto)
+    R = sorted(best.values(), key=lambda r: (niv.get(r[4].lower(), 9), -r[0]))[:n]
+    mil = lambda v: f"{int(v):,}".replace(",", ".")
+    Lr = [f"[[{r[4]}]] ({r[5]}{', sin plataforma grande' if r[8] else ''}): {r[1]} (nombre en inglés del juego) comprado en "
+          f"[[{r[2]}]] ({r[3]}) · +{mil(r[0])} cr/t · {r[6]:.1f} ly · precios de hace {r[7]} días".replace(".0 ly", " ly").replace(" ly", " ly")
+          .replace(f"{r[6]:.1f} ly", f"{r[6]:.1f} ly".replace(".", ",")) for r in R]
+    M = sorted(mins.items(), key=lambda x: -x[1][0])[:n]
+    Lm = [f"{MINER[k]}: {mil(p)} cr/t en [[{s['sys']}]] ({en}) · precio de hace {int((ahora - t) / 86400)} días"
+          for k, (p, s, en, t) in M]
+    return Lr, Lm
 
 
 def preparar(F, H, A, tope):
@@ -199,6 +249,15 @@ def preparar(F, H, A, tope):
     partes["ALERTAS (las mismas que ve la web; niv 2 = grave, 1 = aviso; las expansiones enemigas leves no van)"] = [
         f"{S(n)}: {x['niv']} {x['tit']} · {x['txt']}" for n, x in sorted(ALx.items(), key=lambda t: (-t[1]['niv'], t[1]['grupo']))
         if n in sis and x["niv"] and not (x["niv"] == 1 and x["tit"] == "EXPANSIÓN ENEMIGA")] or ["ninguna"]
+    # c1.12: rutas comerciales y minerales hacia los BASTIONES (lo mismo que la web, v1.84), con los mercados del escucha
+    try:
+        Lr, Lm = rutas_bastiones(F, niv)
+        if Lr:
+            partes["RUTAS COMERCIALES A BASTIONES (comprar barato y vender en estación de CDSN: sube nuestra influencia)"] = Lr
+        if Lm:
+            partes["MINERALES QUE MEJOR PAGAN NUESTROS BASTIONES (lo minado cuenta entero como beneficio)"] = Lm
+    except Exception as e:
+        print("Rutas:", e)
     OPS = [o for o in AL.cargar_ops().values() if o["sys"] in sis]     # c1.3: operaciones propias (operaciones.txt)
     if OPS:
         partes["OPERACIONES PROPIAS DE CDSN (las hace el escuadrón a propósito; lo que pase por ellas NO es un ataque)"] = [
@@ -443,6 +502,9 @@ nunca las presentes como un ataque ni como un peligro; explícalas como lo que s
 «Por orden del Almirante: …». Sigue las demás reglas igual (cifras y nombres solo de los datos).
 - Si es el SITREP FLASH (parte extraordinario): céntrate SOLO en la SITUACIÓN FLASH que lo ha provocado; titular sobre eso, \
 entradilla de 2 frases, 1 a 3 puntos y como mucho 3 tareas en «hacer». Nada de repasar el resto de sistemas.
+- Si una tarea es de comercio o minería en un bastión y hay RUTAS COMERCIALES o MINERALES para él en los datos, di la \
+ruta concreta (qué comprar, dónde y cuánto se gana por tonelada) en vez de «comercio con beneficio»; si el precio tiene más \
+de 7 días, dilo.
 - Los BASTIONES (sobre todo los de nivel 1) son los sistemas que el almirante no quiere perder: cualquier peligro en ellos \
 va antes que el resto, aunque sea pequeño, y dilo. Los HISTÓRICOS también pesan más que un sistema cualquiera. Si en uno de ellos \
 otra facción se retira (HUECOS), avisa del riesgo de que entre una facción de fuera, sobre todo si hay expansiones cerca.

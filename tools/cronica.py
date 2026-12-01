@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.17"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.18"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -226,7 +226,7 @@ def preparar(F, H, A, tope):
         if n.lower() not in niv and n.lower() not in her:
             continue
         ret = [x["n"] for x in s_.get("todas") or [] if x.get("n") != F.get("faccion", "Caballeros de Sion")
-               and "Retreat" in (x.get("act") or []) + (x.get("pend") or [])]
+               and "Retreat" in (x.get("act") or []) + (x.get("pend") or []) and (x.get("inf") or 0) < 2.5]   # c1.18: con 2,5 % o más se cancela
         if ret:
             E = sorted((amz.get(n) or {}).items(), key=lambda t: t[1])
             Lh.append(f"{S(n)}: se retira {', '.join(FA(r) for r in ret)} · {len(E)} facciones en expansión pueden llegar"
@@ -450,7 +450,9 @@ def preparar(F, H, A, tope):
         if ((v.get("exp") or v.get("ret")) and ly <= 20) or ly <= 10:
             L.append(f"{S(n)} {r1(v.get('ly'))}ly de {S(v.get('junto'))} nfac {v.get('nfac')}"
                      + (" exp: " + ", ".join(f"{FA(e.get('n'))}({e.get('est')})" for e in v.get("exp") or []) if v.get("exp") else "")
-                     + (" ret: " + ", ".join(FA(e.get("n") if isinstance(e, dict) else e) for e in v.get("ret") or []) if v.get("ret") else ""))
+                     + (" ret: " + ", ".join(FA(e.get("n") if isinstance(e, dict) else e) for e in v.get("ret") or []
+                                             if not isinstance(e, dict) or (e.get("inf") or 0) < 2.5)
+                        if any(not isinstance(e, dict) or (e.get("inf") or 0) < 2.5 for e in v.get("ret") or []) else ""))
     partes["VECINOS A ≤20 LY CON EXPANSIONES/RETIRADAS, O A ≤10 LY"] = L or ["ninguno"]
     # --- candidatos a expansión ---
     L = [f"{S(n)} {r1(e.get('ly'))}ly de {S(e.get('junto'))} nfac {e.get('nfac')} pob {e.get('pob')} controla {FA(e.get('ctrl_n'))}"
@@ -538,7 +540,9 @@ sin pasar por esa franja, no hay conflicto y seguimos controlando el sistema.
 - Guerra y guerra civil: se gana con combate (zonas de conflicto, misiones de combate). Elecciones: SIN violencia (misiones, \
 comercio con beneficio, datos de exploración). Gana el conflicto quien gane 4 días; se pierde la estación «en juego».
 - Una facción por debajo del 2,5 % puede entrar en retirada y salir del sistema; las nativas (llevan el nombre del sistema) \
-no se van nunca. Si una se va, queda hueco y puede entrar otra por expansión.
+no se van nunca. Si una se va, queda hueco y puede entrar otra por expansión. Una facción en estado Retirada (Retreat) que \
+vuelve a estar por encima del 2,5 % cancela la retirada y no se va, aunque el estado siga activo unos días: no la des por ida. \
+Para que una se vaya hay que mantenerla por debajo del 2,5 % hasta que la retirada se resuelva (unos 5 días).
 - Subir influencia de CDSN: misiones para CDSN, comercio con beneficio, bonos y datos de exploración en estaciones de CDSN.
 
 Reglas:

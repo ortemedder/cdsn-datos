@@ -8,7 +8,7 @@
 import json, os, re, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
-VER = "a1.5"   # a1.5: retirada solo por debajo del 5 % (con más se salva)
+VER = "a1.5"   # a1.5: retirada solo por debajo del 2,5 % (con más se cancela)
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAC = "Caballeros de Sion"
 DIAS_CONF = 7
@@ -309,11 +309,11 @@ def pp_prob(s):
         f" (refuerzo {ref} / socavamiento {soc})" if pp.get("ref") is not None or pp.get("soc") is not None else "")
 
 
-RET_SALVA = 5.0   # una facción en retirada que vuelve a estar por encima del 5 % se queda: la retirada fracasa
+RET_SALVA = 2.5   # una facción en retirada que vuelve a estar por encima del 2,5 % se queda: la retirada se cancela
 
 
 def retirada(x):
-    """Retirada de verdad: estado Retreat Y por debajo del 5 % (con más, se salva aunque el estado siga activo unos días)."""
+    """Retirada de verdad: estado Retreat Y por debajo del 2,5 % (con más, se cancela aunque el estado siga activo unos días)."""
     return "Retreat" in (x.get("act") or []) + (x.get("pend") or []) and (x.get("inf") or 0) < RET_SALVA
 
 

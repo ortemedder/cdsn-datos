@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.18"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.19"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -280,7 +280,7 @@ def preparar(F, H, A, tope):
     for n, s_ in sis.items():
         if n.lower() in niv and n not in ya and ahora - (s_.get("t") or 0) > 84 * 3600:
             OB.append((n, f"DATO OBSOLETO: sin datos desde hace {(ahora - (s_.get('t') or 0)) / 86400:.0f} días · "
-                          "pasar por el sistema con EDMC encendido (basta con saltar y atracar) para saber cómo está"))
+                          "saltar al sistema con EDMC encendido y hacer el escáner de exploración (no hace falta atracar) para saber cómo está"))
     partes["ALERTAS (las mismas que ve la web; niv 2 = grave, 1 = aviso; las expansiones enemigas leves no van)"] = [
         f"{S(n)}: {x['niv']} {x['tit']} · {x['txt']}" for n, x in sorted(ALx.items(), key=lambda t: (-t[1]['niv'], t[1]['grupo']))
         if n in sis and x["niv"] and not (x["niv"] == 1 and x["tit"] == "EXPANSIÓN ENEMIGA")] or ["ninguna"]
@@ -550,7 +550,7 @@ Reglas:
 - No pongas los códigos #N ni @N entre paréntesis detrás del nombre: escribe solo el nombre.
 - Cada cifra y cada nombre que escribas tiene que estar en los datos. No te corrijas dentro del texto: si dudas, no lo pongas.
 - Mira la antigüedad de los datos: de un sistema con DATOS VIEJOS (más de 2 días) no saques conclusiones ni des su estado como \
-actual; di que hace falta que alguien pase por él con EDMC para saber cómo está.
+actual; di que hace falta que alguien salte al sistema con EDMC encendido y haga el escáner de exploración (no hace falta atracar).
 - Si hay SEGUIMIENTO DEL PARTE ANTERIOR, empieza la entradilla o un punto valorando en una frase si lo que se pidió ha servido \
 (reconoce lo que mejora, insiste en lo que sigue igual o peor, y si algo no mejora tras dos partes, propón otra forma).
 - Es el {edicion}: tenlo en cuenta en el tono (por la mañana, datos de la noche; por la tarde, recién pasado el tick).

@@ -8,7 +8,8 @@
 import json, os, re, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 
-VER = "a1.5"   # a1.5: retirada solo por debajo del 2,5 % (con más se cancela)
+VER = "a1.6"   # a1.6: acciones de nuestros pilotos (plugin CDSN de EDMC) para distinguir ataques de gente propia
+# a1.5: retirada solo por debajo del 2,5 % (con más se cancela)
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAC = "Caballeros de Sion"
 DIAS_CONF = 7
@@ -83,6 +84,37 @@ def cargar_listas():
     except Exception:
         pass
     return niv, arq, miem
+
+
+CTB_URL = "https://cdsn.ortemedder-de7.workers.dev/resumen"
+CTB = {}       # /resumen del servidor del plugin (se carga una vez)
+NOS = {}       # a1.6: {sistema en minúsculas: {"n","inf","c"}} acciones de CDSN hoy y ayer (UTC)
+
+
+def cargar_ctb():
+    """a1.6: lo que comparten los pilotos con el plugin CDSN de EDMC (si el servidor no responde, sigue sin ello)."""
+    if CTB.get("_ok") is not None:
+        return CTB
+    try:
+        req = urllib.request.Request(CTB_URL, headers={"User-Agent": f"cdsn-datos/{VER}"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            CTB.update(json.loads(r.read().decode("utf-8")))
+        CTB["_ok"] = True
+    except Exception as e:
+        print(f"contribuciones: no se pudo leer ({e})")
+        CTB["_ok"] = False
+    dias = {dia_utc(0), dia_utc(1)}
+    for x in CTB.get("dias") or []:
+        if x.get("dia") in dias and x.get("sistema"):
+            o = NOS.setdefault(x["sistema"].lower(), {"n": 0, "inf": 0, "c": 0})
+            o["n"] += x.get("n") or 0
+            o["inf"] += x.get("inf") or 0
+            o["c"] = max(o["c"], x.get("c") or 0)
+    return CTB
+
+
+def nos_txt(o):
+    return f"{o['n']} acci{'ón' if o['n'] == 1 else 'ones'} de {o['c']} piloto{'' if o['c'] == 1 else 's'} de CDSN" + (f" (+{o['inf']} inf.)" if o["inf"] else "")
 
 
 def cargar_ops():
@@ -358,6 +390,9 @@ def alerta0(s, ctx):
     if s.get("ctrl") and vent < 5:
         return [2, "VENTAJA BAJA", f"solo {c1(vent)} sobre {s.get('segunda')}", "gr"]
     at = ataque(s)
+    nos = NOS.get(s["sys"].lower())   # a1.6: hoy o ayer hubo acciones de nuestros pilotos en el sistema
+    if at and at["baja"] and nos:
+        at = dict(at, txt=at["txt"] + f" aunque hubo {nos_txt(nos)}: alguien trabaja en contra")
     if at and at["baja"]:
         pw, r = pp_prob(s), resist(s, ovl)
         if pw:
@@ -370,6 +405,8 @@ def alerta0(s, ctx):
         return [2 if hu["grave"] else 1, hu["tit"], hu["txt"], "gr" if hu["grave"] else "av", "⚠"]
     if s.get("prev") is not None and s["prev"] - inf >= 3:
         return [1, "BAJADA", f"{c1(inf - s['prev'])} desde ayer", "av"]
+    if at and nos:
+        return [1, "ACTIVIDAD NUESTRA", f"{at['txt']} · {nos_txt(nos)}", "fa", "🤝"]
     if at and not at["sube"]:
         return [1, "ACTIVIDAD INUSUAL", at["txt"], "av"]
     if at:
@@ -420,6 +457,7 @@ def alerta(s, ctx):
 def calcula(F, A):
     """Devuelve {sistema: alerta} (lo usa también tools/cronica.py)."""
     niv, arq, miem = cargar_listas()
+    cargar_ctb()
     es_hist = lambda n: bool(re.match(r"heredad", arq.get(n.lower(), ""), re.I))
     def cmdr(n):
         a = arq.get(n.lower(), "")

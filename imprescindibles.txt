@@ -25,3 +25,4 @@ Jitabed
 Hyades Sector DB-X d1-112
 Hyades Sector SU-N b7-5
 HIP 31451
+Swoilz HE-D c1-13

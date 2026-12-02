@@ -12,7 +12,8 @@
 ~ Cada salto que no llega a EDDN es un sistema que vigilamos a ciegas.
 **Instala EDMC** (Elite Dangerous Market Connector) y en **Archivo → Ajustes → EDDN** marca:
 ☑ Enviar datos de estación a EDDN · ☑ Enviar datos de sistemas y escaneos a EDDN
-pie: Gratis · funciona solo mientras juegas · EDMarketConnector
+Y añade el **plugin CDSN** para EDMC: te dice qué hacer por la facción según dónde estés y suma tus acciones al ranking de **Contribuciones**. Descárgalo en https://github.com/ortemedder/cdsn-edmc
+pie: Gratis · funciona solo mientras juegas · EDMarketConnector + plugin CDSN
 ---
 ¿HAS COLONIZADO UN SISTEMA?
 ~ Que el Almirantazgo sepa que es tuyo.

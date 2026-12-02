@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.20"   # c1.20: contribuciones de los pilotos (plugin CDSN de EDMC) y efectividad por sistema
+VER = "c1.21"   # c1.21: órdenes del almirante (ordenes.txt) y comprobador de cifras
+# c1.20: c1.20: contribuciones de los pilotos (plugin CDSN de EDMC) y efectividad por sistema
 # antes: c1.19   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
@@ -208,6 +209,71 @@ def contribuciones(C, sis, S):
     return L, E[:15]
 
 
+def ordenes(nombres, S):
+    """c1.21: ordenes.txt · una orden por línea · «# …» comentario · «[off]» apagada · «· hasta DD/MM» opcional."""
+    L, hoy = [], datetime.now(MAD)
+    try:
+        with open(ruta("ordenes.txt"), encoding="utf-8") as f:
+            filas = f.read().splitlines()
+    except FileNotFoundError:
+        return L
+    for x in filas:
+        x = x.strip()
+        if not x or x.startswith("#") or x.lower().startswith("[off]"):
+            continue
+        m = re.search(r"\s*[·|-]?\s*hasta (?:el )?(\d{1,2})/(\d{1,2})\s*$", x, re.I)
+        if m:
+            d, mes = int(m.group(1)), int(m.group(2))
+            anio = hoy.year + (1 if mes < hoy.month - 6 else 0)
+            try:
+                if datetime(anio, mes, d, 23, 59, tzinfo=MAD) < hoy:
+                    continue
+            except ValueError:
+                pass
+        for n in nombres:                       # los nombres de sistema, con su código como en el resto de datos
+            if n in x:
+                x = x.replace(n, S(n))
+        L.append(x)
+    return L
+
+
+NUM = re.compile(r"(?<![#@\w])(\d{1,3}(?:[.,]\d+)?)(?![\d])")
+
+
+def numeros(texto, ds):
+    """c1.21: cifras de 0 a 100 de los datos que recibió la IA, por sistema (las de cada línea van a los #N de esa línea)."""
+    out = {"_": set()}
+    for lin in texto.splitlines():
+        vs = {round(float(x.replace(",", ".")), 1) for x in NUM.findall(lin) if float(x.replace(",", ".")) <= 100}
+        out["_"] |= vs
+        for c in set(re.findall(r"#(\d+)", lin)):
+            if 0 < int(c) <= len(ds):
+                out.setdefault(ds[int(c) - 1], set()).update(vs)
+    return {k: " ".join(str(round(x * 10)) for x in sorted(v)) for k, v in out.items() if v}   # compacto: décimas
+
+
+def cifras_dudosas(p, nums):
+    """c1.21: porcentajes del parte que no salen en los datos de los sistemas citados en el mismo bloque (±0,1)."""
+    if not nums:
+        return []
+    import bisect
+    nums = {k: [int(x) / 10 for x in v.split()] if isinstance(v, str) else v for k, v in nums.items()}
+    bloques = [p.get("titular"), p.get("entradilla"), p.get("oportunidad")] + list(p.get("hacer") or []) + \
+              [f"{q.get('titulo', '')} {q.get('texto', '')}" if isinstance(q, dict) else q for q in p.get("puntos") or []]
+    malas = []
+    for b in map(str, filter(None, bloques)):
+        sis = [n for n in re.findall(r"\[\[(.+?)\]\]", b) if n in nums]
+        ok = sorted(set().union(*(nums[n] for n in sis))) if sis else nums.get("_") or []
+        for x in re.findall(r"(?<![\d,.])(\d{1,3}(?:[.,]\d+)?)\s?%", b):
+            v = float(x.replace(",", "."))
+            if v <= 10 and v == int(v):          # umbrales y consejos redondos (2 %, 5 %…)
+                continue
+            i = bisect.bisect_left(ok, v - 0.1001)
+            if not (i < len(ok) and ok[i] <= v + 0.1001):
+                malas.append(f"{x} %")
+    return list(dict.fromkeys(malas))
+
+
 def preparar(F, H, A, tope):
     S, FA = Dic("#"), Dic("@")
     ahora = time.time()
@@ -224,6 +290,13 @@ def preparar(F, H, A, tope):
         return sum(v for k, v in tr.items() if k >= (hoy - timedelta(days=dias)).strftime("%Y-%m-%d"))
 
     partes = {}
+    # c1.21: órdenes del almirante (ordenes.txt): mandan sobre todo lo demás
+    try:
+        ORD = ordenes(sorted((F.get("sistemas") or {}), key=len, reverse=True), S)
+        if ORD:
+            partes["ÓRDENES DEL ALMIRANTE (mandan sobre todo lo demás)"] = ORD
+    except Exception as e:
+        print("Órdenes:", e)
     # --- bastiones (imprescindibles.txt, a mano) e historicos (heredados de arquitectos.txt) ---
     niv, n_act = {}, 1
     try:
@@ -565,7 +638,7 @@ def preparar(F, H, A, tope):
     orden = {n: (0 if (ALx.get(n) or {}).get("critico") else grupo(n)) for n in sis}
     orden = {n: r for n, r in orden.items() if r < 99}
     return texto, {"al_dia": len(al_dia), "ctrl": len(ctrl), "tick": tg, "car": len(texto), "oblig": OB, "critico": bool(OB), "orden": orden,
-                   "foto": foto,
+                   "foto": foto, "nums": numeros(texto, [n for n, _ in sorted(S.d.items(), key=lambda t: t[1])]),
                    "tokens_aprox": int(len(texto) / 3.2), "nombres": list(S.d),
                    "dic_s": [n for n, _ in sorted(S.d.items(), key=lambda t: t[1])],
                    "dic_f": [n for n, _ in sorted(FA.d.items(), key=lambda t: t[1])]}
@@ -611,6 +684,9 @@ se ha empujado. No todos los pilotos usan el plugin: no digas que nadie ha hecho
 trabajando en contra o esa actividad no rinde) y propón otra (p. ej. comercio con beneficio o datos de exploración en vez de \
 misiones). Si subió, reconócelo. Solo con lo que esté en los datos.
 - Una alerta ACTIVIDAD NUESTRA es gente de CDSN trabajando (lo dice el plugin): no es un ataque.
+- Las ÓRDENES DEL ALMIRANTE mandan sobre todo lo demás: síguelas aunque tu criterio diga otra cosa, no las discutas y \
+ponlas en «hacer» cuando pidan algo a los pilotos. Si una choca con una tarea obligatoria, manda la orden.
+- Copia los porcentajes tal como vienen en los datos; si calculas uno, di que es una estimación.
 - Prioriza: primero lo que puede costarnos un sistema, después oportunidades.
 - Las OPERACIONES PROPIAS las hace CDSN a propósito (p. ej. bajar nuestra influencia para que otra facción no se retire): \
 nunca las presentes como un ataque ni como un peligro; explícalas como lo que son y di si están saliendo bien.
@@ -882,6 +958,9 @@ def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
                 p["hacer"] = falta + H
                 p["anadidas"] = len(falta)
             ordena_puntos(p, est.get("orden") or {})
+            cd = cifras_dudosas(p, est.get("nums") or [])      # c1.21: porcentajes que no salen en los datos
+            if cd:
+                p["cifras"] = cd
         if mot:
             p.update({"roto": True, "motivo": mot, "bruto": txt[:1500]})
             est["roto"] = True    # c1.4: un parte roto no cuenta para la regla de 8 h (se puede mandar el siguiente)
@@ -916,6 +995,7 @@ def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
     discord_parte(p, cfg)
     print(f"  parte de {modelo}: {tin} tokens de entrada, {tout} de salida, {p['coste']} $"
           + (f", nombres dudosos: {p['dudosos']}" if p["dudosos"] else "")
+          + (f", cifras sin confirmar: {p['cifras']}" if p.get("cifras") else "")
           + (f" · ROTO: {p['motivo']}" if p.get("roto") else "") + (" · PERDIDO" if p.get("perdido") else ""))
 
 
@@ -1000,6 +1080,7 @@ def main():
            "dic_s": info["dic_s"], "dic_f": info["dic_f"], "oblig": info.get("oblig") or [],
            "edicion": ed, "tick_parte": info.get("ult_tick") or 0 if libre else info["tick"],
            "foto": info.get("foto") or {},
+           "nums": info.get("nums") or [],
            "orden": info.get("orden") or {},
            "ult_normal": info.get("ult_normal") or 0 if libre else int(time.time()),
            "especial": {"cuenta": cuenta, "nota": nota} if ed == "ESP" else None,

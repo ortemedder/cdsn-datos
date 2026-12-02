@@ -1,0 +1,11 @@
+# ÓRDENES DEL ALMIRANTE para el parte de la IA  (lo escribe el almirante)
+# La IA las sigue por encima de su propio criterio.
+#
+# Una orden por línea, en lenguaje normal. Puedes nombrar los sistemas tal cual.
+#   - «· hasta DD/MM» al final es opcional: al pasar la fecha se ignora sola.
+#   - [off] al principio = apagada (se guarda, pero no se aplica).
+#   - Las líneas que empiezan por # no cuentan.
+#
+# Ejemplos (apagados):
+[off] Esta semana la prioridad es Wolf 280: todo el esfuerzo allí · hasta 09/12
+[off] No recomendar combate en Burr mientras dure la operación con Beasts

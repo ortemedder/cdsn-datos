@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.19"   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
+VER = "c1.20"   # c1.20: contribuciones de los pilotos (plugin CDSN de EDMC) y efectividad por sistema
+# antes: c1.19   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
 MAD = ZoneInfo("Europe/Madrid")
@@ -170,6 +171,43 @@ def hotspots_nuestros(F, niv):
     return [f"[[{k}]]: " + "; ".join(v) for k, v in sorted(G.items(), key=lambda t: (niv.get(t[0].lower(), 9), -len(t[1])))]
 
 
+TIPO_CTB = {"mision": "misiones", "comercio": "comercio", "mineria": "minería", "bonos": "bonos", "recompensa": "recompensas",
+            "exploracion": "exploración", "zc": "combate"}
+
+
+def contribuciones(C, sis, S):
+    """c1.20: ranking de 7 días por piloto y, por sistema, acciones por día frente a la influencia de CDSN tras cada tick."""
+    if not C or not C.get("_ok"):
+        return [], []
+    por = {}
+    for x in C.get("semana") or []:
+        o = por.setdefault(x["cmdr"], {"n": 0, "inf": 0, "v": 0, "t": {}})
+        o["n"] += x.get("n") or 0
+        o["inf"] += x.get("inf") or 0
+        o["v"] += x.get("v") or 0
+        o["t"][x.get("tipo")] = o["t"].get(x.get("tipo"), 0) + (x.get("n") or 0)
+    L = []
+    if por:
+        tn, ti = sum(o["n"] for o in por.values()), sum(o["inf"] for o in por.values())
+        L.append(f"total: {len(por)} piloto{'' if len(por) == 1 else 's'} · {tn} acciones · +{ti} de influencia (misiones)")
+        for c, o in sorted(por.items(), key=lambda t: (-t[1]["inf"], -t[1]["n"]))[:10]:
+            L.append(f"{c}: {o['n']} acciones (" + ", ".join(f"{k} {TIPO_CTB.get(t, t)}" for t, k in sorted(o["t"].items(), key=lambda t: -t[1]))
+                     + f") · +{o['inf']} inf. · {o['v'] / 1e6:.1f} M Cr")
+    hace7 = (datetime.now(MAD) - timedelta(days=7)).strftime("%Y-%m-%d")
+    dias = {}
+    for x in C.get("dias") or []:
+        if x.get("dia", "") >= hace7 and x.get("sistema") in sis:
+            dias.setdefault(x["sistema"], []).append(x)
+    E = []
+    t8 = time.time() - 8 * 86400
+    for n, X in sorted(dias.items(), key=lambda t: -sum(x.get("n") or 0 for x in t[1])):
+        acc = " ".join(f"{x['dia'][8:10]}/{x['dia'][5:7]}:{x['n']}" + (f"(+{x['inf']})" if x.get("inf") else "") for x in sorted(X, key=lambda x: x["dia"]))
+        hi = [(t, v) for t, v in (sis[n].get("hinf") or []) if t >= t8]
+        inf = " → ".join(f"{datetime.fromtimestamp(t, MAD):%d/%m} {v:.1f}".replace(".", ",") for t, v in hi) or "sin datos de tick"
+        E.append(f"{S(n)}: acciones {acc} · influencia {inf}")
+    return L, E[:15]
+
+
 def preparar(F, H, A, tope):
     S, FA = Dic("#"), Dic("@")
     ahora = time.time()
@@ -310,6 +348,15 @@ def preparar(F, H, A, tope):
         partes["OPERACIONES PROPIAS DE CDSN (las hace el escuadrón a propósito; lo que pase por ellas NO es un ataque)"] = [
             f"{S(o['sys'])}: {o['txt']}" + (f" · hasta el {datetime.fromtimestamp(o['hasta'], MAD):%d/%m}" if o.get("hasta") else "")
             for o in OPS]
+    # c1.20: lo que comparten nuestros pilotos con el plugin CDSN de EDMC (servidor de Cloudflare, vía alertas.py)
+    try:
+        Lc2, Le = contribuciones(AL.cargar_ctb(), sis, S)
+        if Lc2:
+            partes["CONTRIBUCIONES DE NUESTROS PILOTOS (plugin CDSN de EDMC, últimos 7 días; no todos los pilotos lo usan)"] = Lc2
+        if Le:
+            partes["EFECTIVIDAD: LO QUE HICIMOS EN CADA SISTEMA Y CÓMO SE MOVIÓ LA INFLUENCIA DE CDSN (acciones por día UTC · influencia tras cada tick)"] = Le
+    except Exception as e:
+        print("Contribuciones:", e)
     OB.sort(key=lambda t: grupo(t[0]))
     OB = [(n, t + (f" · avisar a {cmdr[n.lower()]}" if n.lower() in cmdr else "")) for n, t in OB]
     if OB:
@@ -558,6 +605,12 @@ actual; di que hace falta que alguien salte al sistema con EDMC encendido y haga
 - Distingue lo que es un peligro real de lo que no (p. ej. Powerplay, o una bajada pequeña en un sistema con mucha ventaja).
 - Mira tendencias (varios días), no solo el último cambio.
 - Lo que hagan los comandantes antes del próximo tick cuenta para ese tick: si algo es urgente, di cuánto queda.
+- Si hay CONTRIBUCIONES DE NUESTROS PILOTOS, reconoce en una frase a los que más han aportado (por su nombre de CMDR) y dónde \
+se ha empujado. No todos los pilotos usan el plugin: no digas que nadie ha hecho nada si no aparecen.
+- Con EFECTIVIDAD: si se trabajó en un sistema y la influencia de CDSN no subió en el tick siguiente, dilo (puede haber alguien \
+trabajando en contra o esa actividad no rinde) y propón otra (p. ej. comercio con beneficio o datos de exploración en vez de \
+misiones). Si subió, reconócelo. Solo con lo que esté en los datos.
+- Una alerta ACTIVIDAD NUESTRA es gente de CDSN trabajando (lo dice el plugin): no es un ataque.
 - Prioriza: primero lo que puede costarnos un sistema, después oportunidades.
 - Las OPERACIONES PROPIAS las hace CDSN a propósito (p. ej. bajar nuestra influencia para que otra facción no se retire): \
 nunca las presentes como un ataque ni como un peligro; explícalas como lo que son y di si están saliendo bien.

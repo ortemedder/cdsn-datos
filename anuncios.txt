@@ -49,3 +49,11 @@ Porque los grandes planes del BGS se piensan sentado.
 **15 % de descuento** para Caballeros de Sion presentando la insignia del escuadrón.
 Probadores disponibles. Se ruega no despegar dentro.
 pie: Lujo con gravedad asistida · Garantía de 1.000 años luz sin atascos
+---
+¡CHURRERÍA ORBITAL SIÓN!
+~ Porque el hambre no entiende de zonas de conflicto
+img: anuncio-churreria.jpg
+¿Tres horas en una zona de conflicto y la tripa rugiendo más que los propulsores? Haz como **Paco99**: deja el asiento guardado con un cartelito y date el gusto. Churros recién fritos y chocolate espeso, servido con gravedad asistida para que no flote ni una gota.
+**Reparto por subespacio** a cualquier cabina de la burbuja: llegamos antes que los refuerzos.
+**Ración doble** para Caballeros de Sion que enseñen su puesto en Contribuciones.
+pie: ¡Aparca donde quieras y merienda como un Élite! · Garantía de crujencia

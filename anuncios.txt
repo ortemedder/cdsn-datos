@@ -57,3 +57,11 @@ img: anuncio-churreria.jpg
 **Reparto por subespacio** a cualquier cabina de la burbuja: llegamos antes que los refuerzos.
 **Ración doble** para Caballeros de Sion que enseñen su puesto en Contribuciones.
 pie: ¡Aparca donde quieras y merienda como un Élite! · Garantía de crujencia
+---
+ACADEMIA DE VUELO EXTREMO CDSN
+~ Domina el modo Flight Assist Off sin marear a tu mascota
+img: anuncio-academia.jpg
+¿Tu nave da más vueltas que la ruleta del Almirantazgo cada vez que apagas el asistente de vuelo? ¿Tu gato ya no quiere subir a bordo? En la Academia aprenderás a derrapar alrededor de una estación, a girar sobre tu propio eje sin soltar el refresco y a aterrizar en un portanaves sin rayar la pintura.
+Clases dirigidas por **CannaXplorer**, instructor veterano: maniobras imposibles garantizadas o te devolvemos la dignidad.
+**Primera clase gratis** para Caballeros de Sion. Bolsa para el mareo incluida.
+pie: Clases particulares en órbita · Simulador integral · Instructores veteranos

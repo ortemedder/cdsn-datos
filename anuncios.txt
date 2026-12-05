@@ -37,12 +37,13 @@ pie: Veritas est vita
 ---
 ¿Te cuentan que KERWIN a terminado la Vulture?
 ~ ¡Es un un gran bulo, es falso!
+cmdr: KERWIN LEN-DAO
 Hay que terminar con esas mentiras que empañan nuestra convivencia, ignóralo, la Vulture sigue en en taller.
 pie: Veritas est vita
 ---
----
 ¡KERWIN LEN DAO CO. ABRE EN LA CUBIERTA 7!
 ~ Los mejores inodoros de la burbuja
+cmdr: KERWIN LEN-DAO
 img: anuncio-kerwin.jpg
 ¿Cansado de leer el parte de guerra flotando en gravedad cero? En **Kerwin Len Dao Co.** te ofrecemos asiento con amortiguación anti-G, descarga **HYDRO-VAC 3000** que no despresuriza la cabina y un revistero homologado para **La Crónica de Sion**.
 Porque los grandes planes del BGS se piensan sentado.
@@ -68,6 +69,7 @@ pie: Clases particulares en órbita · Simulador integral · Instructores vetera
 ---
 ¡NO HAY EXCUSAS PARA NO JUGAR!
 ~ Si CeroPatatero puede ser ÉLITE V, tú también
+cmdr: CERO PATATERO
 img: anuncio-ceropatatero.jpg
 Ocho niños, una radio a todo volumen, coches de juguete por el suelo y un robot que no deja de pitar… y aun así **CeroPatatero** no suelta los mandos. Con los cascos puestos y la mirada en el radar, sube influencia mientras la merienda se enfría.
 ¿Que tienes cena familiar? ¿Que mañana madrugas? ¿Que el gato se ha subido al teclado? **Excusas de piloto de Sidewinder.**

@@ -85,3 +85,12 @@ Ha visitado cientos de veces a todos los ingenieros de la galaxia. Más de una v
 **Servicios:** configuraciones de combate, minería y exploración; diagnóstico de naves «de serie»; consultas de madrugada sin cita previa.
 **Primera revisión gratis** para Caballeros de Sion. Las cajas de azulejos no se tocan: llevan ahí desde la última reforma.
 pie: Incansable · Lo sabe todo · Si no está al máximo, no está terminado
+---
+LABORATORIO DE CÓDIGO KASH VEGA
+~ Cada fotograma cuenta
+img: anuncio-kash.jpg
+Habla COBOL con los mainframes, discute en Pascal, piensa en C, calcula en Fortran y sueña en Python. Le saca los datos a SQL sin preguntar y a Java sin quejarse. Linux, AmigaOS, Windows 95 o Apple: **Kash Vega** conoce todos los sistemas, incluidos los que ya nadie recuerda.
+Su taller es un mar de papel continuo e impresoras que no paran, todo en busca del código perfecto: **ese fotograma por segundo de más** y esa iluminación tan nítida que no sabrás si estás en la cabina o en el salón.
+**Servicios:** optimización de equipos, gráficos al límite y rescate de ordenadores que «ya no daban más». Mientras tanto, su copiloto de prácticas ya pilota mejor que muchos veteranos.
+**Diagnóstico gratis** para Caballeros de Sion. Si tu ordenador hace ruido de reactor, tráelo.
+pie: Ningún lenguaje se le resiste · Ningún sistema le es ajeno · Más FPS, menos excusas

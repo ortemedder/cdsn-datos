@@ -209,3 +209,6 @@ Yin Sector ZU-Y b3 = colonizado (arquitecto oculto)
 
 # Nuevos 01/12/2026
 Swoilz OY-E b3-0 = heredado
+
+# Nuevos 07/12/2026
+Swoilz PY-E b3-1 = heredado

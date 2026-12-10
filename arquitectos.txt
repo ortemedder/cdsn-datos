@@ -215,3 +215,6 @@ Swoilz PY-E b3-1 = heredado
 
 # Nuevos 09/12/2026
 HIP 102444 = heredado
+
+# Nuevos 10/12/2026
+Swoilz BM-C d34 = heredado

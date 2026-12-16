@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.23"   # c1.23: conflictos terminados (estado vacío) como TERMINADO ganado/perdido/empate
+VER = "c1.24"   # c1.24: sin la mera presencia (colonizados por otros e históricos sin control), salvo conflicto o retirada
+# antes: c1.23   # c1.23: conflictos terminados (estado vacío) como TERMINADO ganado/perdido/empate
 # antes: c1.22   # c1.22: parte más ligero (sin MINERÍA ni VECINOS A ≤20 LY; orígenes resumidos; diccionario solo con lo repetido)
 # c1.21: órdenes del almirante (ordenes.txt) y comprobador de cifras
 # c1.20: c1.20: contribuciones de los pilotos (plugin CDSN de EDMC) y efectividad por sistema
@@ -368,6 +369,15 @@ def preparar(F, H, A, tope):
                         cmdr[a.lower()] = miem[b.lower()]
     except OSError:
         pass
+    # c1.24: fuera la mera presencia (colonizados por otros e históricos sin control): solo entran si hay conflicto o retirada
+    if miem:   # sin la lista de miembros no se sabe cuáles son de CMDRs de CDSN: no se quita nada
+        def serio(s_):
+            return bool(s_.get("conflictos")) or "Retreat" in (s_.get("activos") or []) + (s_.get("pendientes") or []) \
+                or 0 < (s_.get("inf") or 0) < 2.5
+        quitar = [n for n, s_ in sis.items() if not (s_.get("ctrl") or niv.get(n.lower()) or n.lower() in cmdr or serio(s_))]
+        for n in quitar:
+            del sis[n]
+        print(f"Mera presencia fuera del parte: {len(quitar)} sistemas")
     Lc = [f"{S(n)}: {cmdr[n.lower()]}" for n in sis if n.lower() in cmdr]
     if Lc:
         partes["SISTEMAS DE CMDRS DE CDSN (su arquitecto es del escuadrón: si su sistema está en peligro, «avisar a» ese CMDR)"] = Lc
@@ -537,8 +547,8 @@ def preparar(F, H, A, tope):
         for f, r in (F.get("rivales") or {}).items()] or ["ninguno"]
     partes["VECINOS QUE AVANZAN HACIA NOSOTROS"] = [
         f"{FA(f)}: desde " + (lambda o: (S(o[0]) + (f" y {len(o) - 1} más" if len(o) > 1 else "")) if o else "?")(v.get('orig') or []) + " -> objetivos " +   # c1.22: solo el primer origen y cuántos más
-        " ".join(f"{S(x)}({r1(d)}ly)" for x, d in sorted((v.get('obj') or {}).items(), key=lambda t: t[1])[:8])
-        for f, v in (F.get("vec_av") or {}).items()] or ["ninguno"]
+        " ".join(f"{S(x)}({r1(d)}ly)" for x, d in sorted(((x, d) for x, d in (v.get('obj') or {}).items() if x in sis), key=lambda t: t[1])[:8])
+        for f, v in (F.get("vec_av") or {}).items() if any(x in sis for x in v.get('obj') or {})] or ["ninguno"]   # c1.24: solo hacia lo nuestro
     # c1.22: fuera la sección MINERÍA (compras de cada estación): ya van «minerales que mejor pagan», anillos, hotspots y ⭐ puntos
     # c1.15: puntos de minería (overlaps) DENTRO de nuestros sistemas, destacados
     OV = {(x.get("sys"), x.get("m")): x for x in ((A or {}).get("overlaps") or [])}

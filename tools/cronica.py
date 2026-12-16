@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.21"   # c1.21: órdenes del almirante (ordenes.txt) y comprobador de cifras
+VER = "c1.22"   # c1.22: parte más ligero (sin MINERÍA ni VECINOS A ≤20 LY; orígenes resumidos; diccionario solo con lo repetido)
+# c1.21: órdenes del almirante (ordenes.txt) y comprobador de cifras
 # c1.20: c1.20: contribuciones de los pilotos (plugin CDSN de EDMC) y efectividad por sistema
 # antes: c1.19   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -523,26 +524,10 @@ def preparar(F, H, A, tope):
         f"{FA(f)}: veces {r.get('veces')}, motivo {r.get('motivo')}, sistemas {' '.join(S(x) for x in r.get('sis') or [])}"
         for f, r in (F.get("rivales") or {}).items()] or ["ninguno"]
     partes["VECINOS QUE AVANZAN HACIA NOSOTROS"] = [
-        f"{FA(f)}: desde {' '.join(S(x) for x in v.get('orig') or [])} -> objetivos " +
+        f"{FA(f)}: desde " + (lambda o: (S(o[0]) + (f" y {len(o) - 1} más" if len(o) > 1 else "")) if o else "?")(v.get('orig') or []) + " -> objetivos " +   # c1.22: solo el primer origen y cuántos más
         " ".join(f"{S(x)}({r1(d)}ly)" for x, d in sorted((v.get('obj') or {}).items(), key=lambda t: t[1])[:8])
         for f, v in (F.get("vec_av") or {}).items()] or ["ninguno"]
-    L = []
-    for n, s in sis.items():
-        an = s.get("anillos") or {}
-        hot = s.get("hot") or {}
-        if an or hot:
-            L.append(f"{S(n)}: anillos " + ", ".join(f"{k.replace(n + ' ', '')}({v.get('c')},{v.get('res', '?')})" for k, v in an.items())
-                     + (" · hotspots " + ", ".join(f"{k.replace(n + ' ', '')}:" + "+".join(f"{m}x{c}" for m, c in v.items() if m != 't')
-                                                for k, v in hot.items()) if hot else ""))
-        compra = [f"{e}:{m['n']} {m['p']} (precio de hace {int((time.time() - ((x.get('mer') or {}).get('t') or 0)) / 86400)} días)"   # c1.13: con fecha
-                  for e, x in (s.get("estaciones") or {}).items()
-                  for m in ((x.get("mer") or {}).get("min") or [])[:3] if m.get("d") and (x.get("mer") or {}).get("t")]
-        if compra:
-            L.append(f"{S(n)}: compran {'; '.join(compra[:4])}")
-    for n, l in ((A or {}).get("ovl_cerca") or {}).items():
-        if n in sis:
-            L.append(f"{S(n)}: overlaps cerca " + ", ".join(f"{o[1]} en {S(o[0])} a {o[2]}ly" for o in l[:3]))
-    partes["MINERÍA (anillos, hotspots, compras, overlaps)"] = L or ["sin datos"]
+    # c1.22: fuera la sección MINERÍA (compras de cada estación): ya van «minerales que mejor pagan», anillos, hotspots y ⭐ puntos
     # c1.15: puntos de minería (overlaps) DENTRO de nuestros sistemas, destacados
     OV = {(x.get("sys"), x.get("m")): x for x in ((A or {}).get("overlaps") or [])}
     est_min = []
@@ -561,19 +546,7 @@ def preparar(F, H, A, tope):
         L.append(f"{S(n)} {a.get('gov')} facción {FA(a.get('fac'))} est {a.get('est') or '-'} pob {a.get('pob') or '-'} "
                  f"puerto {a.get('pad') or '?'} cerca de " + " ".join(f"{S(x)}({d}ly)" for x, d in cerca))
     partes[f"SISTEMAS ANÁRQUICOS A ≤{(A or {}).get('radio', 30)} LY DE LOS NUESTROS"] = L or ["sin datos"]
-    # --- vecinos con algo ---
-    L = []
-    for n, v in sorted((F.get("vecinos") or {}).items(), key=lambda t: t[1].get("ly", 99)):
-        ly = v.get("ly") or 99
-        if v.get("propio") or n in sis or ly <= 0:
-            continue                            # los nuestros ya van arriba
-        if ((v.get("exp") or v.get("ret")) and ly <= 20) or ly <= 10:
-            L.append(f"{S(n)} {r1(v.get('ly'))}ly de {S(v.get('junto'))} nfac {v.get('nfac')}"
-                     + (" exp: " + ", ".join(f"{FA(e.get('n'))}({e.get('est')})" for e in v.get("exp") or []) if v.get("exp") else "")
-                     + (" ret: " + ", ".join(FA(e.get("n") if isinstance(e, dict) else e) for e in v.get("ret") or []
-                                             if not isinstance(e, dict) or (e.get("inf") or 0) < 2.5)
-                        if any(not isinstance(e, dict) or (e.get("inf") or 0) < 2.5 for e in v.get("ret") or []) else ""))
-    partes["VECINOS A ≤20 LY CON EXPANSIONES/RETIRADAS, O A ≤10 LY"] = L or ["ninguno"]
+    # c1.22: fuera «VECINOS A ≤20 LY»: lo que puede llegar a nuestros sistemas ya va en «VECINOS QUE AVANZAN HACIA NOSOTROS»
     # --- candidatos a expansión ---
     L = [f"{S(n)} {r1(e.get('ly'))}ly de {S(e.get('junto'))} nfac {e.get('nfac')} pob {e.get('pob')} controla {FA(e.get('ctrl_n'))}"
          for n, e in sorted((F.get("expansion") or {}).items(), key=lambda t: t[1].get("ly", 99))[:20]]
@@ -615,13 +588,25 @@ def preparar(F, H, A, tope):
         L.append(f"{datetime.fromtimestamp(t, MAD):%d/%m %H:%M} [{sec}] {txt}")
     partes["NOTICIAS DEL ESCUCHA (últimas 48 h; los resúmenes diarios van con [resumen])"] = L or ["ninguna"]
 
-    def montar(p):
+    def montar(p, junto=False):
         cab = (f"DATOS DE CABALLEROS DE SION (CDSN) · generados {hoy:%d/%m/%Y %H:%M} (hora de España)\n"
                f"Último tick global: {datetime.fromtimestamp(tg, MAD):%d/%m %H:%M} · siguiente tick hacia "
                f"{datetime.fromtimestamp(tick_sig(F, tg), MAD):%d/%m %H:%M}\n"
                f"Sistemas controlados por CDSN: {len(ctrl)}. De ellos, con dato nuevo recibido después del último tick: {len(al_dia)} "
                f"(los demás aún no los ha visitado nadie que suba datos; su información es de antes del tick)\n")
         cuerpo = "\n\n".join(f"== {k} ==\n" + "\n".join(v) for k, v in p.items())
+        if junto:   # c1.22: los sistemas y facciones que salen una sola vez van con su nombre y no entran en el diccionario
+            ls, lf = [], []
+            for D_, pre, out in ((S, "#", ls), (FA, "@", lf)):
+                inv = {i: n for n, i in D_.d.items()}
+                rx = re.compile(re.escape(pre) + r"(\d+)(?!\d)")
+                cnt = {}
+                for m in rx.finditer(cab + cuerpo):
+                    cnt[int(m.group(1))] = cnt.get(int(m.group(1)), 0) + 1
+                uno = {i for i, c in cnt.items() if c == 1 and i in inv}
+                cuerpo = rx.sub(lambda m: inv[int(m.group(1))] if int(m.group(1)) in uno else m.group(0), cuerpo)
+                out.extend(f"{pre}{i} = {inv[i]}" for i in sorted(inv) if i not in uno and i in cnt)
+            return cab + "\n== DICCIONARIO DE SISTEMAS ==\n" + "\n".join(ls) + "\n\n== DICCIONARIO DE FACCIONES ==\n" + "\n".join(lf) + "\n\n" + cuerpo
         return cab + "\n== DICCIONARIO DE SISTEMAS ==\n" + S.lista() + "\n\n== DICCIONARIO DE FACCIONES ==\n" + FA.lista() + "\n\n" + cuerpo
 
     texto = montar(partes)
@@ -637,8 +622,9 @@ def preparar(F, H, A, tope):
     # c1.6: orden de los puntos del parte (lo hace el código al recibirlo): 0 = se puede perder hoy, luego el grupo
     orden = {n: (0 if (ALx.get(n) or {}).get("critico") else grupo(n)) for n in sis}
     orden = {n: r for n, r in orden.items() if r < 99}
+    texto_n, texto = texto, montar(partes, junto=True)   # texto_n (todo con #N) solo sirve para el comprobador de cifras
     return texto, {"al_dia": len(al_dia), "ctrl": len(ctrl), "tick": tg, "car": len(texto), "oblig": OB, "critico": bool(OB), "orden": orden,
-                   "foto": foto, "nums": numeros(texto, [n for n, _ in sorted(S.d.items(), key=lambda t: t[1])]),
+                   "foto": foto, "nums": numeros(texto_n, [n for n, _ in sorted(S.d.items(), key=lambda t: t[1])]),
                    "tokens_aprox": int(len(texto) / 3.2), "nombres": list(S.d),
                    "dic_s": [n for n, _ in sorted(S.d.items(), key=lambda t: t[1])],
                    "dic_f": [n for n, _ in sorted(FA.d.items(), key=lambda t: t[1])]}
@@ -649,7 +635,7 @@ su escuadrón. Cada día escribes el «Parte del día», la portada de La Cróni
 a las {publicar} (hora de España) antes de jugar.
 
 Te paso los datos del BGS que recoge nuestro escucha de EDDN. Los sistemas van como #N y las facciones como @N: usa los \
-diccionarios para saber sus nombres. En tu respuesta escribe SIEMPRE los nombres reales, nunca #N ni @N, y pon cada nombre de \
+diccionarios para saber sus nombres (los que salen una sola vez van ya con su nombre). En tu respuesta escribe SIEMPRE los nombres reales, nunca #N ni @N, y pon cada nombre de \
 SISTEMA entre dobles corchetes, por ejemplo [[Ndabangluya]] (las facciones sin corchetes).
 
 Reglas del BGS (cúmplelas al razonar; no las expliques):

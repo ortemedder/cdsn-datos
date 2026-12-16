@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.22"   # c1.22: parte más ligero (sin MINERÍA ni VECINOS A ≤20 LY; orígenes resumidos; diccionario solo con lo repetido)
+VER = "c1.23"   # c1.23: conflictos terminados (estado vacío) como TERMINADO ganado/perdido/empate
+# antes: c1.22   # c1.22: parte más ligero (sin MINERÍA ni VECINOS A ≤20 LY; orígenes resumidos; diccionario solo con lo repetido)
 # c1.21: órdenes del almirante (ordenes.txt) y comprobador de cifras
 # c1.20: c1.20: contribuciones de los pilotos (plugin CDSN de EDMC) y efectividad por sistema
 # antes: c1.19   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
@@ -275,6 +276,9 @@ def cifras_dudosas(p, nums):
     return list(dict.fromkeys(malas))
 
 
+TIPO_C = {"war": "guerra", "civilwar": "guerra civil", "election": "elecciones"}
+
+
 def preparar(F, H, A, tope):
     S, FA = Dic("#"), Dic("@")
     ahora = time.time()
@@ -513,6 +517,14 @@ def preparar(F, H, A, tope):
     L = []
     for n, s in sis.items():
         for c in s.get("conflictos") or []:
+            if c.get("estado") not in ("active", "pending"):   # c1.23: estado vacío = el juego lo da por TERMINADO (marcador final)
+                g, p_ = c.get("ganados") or 0, c.get("perdidos") or 0
+                r = "GANADO" if g > p_ else "PERDIDO" if p_ > g else "EMPATE"
+                q = "; ".join(x for x in ((f"conservamos {c['en_juego']}" if r != "PERDIDO" else f"perdemos {c['en_juego']}") if c.get("en_juego") else "",
+                                          f"ganamos {c['en_juego_rival']}" if r == "GANADO" and c.get("en_juego_rival") else "") if x)
+                L.append(f"{S(n)}: TERMINADO · {TIPO_C.get(c.get('tipo'), c.get('tipo'))} contra {FA(c.get('contra'))} · {r} {g}-{p_}"
+                         + (f" · {q}" if q else "") + " (ya no se juega: no pidas combate ni votos ahí)")
+                continue
             L.append(f"{S(n)}: {json.dumps(c, ensure_ascii=False)}")
     partes["CONFLICTOS EN CURSO"] = L or ["ninguno"]
     # --- ataques, rivales, avances de vecinos, minería ---

@@ -14,6 +14,22 @@
 # descartada: trafico-HIP 107328-2026-11-25
 
 ---
+fecha: 2026-12-11
+icono: ⚔
+titulo: Victoria en HIP 101655
+sistema: HIP 101655
+id: victoria-HIP 101655-2026-12-11
+CDSN ganó el conflicto contra Natural Atese Front (4-0 días).
+
+---
+fecha: 2026-12-10
+icono: 🏆
+titulo: Récord de tráfico · 33 pilotos
+sistema: Benapus
+id: trafico-Benapus-2026-12-10
+33 pilotos pasaron por Benapus en un solo día: el récord de tráfico del sistema.
+
+---
 fecha: 2026-11-29
 icono: 📖
 titulo: ¿QUE HA VENDIDO?

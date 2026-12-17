@@ -218,3 +218,6 @@ HIP 102444 = heredado
 
 # Nuevos 10/12/2026
 Swoilz BM-C d34 = heredado
+
+# Nuevos 17/12/2026
+Swoilz HX-G b2-2 = heredado

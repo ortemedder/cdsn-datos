@@ -17,7 +17,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.27"   # c1.27: si Haiku se queda sin salida, se rescata lo que llegó completo (parte «recortado»); max_salida 64.000
+VER = "c1.27"   # c1.27: si Haiku se queda sin salida, se rescata lo que llegó completo (parte «recortado»); max_salida 70.000
 # antes: c1.26   # c1.26: tope de tokens realista (≈1,5 caracteres por token, contando las instrucciones) y tope 99.000
 # antes: c1.25   # c1.25: una línea opcional sobre el cuaderno de MK1 EL PADRINO (campo raxxla), un día de cada tres
 # antes: c1.24   # c1.24: sin la mera presencia (colonizados por otros e históricos sin control), salvo conflicto o retirada

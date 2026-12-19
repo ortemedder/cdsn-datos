@@ -3,3 +3,61 @@
 # Se escribe desde el Almirantazgo, pestaña 🌀 Raxxla.
 # Primera línea = título de la entrada (por ejemplo la fecha); el resto, el texto.
 # **así** = negrita. Una línea con solo --- separa dos entradas. La más nueva, arriba.
+
+19/12/2026 La Historia
+Raxxla es el misterio más viejo y más deliberadamente opaco de todo el universo de Elite. No es una facción ni un evento: es un lugar (o un estado) del que casi no hay hechos, solo capas de mito. Esto es lo que hay, separado entre canon de Elite Dangerous, tradición previa y lo que han dicho los desarrolladores.
+
+## Origen literario (fuera del canon de ED)
+
+La primera aparición es de 1980, en The Alien World: A Complete Illustrated Guide, de Steven Eisler (seudónimo de Robert Holdstock). En 1984 Holdstock escribió la novela corta Elite: The Dark Wheel, que venía empaquetada con el Elite original.
+
+Ahí Raxxla es un planeta mítico. El piloto Jason Ryder la buscaba y, poco antes de morir asesinado, dijo haber encontrado pruebas de que existía. El diálogo clave, de Rafe Zetter, es este:
+
+> Si existe, en Raxxla hay una construcción alienígena que es una puerta a otros universos, y todo lo que hay en esos universos en botín, tesoros, alienígenas y vida…
+
+La sospecha de la novela es que un cuerpo de pilotos de rango Elite ya la encontró, explota esa puerta y contrata asesinos para silenciar a quien se acerque, incluido el propio Ryder. Esa novela *no es canon* de Elite Dangerous. Drew Wagar, autor oficial de ED, ha dicho que sospecha que la descripción sigue siendo bastante fiel, pero Frontier no la trata como fuente vinculante.
+
+## Lo que dice el juego (canon)
+
+En el Codex de Elite Dangerous, añadido con el capítulo 3.3, la entrada de Raxxla es el texto canónico más largo que existe. Empieza con un brindis atribuido al Dark Wheel:
+
+> “¡Por la joya que arde en la frente de la madre de las galaxias! ¡Por la susurradora en el witch-space, la sirena del vacío más profundo! El duelo del padre, el pesar del amante y el anhelo de nuestros corazones vagabundos. ¡Por Raxxla!”
+
+El resto del Codex dice, en esencia:
+
+- La leyenda circula en susurros desde hace siglos. Encontrarla habría sido el objetivo principal del Dark Wheel, una supuesta fraternidad de cazadores de leyendas de los primeros días del viaje interestelar. Su ubicación sería un secreto mortal.
+- La mención escrita más antigua es de *2296*, en el diario de Art Tornqvist, mecánico de a bordo en Tau Ceti. Su pareja Cora volvía borracha cada noche con historias absurdas (un mapa a un alijo pirata, etc.) y él responde con sarcasmo: “Ya puestos, a lo mejor buscamos Raxxla”. El contexto deja claro que el mito ya circulaba antes de esa fecha.
+- Las versiones se contradicen tanto como las de Atlantis, El Dorado o el reino del Preste Juan. Se ha descrito como desde una luna anodina hasta un estado de iluminación cósmica. Las historias más antiguas coinciden solo en dos cosas: que Raxxla es un lugar concreto y que guarda un secreto místico.
+- Varias versiones hablan de un artefacto alienígena, el *Omphalos Rift: una puerta o túnel a universos paralelos. Esos detalles se parecen tanto al cuento infantil *Princess Astrophel and the Spiralling Stars que perdieron credibilidad. Algunos buscadores insisten en que el autor del cuento escondió pistas reales para quien supiera leerlas.
+- El nombre ejerce una fascinación rara, comparada con el fernweh (nostalgia de un sitio que nunca has visto). Más de un cazatesoros ha dedicado la vida entera a buscarla y no ha vuelto con nada.
+- También alimenta teorías de conspiración: que ya la encontró una cábala o un tirano y usa su poder para dominar a la humanidad en secreto.
+- Cierre del Codex: todo explorador sale a buscarla convencido de haber separado el hilo de verdad del mar de rumores; si alguien lo ha conseguido, ha callado.
+
+“Omphalos” en griego antiguo significa ombligo, el centro. El omphalos de Delfos era el centro del mundo. Cuando el Codex llegó al juego, el cuartel de Aegis en las Pléyades pasó a llamarse Delphi. Puede ser coincidencia; la comunidad no lo da por casualidad.
+
+## El Dark Wheel
+
+En la tradición clásica, el Dark Wheel es una unidad semilegendaria de pilotos que perseguían mitos: ciudades fabulosas, mundos paralelos, viajeros del tiempo, planetas que parecían el viejo “cielo” de las leyendas terrestres. Estaban ligados a Raxxla. El único miembro nombrado con cierta solidez en esa tradición es Jason Ryder, Elite, asesinado antes de 3125; lo que sabía se perdió con él.
+
+En Elite Dangerous existe una facción menor llamada The Dark Wheel, con presencia histórica en Shinrarta Dezhra (el sistema de los pilotos Elite, permit-locked). Han salido misiones suyas que mencionan “el gran misterio”, casi siempre entregas de carga triviales. No está confirmado que esa facción de BGS sea la fraternidad de la leyenda o solo un nombre reciclado.
+
+## Lo que han dicho Frontier
+
+Aquí el lore se cruza con el metajuego, y es la parte que mantiene viva la caza:
+
+- David Braben, el 8 de julio de 2014 en el BAFTA Games Showcase, respondió a Drew Wagar: “Sí. Y sabemos dónde está.” Wagar entendió el “sabemos” como Frontier Developments. Lo ha repetido en 2015, 2019 y 2021. Michael Brookes (productor ejecutivo) se lo confirmó también en términos inequívocos.
+- Brookes dijo en su momento que no habría pistas. Luego matizó: hay que hacer “un poquito” obvio para que la gente sepa qué está haciendo, pero “no hay nada que revelar en esta fase”.
+- En una entrevista con el jugador DJTruthsayer: está en la Vía Láctea, y es un viaje que cada uno tiene que hacer por su cuenta.
+- Según el comandante Ascorbius, presente en un Q&A de Lavecon, Brookes dijo que el sistema donde está Raxxla ya había sido visitado al menos una vez: alguien saltó, quizá recogió combustible, y se fue. La interpretación de que por eso no está en un sistema con permiso es de Ascorbius, no una cita literal de Brookes. Los grandes bloqueos de permiso de la 2.4 llegaron después de algunas de esas conversaciones, así que tampoco cierra el tema.
+- Se ha contado que la localización está en un cuaderno cerrado en el despacho de Braben, y que durante años solo Braben y Brookes la conocían.
+
+Frontier no ha publicado coordenadas, captura ni confirmación pública de que alguien la haya identificado. A octubre de 2026 sigue sin un descubrimiento aceptado por la comunidad.
+
+## Lecturas habituales (especulación, no lore)
+
+La comunidad lleva una década barajando las mismas hipótesis: que está cerca de Sol porque el mito ya existía en 2296, con naves primitivas; que está en alguno de los sistemas colocados a mano del Elite de 1984 (Lave, Diso, Leesti, Zaonce…); que el Omphalos Rift es literal y conecta con el witch-space o con otra galaxia; que la joya “en la frente de la madre de las galaxias” apunta a un cuerpo concreto respecto al núcleo o a alguna nebulosa; que quien la encuentra no puede o no quiere contarlo. Ninguna de esas lecturas está confirmada.
+
+En relatos no canónicos posteriores (fanfic y alguna ficción de la era Frontier, como Mutabilis de Wagar o Darkness Falls) Raxxla aparece como artefacto itinerante entre galaxias o como base de un grupo de Elites que abusa de la puerta. Eso es tradición, no texto del juego.
+
+En resumen: dentro de ED, Raxxla es un lugar real según los desarrolladores, un secreto místico según el Codex, posiblemente ligado a una puerta alienígena llamada Omphalos Rift, buscado por el Dark Wheel desde antes de 2296, y todavía no reclamado por nadie de forma verificable. El resto es el brindis, el diario de Tornqvist y el silencio de quien, si llegó, no volvió a hablar.
+Aquí te dejo lo que yo e conseguí reunir y es de donde parte mi investigación

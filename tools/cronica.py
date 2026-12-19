@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.25"   # c1.25: una línea opcional sobre el cuaderno de MK1 EL PADRINO (campo raxxla), un día de cada tres
+VER = "c1.26"   # c1.26: tope de tokens realista (≈1,5 caracteres por token, contando las instrucciones) y tope 99.000
+# antes: c1.25   # c1.25: una línea opcional sobre el cuaderno de MK1 EL PADRINO (campo raxxla), un día de cada tres
 # antes: c1.24   # c1.24: sin la mera presencia (colonizados por otros e históricos sin control), salvo conflicto o retirada
 # antes: c1.23   # c1.23: conflictos terminados (estado vacío) como TERMINADO ganado/perdido/empate
 # antes: c1.22   # c1.22: parte más ligero (sin MINERÍA ni VECINOS A ≤20 LY; orígenes resumidos; diccionario solo con lo repetido)
@@ -655,12 +656,13 @@ def preparar(F, H, A, tope):
         return cab + "\n== DICCIONARIO DE SISTEMAS ==\n" + S.lista() + "\n\n== DICCIONARIO DE FACCIONES ==\n" + FA.lista() + "\n\n" + cuerpo
 
     texto = montar(partes)
-    # tope: recortar primero lo menos importante (aprox. 3,2 caracteres por token)
+    # tope: recortar primero lo menos importante. c1.26: medido con lo que se envía de verdad (texto junto + instrucciones);
+    # en los partes reales sale ≈1,6 caracteres por token, se usa 1,5 para ir con margen
     orden = ["MEJORES CANDIDATOS PARA EXPANDIRNOS (20 más cercanos)", "VECINOS A ≤20 LY CON EXPANSIONES/RETIRADAS, O A ≤10 LY",
              "HISTORIAL DE INFLUENCIA DE LAS OTRAS FACCIONES (últimos puntos, del más viejo al más nuevo)",
              "NOTICIAS DEL ESCUCHA (últimas 48 h; los resúmenes diarios van con [resumen])"]
     for k in orden:
-        while len(texto) / 3.2 > tope and k in partes and len(partes[k]) > 5:
+        while tokens_est(montar(partes, junto=True)) > tope and k in partes and len(partes[k]) > 5:
             partes[k] = partes[k][:len(partes[k]) * 3 // 4] + [f"... (recortado por tamaño)"]
             texto = montar(partes)
     foto = {n: [round(s_.get("inf") or 0, 2), round((s_.get("inf") or 0) - (s_.get("segunda_inf") or 0), 2)] for n, s_ in sis.items()}
@@ -670,9 +672,14 @@ def preparar(F, H, A, tope):
     texto_n, texto = texto, montar(partes, junto=True)   # texto_n (todo con #N) solo sirve para el comprobador de cifras
     return texto, {"al_dia": len(al_dia), "ctrl": len(ctrl), "tick": tg, "car": len(texto), "oblig": OB, "critico": bool(OB), "orden": orden,
                    "foto": foto, "nums": numeros(texto_n, [n for n, _ in sorted(S.d.items(), key=lambda t: t[1])]),
-                   "tokens_aprox": int(len(texto) / 3.2), "nombres": list(S.d),
+                   "tokens_aprox": tokens_est(texto), "nombres": list(S.d),
                    "dic_s": [n for n, _ in sorted(S.d.items(), key=lambda t: t[1])],
                    "dic_f": [n for n, _ in sorted(FA.d.items(), key=lambda t: t[1])]}
+
+
+def tokens_est(texto):
+    """c1.26: tokens de entrada aproximados del lote: datos + instrucciones, a 1,5 caracteres por token (con margen)."""
+    return int((len(texto) + len(INSTRUCCIONES)) / 1.5)
 
 
 INSTRUCCIONES = """Eres el oficial de inteligencia de Caballeros de Sion (CDSN), una facción menor del juego Elite Dangerous dirigida por \
@@ -1035,7 +1042,7 @@ def main():
     modo = (sys.argv[1] if len(sys.argv) > 1 else "auto").lower()
     cfg = lee("cronica_config.json", {})
     F, H, A = lee("faccion.json", {}), lee("historial.json", {}), lee("anarquicos.json", {})
-    texto, info = preparar(F, H, A, int(cfg.get("tope_tokens", 200000)))
+    texto, info = preparar(F, H, A, int(cfg.get("tope_tokens", 99000)))
     ahora = datetime.now(MAD)
     print(f"Datos: {info['car']:,} caracteres ≈ {info['tokens_aprox']:,} tokens; {info['al_dia']}/{info['ctrl']} sistemas al día")
     if modo == "local":

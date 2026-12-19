@@ -1,0 +1,4 @@
+# BITÁCORA DE MK1 EL PADRINO · 📈 ESPECTROGRAMAS
+# Se escribe desde el Almirantazgo, pestaña 🌀 Raxxla.
+# Primera línea = título; el resto, el texto. --- separa entradas. La más nueva, arriba.
+# img: padrino/archivo.png  ·  audio: padrino/archivo.mp3  (el botón 📎 del Almirantazgo las añade solo)

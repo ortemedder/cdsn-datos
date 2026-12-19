@@ -1,0 +1,5 @@
+# BITÁCORA DE MK1 EL PADRINO
+# Sale al abrir su bitácora en la sección «¿Dónde está RAXXLA?» de La Crónica.
+# Se escribe desde el Almirantazgo, pestaña 🌀 Raxxla.
+# Primera línea = título de la entrada (por ejemplo la fecha); el resto, el texto.
+# **así** = negrita. Una línea con solo --- separa dos entradas. La más nueva, arriba.

@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.24"   # c1.24: sin la mera presencia (colonizados por otros e históricos sin control), salvo conflicto o retirada
+VER = "c1.25"   # c1.25: una línea opcional sobre el cuaderno de MK1 EL PADRINO (campo raxxla), un día de cada tres
+# antes: c1.24   # c1.24: sin la mera presencia (colonizados por otros e históricos sin control), salvo conflicto o retirada
 # antes: c1.23   # c1.23: conflictos terminados (estado vacío) como TERMINADO ganado/perdido/empate
 # antes: c1.22   # c1.22: parte más ligero (sin MINERÍA ni VECINOS A ≤20 LY; orígenes resumidos; diccionario solo con lo repetido)
 # c1.21: órdenes del almirante (ordenes.txt) y comprobador de cifras
@@ -303,6 +304,28 @@ def preparar(F, H, A, tope):
             partes["ÓRDENES DEL ALMIRANTE (mandan sobre todo lo demás)"] = ORD
     except Exception as e:
         print("Órdenes:", e)
+    # c1.25: cuaderno de MK1 EL PADRINO (Raxxla): un día de cada tres, lo último de cada sección, corto (para una línea de ambiente)
+    if hoy.timetuple().tm_yday % 3 == 0:
+        try:
+            CP = []
+            for fi, nom in (("padrino_hipotesis.txt", "Hipótesis"), ("padrino.txt", "Dossier"), ("padrino_sistemas.txt", "Sistemas y vectores"), ("padrino_espectros.txt", "Espectrogramas")):
+                try:
+                    with open(ruta(fi), encoding="utf-8") as f:
+                        txt = f.read()
+                except OSError:
+                    continue
+                for b in re.split(r"^---\s*$", txt, flags=re.M):
+                    if re.search(r"^\s*\[off\]\s*$", b, flags=re.M | re.I):
+                        continue
+                    L_ = [l for l in b.split("\n") if l.strip() and not l.strip().startswith("#") and not re.match(r"\s*(img|imagen|audio)\s*:", l, re.I)]
+                    if L_:
+                        cu = re.sub(r"\[\[([^\]]+)\]\]", r"\1", " ".join(L_[1:]).replace("**", ""))
+                        CP.append(f"{nom} · {L_[0].strip()}: {cu[:260]}{'…' if len(cu) > 260 else ''}")
+                        break
+            if CP:
+                partes["CUADERNO DE MK1 EL PADRINO (búsqueda de Raxxla; solo para el campo «raxxla»)"] = CP
+        except Exception as e:
+            print("Cuaderno del Padrino:", e)
     # --- bastiones (imprescindibles.txt, a mano) e historicos (heredados de arquitectos.txt) ---
     niv, n_act = {}, 1
     try:
@@ -721,6 +744,7 @@ Responde SOLO con un objeto JSON válido, sin texto antes ni después, con esta 
 grupos: bastiones nivel 1, nivel 2, sistemas de CMDRs de CDSN, históricos y el resto; nada de «revisar» o «visitar»: di \
 la actividad concreta (combate, misiones, comercio, exploración); si el sistema es de un CMDR de CDSN, añade «avisar a NOMBRE»)
  "oportunidad": "una oportunidad para crecer o ayudar a CDSN",
+ "raxxla": "SOLO si en los datos está el CUADERNO DE MK1 EL PADRINO: una frase con gancho que empiece por «Según el cuaderno del Padrino…» sobre su última hipótesis o hallazgo, sin inventar nada; si no está, cadena vacía",
  "riesgo": "bajo" | "medio" | "alto"}}"""
 
 

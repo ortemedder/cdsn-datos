@@ -1,0 +1,13 @@
+# LISTA DE EXCLUSIÓN DE «¿DÓNDE ESTÁ RAXXLA?»
+# Lo que salga aquí no aparece en la sección de RAXXLA de La Crónica.
+#
+# Cómo se escribe:
+#  - Un nombre por línea (el nombre del portanaves, estación, cuerpo...).
+#  - * vale por cualquier texto: «Soontill *» quita Soontill 1, Soontill A 2...
+#  - Las líneas que empiezan por # no cuentan.
+#
+# Además, la web ya quita sola los cuerpos que solo llevan el nombre de su sistema.
+
+# Cuerpos conocidos del sistema Soontill (a petición de MK1 EL PADRINO)
+Soontill
+Soontill *

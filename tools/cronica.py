@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.26"   # c1.26: tope de tokens realista (≈1,5 caracteres por token, contando las instrucciones) y tope 99.000
+VER = "c1.27"   # c1.27: si Haiku se queda sin salida, se rescata lo que llegó completo (parte «recortado»); max_salida 64.000
+# antes: c1.26   # c1.26: tope de tokens realista (≈1,5 caracteres por token, contando las instrucciones) y tope 99.000
 # antes: c1.25   # c1.25: una línea opcional sobre el cuaderno de MK1 EL PADRINO (campo raxxla), un día de cada tres
 # antes: c1.24   # c1.24: sin la mera presencia (colonizados por otros e históricos sin control), salvo conflicto o retirada
 # antes: c1.23   # c1.23: conflictos terminados (estado vacío) como TERMINADO ganado/perdido/empate
@@ -804,6 +805,41 @@ def lee_json_modelo(txt):
     return json.loads(txt[i:j + 1])
 
 
+def rescata_json(txt):
+    """c1.27: el modelo se quedó sin tokens de salida a mitad del JSON. Se corta en el último valor completo
+    (cadena, objeto o lista cerrada) y se cierran las llaves y corchetes abiertos. None si no se puede."""
+    i = txt.find("{")
+    if i < 0:
+        return None
+    t, pila, cand, en_cad, esc = txt[i:], [], [], False, False
+    for k, c in enumerate(t):
+        if en_cad:
+            if esc:
+                esc = False
+            elif c == "\\":
+                esc = True
+            elif c == '"':
+                en_cad = False
+                cand.append((k + 1, list(pila)))
+        elif c == '"':
+            en_cad = True
+        elif c in "{[":
+            pila.append("}" if c == "{" else "]")
+        elif c in "}]" and pila:
+            pila.pop()
+            cand.append((k + 1, list(pila)))
+    for k, P in reversed(cand[-400:]):
+        try:
+            o = json.loads(t[:k].rstrip().rstrip(",") + "".join(reversed(P)))
+        except Exception:
+            continue
+        if isinstance(o, dict):
+            if isinstance(o.get("puntos"), list):     # un punto a medias (sin texto) no vale
+                o["puntos"] = [x for x in o["puntos"] if not isinstance(x, dict) or str(x.get("texto") or "").strip()]
+            return o
+    return None
+
+
 # ---------------------------------------------------------------------------------------------------
 # 3) Cuándo enviar y recoger
 # ---------------------------------------------------------------------------------------------------
@@ -987,6 +1023,18 @@ def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
         except Exception:
             p = None
         mot = roto(p, m)
+        print(f"  Salida: {tout:,} tokens, {len(txt):,} caracteres de texto (el resto es razonamiento); fin: {m.get('stop_reason')}")
+        if mot.startswith("cortado"):                 # c1.27: rescatar lo que llegó completo antes del corte
+            r = rescata_json(txt)
+            if isinstance(r, dict) and not (r.get("hacer") or []) and est.get("oblig"):
+                r["hacer"] = []                       # sin acciones: se ponen abajo las TAREAS OBLIGATORIAS
+                prueba = dict(r, hacer=[t for _, t in est["oblig"]])
+            else:
+                prueba = r
+            if isinstance(r, dict) and not roto(prueba, {}):
+                p, mot = r, ""
+                p["recortado"] = True
+                print("  Parte cortado por el límite de salida: rescatado lo que llegó completo")
         if not isinstance(p, dict):
             p = {"titular": "", "entradilla": "", "puntos": [], "hacer": [], "oportunidad": ""}
         p = traducir(p, est.get("dic_s") or [], est.get("dic_f") or [])
@@ -1001,7 +1049,7 @@ def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
             if cd:
                 p["cifras"] = cd
         if mot:
-            p.update({"roto": True, "motivo": mot, "bruto": txt[:1500]})
+            p.update({"roto": True, "motivo": mot, "bruto": txt[:1500], "bruto_fin": txt[-600:], "car_texto": len(txt)})
             est["roto"] = True    # c1.4: un parte roto no cuenta para la regla de 8 h (se puede mandar el siguiente)
             est["ult_normal"] = est.get("ult_normal_prev") or 0
     citados = set(re.findall(r"\[\[(.+?)\]\]", json.dumps(p, ensure_ascii=False)))

@@ -5,9 +5,9 @@
     "lun",
     "vie"
   ],
-  "hora": "10:00",
+  "hora": "05:45",
   "modelo": "opus",
-  "max_fichas": 5,
+  "max_fichas": 6,
   "max_busquedas": 10,
   "temas": "",
   "tope_mes": 8,

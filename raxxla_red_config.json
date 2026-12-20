@@ -1,11 +1,15 @@
 {
-  "_ayuda": "Parámetros de la búsqueda del 🛰 Archivo de la red (Raxxla). Se cambian en el Almirantazgo › 🌀 Raxxla › 🛰 Archivo de la red. dias: lun mar mie jue vie sab dom · hora: de Madrid, a partir de la cual busca (puede tardar hasta 15 min) · modelo: opus, sonnet o haiku · max_fichas: 1-10 · max_busquedas: 3-25 búsquedas web por vez · temas: algo en lo que fijarse además (opcional) · tope_mes: dólares al mes; al llegar, no busca más hasta el mes siguiente (0 = sin tope).",
+  "_ayuda": "Parámetros de la búsqueda del 🛰 Archivo de la red (Raxxla). Se cambian en el Almirantazgo › 🌀 Raxxla › 🛰 Archivo de la red. dias: lun mar mie jue vie sab dom · hora: de Madrid, a partir de la cual busca (puede tardar hasta 15 min) · modelo: opus, sonnet o haiku · max_fichas: 1-10 · max_busquedas: 3-25 búsquedas web por vez · temas: algo en lo que fijarse además (opcional) · tope_mes: dólares al mes; al llegar, no busca más hasta el mes siguiente (0 = sin tope). lote: true = por lote (50 % más barato en tokens, tarda hasta ~1 h; se recoge solo), false = al momento.",
   "activo": true,
-  "dias": ["lun", "vie"],
+  "dias": [
+    "lun",
+    "vie"
+  ],
   "hora": "10:00",
   "modelo": "opus",
   "max_fichas": 5,
   "max_busquedas": 10,
   "temas": "",
-  "tope_mes": 8
+  "tope_mes": 8,
+  "lote": true
 }

@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
 """r1.1 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+r1.5: guarda el detalle de cada búsqueda en raxxla_red_detalle.json (consultas que hizo la IA, páginas que leyó,
+      fichas que propuso y qué se hizo con cada una, con el motivo si se descartó); se ve en el Almirantazgo.
+      Modo «recuperar»: vuelve a bajar el resultado de un lote ya hecho (RAXXLA_LOTE_ID) solo para ver su detalle.
 r1.4: por lote (Message Batches, −50 % en tokens): se envía y se recoge sola en las comprobaciones siguientes
       (cada 15 min); suele tardar menos de 1 h. «lote» en la configuración; a petición se puede elegir.
 r1.3: búsqueda a petición desde el Almirantazgo (workflow_dispatch) con el modelo que se elija en ese momento
@@ -24,7 +27,9 @@ import datetime, json, os, re, sys, urllib.error, urllib.request, zoneinfo
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ARCHIVO = os.path.join(RAIZ, "raxxla_red.txt")
 ESTADO = os.path.join(RAIZ, "raxxla_red_estado.json")   # búsquedas hechas y lo que costó cada una
-CONFIG = os.path.join(RAIZ, "raxxla_red_config.json")   # parámetros (Almirantazgo › 🌀 Raxxla › 🛰 Archivo de la red)
+CONFIG = os.path.join(RAIZ, "raxxla_red_config.json")
+DETALLE = os.path.join(RAIZ, "raxxla_red_detalle.json")   # lo que contestó la IA en cada búsqueda (las 20 últimas)
+VISTO = {"consultas": [], "lecturas": [], "texto": ""}   # se va llenando con cada respuesta de la API   # parámetros (Almirantazgo › 🌀 Raxxla › 🛰 Archivo de la red)
 API = "https://api.anthropic.com/v1/messages"
 MODELOS = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5"}
 PRECIO = {"opus": (4.0, 20.0), "sonnet": (2.0, 10.0), "haiku": (0.10, 0.50)}   # $ por millón de tokens (entrada, salida)
@@ -172,6 +177,11 @@ def suma(uso, r, lote=False):
     k = "tout_lote" if lote else "tout"
     uso[k] = uso.get(k, 0) + u.get("output_tokens", 0)
     uso["busquedas"] = uso.get("busquedas", 0) + (u.get("server_tool_use") or {}).get("web_search_requests", 0)
+    for x in r.get("content") or []:   # para el detalle: qué buscó y qué leyó
+        if x.get("type") == "server_tool_use":
+            q = (x.get("input") or {}).get("query") or (x.get("input") or {}).get("url")
+            if q:
+                VISTO["consultas" if x.get("name") == "web_search" else "lecturas"].append(str(q)[:200])
 
 
 def sigue(cuerpo, r, uso):
@@ -195,9 +205,12 @@ def interpreta(r, uso, modelo):
              "coste": round((tin + til / 2) / 1e6 * a + (tout + tol / 2) / 1e6 * b + uso.get("busquedas", 0) * PRECIO_BUSQUEDA, 3)}
     if til:
         gasto["lote"] = True
+    if VISTO.get("lote_id"):
+        gasto["lote_id"] = VISTO["lote_id"]
     print(f"  {modelo}{' (lote)' if til else ''}: {gasto['tin']} tokens de entrada, {gasto['tout']} de salida, "
           f"{gasto['busquedas']} búsquedas · {gasto['coste']} $")
     texto = "".join(x.get("text", "") for x in r.get("content", []) if x.get("type") == "text")
+    VISTO["texto"] = texto[-4000:]
     m = re.search(r"\{.*\}", texto, re.S)
     if not m:
         print("La IA no devolvió el JSON:\n" + texto[-800:])
@@ -235,10 +248,28 @@ def recoge_lote(lote, existentes, dias):
     if res.get("type") != "succeeded":
         return {}, {"modelo": c["modelo"], "coste": 0, "lote": True, "nota": f"el lote terminó sin respuesta ({res.get('type', '?')})"}
     r, uso = res["message"], {}
+    for k, v in MODELOS.items():   # el modelo de verdad del lote (en «recuperar» no se sabe de antemano)
+        if str(r.get("model", "")).startswith(v):
+            c["modelo"] = k
     suma(uso, r, lote=True)
+    VISTO["lote_id"] = lote["id"]
     if r.get("stop_reason") == "pause_turn":   # se termina al momento: rehace la petición y le añade lo que ya hizo el lote
         r = sigue(peticion(existentes, dias, c, lote=True), r, uso)
     return interpreta(r, uso, c["modelo"])
+
+
+def motivo(f, urls):
+    """Por qué se descarta una ficha propuesta («» si vale)."""
+    if not str(f.get("titular", "")).strip():
+        return "sin titular"
+    if not str(f.get("resumen", "")).strip():
+        return "sin resumen"
+    fu = [u for u in (f.get("fuentes") or []) if isinstance(u, str) and re.match(r"https?://", u.strip())]
+    if not fu:
+        return "sin enlace a la fuente"
+    if all(normaliza(u) in urls for u in fu):
+        return "repetida: todos sus enlaces ya están en el archivo"
+    return ""
 
 
 def limpia(f, urls):
@@ -330,36 +361,69 @@ def apunta(est, ahora, gasto, n, modo):
 def procesa(txt, ex, j, gasto, est, ahora, modo):
     c = config()
     _, bl = partes(txt)
-    nuevas, cambios = [], []
+    nuevas, cambios, prop = [], [], []
+    def anota(f, como, destino, por=""):
+        prop.append({"como": como, "titular": str(f.get("titular", ""))[:160], "tipo": str(f.get("tipo", "")),
+                     "fuentes": [str(u)[:300] for u in (f.get("fuentes") or [])][:5], "resumen": str(f.get("resumen", ""))[:1500],
+                     "destino": destino, **({"motivo": por} if por else {})})
     for f in j.get("fichas") or []:
         x = limpia(f, ex[1])
         if not x:
+            anota(f, "nueva", "descartada", motivo(f, ex[1]))
             continue
         i = busca_ficha(bl, x["titular"])   # la IA la dio por nueva, pero ya hay una con ese titular: se actualiza
         if i < 0:
             nuevas.append(x)
+            anota(f, "nueva", "nueva")
         elif all(k != i for k, _ in cambios):
             cambios.append((i, x))
+            anota(f, "nueva", "actualiza «" + titular(bl[i]) + "»", "ya había una ficha con ese titular")
+        else:
+            anota(f, "nueva", "descartada", "repetida en la misma respuesta")
     for f in j.get("actualiza") or []:
         x = limpia(f, set())   # una actualización puede traer un enlace que ya estaba (otro mensaje del mismo hilo)
-        if x:
-            i = busca_ficha(bl, x["titular"])
-            if i < 0:
-                print("  ? no encuentro la ficha a actualizar:", x["titular"])
-            elif all(k != i for k, _ in cambios):
-                cambios.append((i, x))
+        if not x:
+            anota(f, "actualiza", "descartada", motivo(f, set()))
+            continue
+        i = busca_ficha(bl, x["titular"])
+        if i < 0:
+            print("  ? no encuentro la ficha a actualizar:", x["titular"])
+            anota(f, "actualiza", "descartada", "no hay ninguna ficha con ese titular")
+        elif all(k != i for k, _ in cambios):
+            cambios.append((i, x))
+            anota(f, "actualiza", "actualiza «" + titular(bl[i]) + "»")
+        else:
+            anota(f, "actualiza", "descartada", "esa ficha ya se actualizaba con otra propuesta")
+    for p_ in prop:   # las que pasan del máximo
+        if p_["destino"] == "nueva" and sum(1 for q in prop[:prop.index(p_) + 1] if q["destino"] == "nueva") > c["max_fichas"]:
+            p_["destino"], p_["motivo"] = "descartada", f"pasa del máximo de {c['max_fichas']} fichas"
     nuevas, cambios = nuevas[:c["max_fichas"]], cambios[:c["max_fichas"]]
+    detalle(ahora, gasto, prop, modo)
     for f in nuevas:
         print(f"  + [{f['tipo']}] {f['titular']}")
     for i, f in cambios:
         print(f"  ~ {titular(bl[i])}: {f['resumen'][:80]}")
-    if modo == "prueba":
+    if modo in ("prueba", "recuperar"):
         print(json.dumps({"nuevas": nuevas, "actualiza": [f for _, f in cambios]}, ensure_ascii=False, indent=1)
               if nuevas or cambios else "Nada nuevo.")
         return
     apunta(est, ahora, {**gasto, "actualizadas": len(cambios)}, len(nuevas), modo)
     escribe(txt, nuevas, cambios)   # también sin novedades: así se quitan las marcas de la búsqueda anterior
     print(f"{len(nuevas)} fichas nuevas y {len(cambios)} actualizadas" if nuevas or cambios else "Nada nuevo esta vez.")
+
+
+def detalle(ahora, gasto, prop, modo):
+    """Apunta lo que contestó la IA (se ve en el Almirantazgo con «ver» en la tabla de búsquedas)."""
+    if modo == "prueba":
+        return
+    d = lee_json(DETALLE, {"busquedas": []})
+    d["busquedas"] = ([{"fecha": ahora.date().isoformat(), "hora": ahora.strftime("%H:%M"), "modo": modo,
+                        "modelo": gasto.get("modelo"), "coste": gasto.get("coste"), "lote_id": gasto.get("lote_id", ""),
+                        **({"nota": gasto["nota"]} if gasto.get("nota") else {}),
+                        "consultas": VISTO["consultas"][:40], "lecturas": VISTO["lecturas"][:40],
+                        "propuestas": prop, "texto": VISTO["texto"] if not prop else ""}]
+                      + d.get("busquedas", []))[:20]
+    json.dump(d, open(DETALLE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
 def guarda(est):
@@ -372,6 +436,15 @@ def main():
     dias = int(os.environ.get("RAXXLA_DIAS") or 5)   # dos veces por semana: mira los últimos 5 días (con solape)
     txt = lee_archivo()
     ex = fichas_existentes(txt)
+    if modo == "recuperar":   # solo para ver el detalle de un lote ya hecho: no toca las fichas ni el gasto
+        bid = (os.environ.get("RAXXLA_LOTE_ID") or "").strip() or next((x.get("lote_id") for x in est.get("ultimas", []) if x.get("lote_id")), "")
+        if not bid:
+            raise SystemExit("Falta el id del lote (RAXXLA_LOTE_ID)")
+        r = recoge_lote({"id": bid, "c": {"modelo": c["modelo"]}}, ex, dias)
+        if r is None:
+            raise SystemExit("Ese lote aún no ha terminado")
+        procesa(txt, ex, r[0], {**r[1], "lote_id": bid, "nota": "recuperado para ver el detalle (no se tocaron las fichas)"}, est, ahora, "recuperar")
+        return
     lote = est.get("lote")
     if lote:   # hay una búsqueda por lote en marcha: se mira si ya ha terminado (cada vez que arranca el workflow)
         if modo == "prueba":

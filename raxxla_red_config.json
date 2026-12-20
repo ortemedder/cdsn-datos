@@ -6,9 +6,9 @@
     "vie"
   ],
   "hora": "05:45",
-  "modelo": "sonnet",
+  "modelo": "opus",
   "max_fichas": 6,
-  "max_busquedas": 10,
+  "max_busquedas": 14,
   "temas": "",
   "tope_mes": 8,
   "lote": true

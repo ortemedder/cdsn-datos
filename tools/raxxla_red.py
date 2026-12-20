@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """r1.1 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+r1.2: si lo que encuentra amplía una ficha que ya existe, la ACTUALIZA (y la sube arriba) en vez de crear otra.
+      Marcas «nuevo: fecha» y «actualizado: fecha» en lo que cambió en la última búsqueda; se quitan en la siguiente.
 r1.1: dos veces por semana, con parámetros en raxxla_red_config.json (se cambian en el Almirantazgo):
       días, hora, modelo, máximo de fichas y de búsquedas, temas y tope de gasto al mes.
       Cada búsqueda se apunta en raxxla_red_estado.json con su coste real (tokens y búsquedas).
@@ -39,7 +41,9 @@ También vale algo más antiguo e importante que NO esté ya en el archivo.
 
 Reglas:
 - Nada inventado: cada ficha sale de una página que has leído, y lleva su enlace.
-- No repitas lo que ya está en el archivo (te paso sus titulares y enlaces).
+- No repitas lo que ya está en el archivo (te paso sus titulares y enlaces). Si encuentras algo NUEVO sobre un tema que ya \
+tiene ficha (otro mensaje en el mismo hilo, una respuesta de Frontier, un avance), NO crees otra ficha: ponlo en «actualiza» \
+con el titular EXACTO de la ficha que ya existe y, en «resumen», solo lo nuevo.
 - Distingue bien: «canon» (lo que dice el juego o Galnet), «desarrolladores» (lo que ha dicho gente de Frontier), \
 «comunidad» (teorías y búsquedas de jugadores), «pista» (un hallazgo concreto en el juego), «prensa».
 - Resumen en español de España, claro y corto (3 a 8 líneas), con fechas cuando las haya. Di si algo es especulación.
@@ -47,7 +51,8 @@ Reglas:
 - Como mucho {maxf} fichas.{temas}
 
 Al terminar, tu ÚLTIMO mensaje debe ser SOLO un JSON así, sin nada más:
-{{"fichas": [{{"titular": "…", "tipo": "comunidad", "fuentes": ["https://…"], "resumen": "…"}}]}}"""
+{{"fichas": [{{"titular": "…", "tipo": "comunidad", "fuentes": ["https://…"], "resumen": "…"}}],
+ "actualiza": [{{"titular": "titular exacto de la ficha que ya existe", "fuentes": ["https://…"], "resumen": "solo lo nuevo"}}]}}"""
 
 
 def lee_json(f, defecto):
@@ -165,12 +170,12 @@ def busca(existentes, dias, c):
     m = re.search(r"\{.*\}", texto, re.S)
     if not m:
         print("La IA no devolvió el JSON:\n" + texto[-800:])
-        return [], {**gasto, "nota": "la IA no devolvió el JSON"}
+        return {}, {**gasto, "nota": "la IA no devolvió el JSON"}
     try:
-        return json.loads(m.group(0)).get("fichas") or [], gasto
+        return json.loads(m.group(0)), gasto
     except json.JSONDecodeError as e:
         print(f"JSON roto ({e}):\n" + m.group(0)[:800])
-        return [], {**gasto, "nota": "la IA devolvió un JSON roto"}
+        return {}, {**gasto, "nota": "la IA devolvió un JSON roto"}
 
 
 def limpia(f, urls):
@@ -186,17 +191,68 @@ def limpia(f, urls):
     return {"titular": tit, "tipo": tipo if tipo in TIPOS else "comunidad", "fuentes": fu[:3], "resumen": res}
 
 
-def escribe(txt, nuevas):
-    hoy = datetime.datetime.now(MADRID).strftime("%d/%m/%Y")
-    bloques = [f"{hoy} · {f['titular']}\ntipo: {f['tipo']}\n" + "".join(f"fuente: {u}\n" for u in f["fuentes"]) + f["resumen"]
-               for f in nuevas]
+MARCA = re.compile(r"^\s*(nuevo|actualizado)\s*:", re.I)
+
+
+def partes(txt):
+    """Cabecera (comentarios del principio) y fichas, cada una como texto."""
     ls = txt.split("\n")
     i = 0
     while i < len(ls) and (ls[i].lstrip().startswith("#") or not ls[i].strip()):
         i += 1
     cab, resto = "\n".join(ls[:i]).rstrip("\n"), "\n".join(ls[i:]).strip("\n")
-    cuerpo = "\n---\n".join(bloques + ([resto] if resto else []))
-    open(ARCHIVO, "w", encoding="utf-8").write((cab + "\n\n" if cab else "") + cuerpo + "\n")
+    return cab, [b.strip("\n") for b in re.split(r"^---\s*$", resto, flags=re.M) if b.strip()] if resto else []
+
+
+def titular(b):
+    for l in b.split("\n"):
+        if l.strip() and not l.lstrip().startswith("#") and not re.match(r"^\s*\[off\]\s*$", l, re.I):
+            t = l.strip()
+            return re.sub(r"\s+", " ", t.split(" · ", 1)[1] if " · " in t else t).strip()
+    return ""
+
+
+def clave(t):
+    return re.sub(r"[^\w]+", " ", t.lower()).strip()
+
+
+def busca_ficha(bloques, tit):
+    k = clave(tit)
+    if not k:
+        return -1
+    for i, b in enumerate(bloques):
+        if clave(titular(b)) == k:
+            return i
+    for i, b in enumerate(bloques):   # por si la IA recorta o cambia un poco el titular
+        kb = clave(titular(b))
+        if kb and (k in kb or kb in k) and min(len(k), len(kb)) >= 12:
+            return i
+    return -1
+
+
+def actualiza_ficha(b, f, hoy):
+    ls = [l for l in b.split("\n") if not MARCA.match(l)]
+    t = next(i for i, l in enumerate(ls) if l.strip() and not l.lstrip().startswith("#") and not re.match(r"^\s*\[off\]\s*$", l, re.I))
+    ya = {normaliza(m.group(1)) for l in ls for m in [re.match(r"\s*fuente\s*:\s*(\S+)", l, re.I)] if m}
+    nuevas = [f"fuente: {u}" for u in f["fuentes"] if normaliza(u) not in ya]
+    ult = max([i for i, l in enumerate(ls) if re.match(r"\s*(tipo|fuente)\s*:", l, re.I)] + [t])
+    ls = ls[:t + 1] + [f"actualizado: {hoy}"] + ls[t + 1:ult + 1] + nuevas + ls[ult + 1:]
+    return "\n".join(ls).rstrip() + f"\n**Novedad del {hoy}:** {f['resumen']}"
+
+
+def escribe(txt, nuevas, cambios):
+    """Quita las marcas de la búsqueda anterior, actualiza las fichas que toca (y las sube) y añade las nuevas arriba."""
+    hoy = datetime.datetime.now(MADRID).strftime("%d/%m/%Y")
+    cab, bl = partes(txt)
+    bl = ["\n".join(l for l in b.split("\n") if not MARCA.match(l)) for b in bl]
+    arriba = []
+    for i, f in cambios:
+        arriba.append(actualiza_ficha(bl[i], f, hoy))
+        bl[i] = None
+    bl = [b for b in bl if b is not None]
+    nue = [f"{hoy} · {f['titular']}\nnuevo: {hoy}\ntipo: {f['tipo']}\n" + "".join(f"fuente: {u}\n" for u in f["fuentes"]) + f["resumen"]
+           for f in nuevas]
+    open(ARCHIVO, "w", encoding="utf-8").write((cab + "\n\n" if cab else "") + "\n---\n".join(nue + arriba + bl) + "\n")
 
 
 def apunta(est, ahora, gasto, n, modo):
@@ -223,17 +279,38 @@ def main():
     if modo != "prueba":   # se apunta ya: si algo falla después, no se repite (ni se paga) cada 15 minutos
         apunta(est, ahora, {"modelo": c["modelo"], "coste": 0, "nota": "sin terminar (falló o se cortó)"}, 0, modo)
         est["ultimas"].pop(0)
-    fichas, gasto = busca(ex, dias, c)
-    nuevas = [x for x in (limpia(f, ex[1]) for f in fichas) if x][:c["max_fichas"]]
+    j, gasto = busca(ex, dias, c)
+    _, bl = partes(txt)
+    nuevas, cambios = [], []
+    for f in j.get("fichas") or []:
+        x = limpia(f, ex[1])
+        if not x:
+            continue
+        i = busca_ficha(bl, x["titular"])   # la IA la dio por nueva, pero ya hay una con ese titular: se actualiza
+        if i < 0:
+            nuevas.append(x)
+        elif all(k != i for k, _ in cambios):
+            cambios.append((i, x))
+    for f in j.get("actualiza") or []:
+        x = limpia(f, set())   # una actualización puede traer un enlace que ya estaba (otro mensaje del mismo hilo)
+        if x:
+            i = busca_ficha(bl, x["titular"])
+            if i < 0:
+                print("  ? no encuentro la ficha a actualizar:", x["titular"])
+            elif all(k != i for k, _ in cambios):
+                cambios.append((i, x))
+    nuevas, cambios = nuevas[:c["max_fichas"]], cambios[:c["max_fichas"]]
     for f in nuevas:
         print(f"  + [{f['tipo']}] {f['titular']}")
+    for i, f in cambios:
+        print(f"  ~ {titular(bl[i])}: {f['resumen'][:80]}")
     if modo == "prueba":
-        print(json.dumps(nuevas, ensure_ascii=False, indent=1) if nuevas else "Nada nuevo.")
+        print(json.dumps({"nuevas": nuevas, "actualiza": [f for _, f in cambios]}, ensure_ascii=False, indent=1)
+              if nuevas or cambios else "Nada nuevo.")
         return
-    apunta(est, ahora, gasto, len(nuevas), modo)
-    if nuevas:
-        escribe(txt, nuevas)
-    print(f"Añadidas {len(nuevas)} fichas a raxxla_red.txt" if nuevas else "Nada nuevo esta vez.")
+    apunta(est, ahora, {**gasto, "actualizadas": len(cambios)}, len(nuevas), modo)
+    escribe(txt, nuevas, cambios)   # también sin novedades: así se quitan las marcas de la búsqueda anterior
+    print(f"{len(nuevas)} fichas nuevas y {len(cambios)} actualizadas" if nuevas or cambios else "Nada nuevo esta vez.")
 
 
 if __name__ == "__main__":

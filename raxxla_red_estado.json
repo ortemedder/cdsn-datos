@@ -1,17 +1,20 @@
 {
- "t": 1797793689,
+ "t": 1797794125,
  "fecha": "2026-12-20",
- "nota": "primera tanda a mano",
- "lote": {
-  "id": "msgbatch_019AvWNn9Kp9uNLDHXeRJQJg",
-  "t": 1797793689,
-  "modo": "normal",
-  "dias": 5,
-  "c": {
+ "ultimas": [
+  {
+   "fecha": "2026-12-20",
+   "hora": "20:15",
+   "modo": "normal",
+   "fichas": 0,
    "modelo": "haiku",
-   "temas": "",
-   "max_fichas": 6,
-   "max_busquedas": 10
+   "tin": 101195,
+   "tout": 3102,
+   "busquedas": 10,
+   "coste": 0.106,
+   "lote": true,
+   "actualizadas": 0
   }
- }
+ ],
+ "gastado_mes": 0.106
 }

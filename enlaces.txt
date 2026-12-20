@@ -1,0 +1,9 @@
+# ENLACES · salen en la pestaña 🔗 Enlaces de la web
+# Se editan desde el Almirantazgo (pestaña 🔗 Enlaces) o aquí mismo.
+# Formato de cada enlace:
+#   1.ª línea      = nombre de la web
+#   url: https://… = la dirección
+#   cat: …         = categoría (opcional; agrupa los enlaces)
+#   resto          = para qué sirve (**negrita**)
+# Una línea con solo --- separa un enlace del siguiente. Las líneas con # no salen.
+# Una línea [off] dentro de un enlace = apagado (se guarda, pero no sale).

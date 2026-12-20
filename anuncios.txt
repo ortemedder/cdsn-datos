@@ -36,9 +36,9 @@ Cuéntasela al almirante y saldrá en los **comunicados del Almirantazgo**, con 
 pie: Veritas est vita
 ---
 ¿Te cuentan que KERWIN a terminado la Vulture?
-~ ¡Es un un gran bulo, es falso!
+~ ¡Es un gran bulo, es falso!
 cmdr: KERWIN LEN-DAO
-Hay que terminar con esas mentiras que empañan nuestra convivencia, ignóralo, la Vulture sigue en en taller.
+Hay que terminar con esas mentiras que empañan nuestra convivencia, ignóralo, la Vulture sigue en el taller.
 pie: Veritas est vita
 ---
 ¡KERWIN LEN DAO CO. ABRE EN LA CUBIERTA 7!

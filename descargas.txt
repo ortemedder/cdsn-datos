@@ -1,0 +1,10 @@
+# DESCARGAS · salen en la pestaña ⬇ Descargas de la web
+# Se editan desde el Almirantazgo (pestaña ⬇ Descargas): con «📎 Subir archivo» el archivo se sube a la web y se añade aquí solo.
+# Formato de cada descarga:
+#   1.ª línea      = nombre
+#   archivo: …     = el archivo subido a cdsn-web (p. ej. descargas/plugin-cdsn.zip)  ·  o  url: https://… (si está en otra web)
+#   cat: …         = categoría (opcional; agrupa las descargas)
+#   peso: / fecha: = los pone solo el Almirantazgo al subir
+#   resto          = para qué sirve (**negrita**)
+# Una línea con solo --- separa una descarga de la siguiente. Las líneas con # no salen.
+# Una línea [off] dentro de una descarga = apagada (se guarda, pero no sale).

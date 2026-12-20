@@ -1,0 +1,58 @@
+# ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación): una búsqueda a la semana con la IA (tools/raxxla_red.py).
+# Como el reloj (schedule) de GitHub no se lanza nunca en este repositorio (ver cronica.yml), también arranca
+# cuando el escucha sube faccion.json; si la última búsqueda fue hace menos de 7 días, termina en segundos.
+# A mano desde Actions: «prueba» busca y enseña las fichas sin escribir.
+name: raxxla_red
+on:
+  push:
+    branches: [main]
+    paths: [faccion.json]
+  schedule:
+    - cron: "41 9 * * 0"     # domingos 09:41 UTC
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "normal (busca y guarda), prueba (busca y enseña, sin guardar)"
+        default: "normal"
+        type: choice
+        options: [normal, prueba]
+permissions:
+  contents: write
+concurrency:
+  group: raxxla_red
+jobs:
+  buscar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Mirar si toca
+        id: mira
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, time
+          try: t = json.load(open("raxxla_red_estado.json")).get("t", 0)
+          except Exception: t = 0
+          toca = time.time() - t >= 7 * 86400 or "${{ github.event_name }}" == "workflow_dispatch"
+          print("toca=" + ("si" if toca else "no"))
+          PY
+      - name: Buscar en la red
+        if: steps.mira.outputs.toca == 'si'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 tools/raxxla_red.py "${{ github.event.inputs.modo || 'normal' }}"
+      - name: Subir
+        if: steps.mira.outputs.toca == 'si' && github.event.inputs.modo != 'prueba'
+        run: |
+          git config user.name "cdsn-raxxla"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raxxla_red.txt raxxla_red_estado.json
+          git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
+          git commit -q -m "Archivo de la red (Raxxla) $(date -u +%d/%m/%Y)"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done
+          exit 1

@@ -99,7 +99,10 @@ SE BUSCA: RAXXLA. NADA MÁS.
 ~ No quiere créditos ni fama: solo su sitio en el universo
 cmdr: MK1 EL PADRINO
 img: anuncio-padrino.jpg
-Hay quien vuela por dinero y quien vuela por gloria. **MK1 El Padrino** vuela por una sola pregunta: **¿dónde está RAXXLA?** No duerme, no come y apenas aparta la vista de sus cartas estelares, cuajadas de constelaciones, espectrogramas y notas al margen, mientras los niños del hangar corretean a su alrededor señalando estrellas que quizá nadie más ha mirado.
-Cuando la cabeza le echa humo no pide un permiso de tierra: **se sube a su moto** y da una vuelta por la pista hasta que el siguiente cabo suelto encaja. Luego vuelve a la mesa, con La Crónica bajo el codo, a seguir resolviendo el enigma más viejo de la galaxia.
+Dicen en el hangar que **MK1 El Padrino** cobró una vez una recompensa de cien millones de créditos y la usó de posavasos. No quiere dinero ni fama: vuela por una sola pregunta, **¿dónde está RAXXLA?**
+No duerme: cuenta que dormir es perder ocho horas de escaneos. No come: se le enfría la sopa sobre el mapa estelar y acaba siendo una nebulosa más. Se ha leído The Dark Wheel tantas veces que se sabe de memoria hasta las erratas, y ha apuntado en su cuaderno cada señal rara, cada espectrograma y cada sistema que «huele raro».
+Los niños del escuadrón se cuelan en su taller a jugar con los cohetes, y él los deja: dice que ven estrellas que los mayores ya no miramos. El pequeño ya le ha señalado tres «Raxxlas» en el mapa; el Padrino las apuntó todas, por si acaso.
+Cuando la cabeza le echa humo no pide permiso de tierra: **arranca su vieja moto** y da vueltas por la pista hasta que el siguiente cabo suelto encaja. Luego vuelve a la mesa, con La Crónica bajo el codo y una nota nueva: «¿RAXXLA?». Siempre con interrogación. Todavía.
+**Servicios:** escucha de pistas a cualquier hora, contraste de rumores del foro con datos de verdad y consejos para no volverte loco buscando… aunque él ya no tiene remedio.
 **Su bitácora está abierta** en la sección «¿Dónde está RAXXLA?» de La Crónica. Si tienes una pista, una coordenada o una corazonada, llévasela: no te la cobrará, solo te la agradecerá.
 pie: Sin créditos · Sin fama · Solo la verdad del juego

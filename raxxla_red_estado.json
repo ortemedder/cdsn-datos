@@ -1,1 +1,17 @@
-{"t": 1797790208, "fecha": "2026-12-20", "nota": "primera tanda a mano"}
+{
+ "t": 1797793689,
+ "fecha": "2026-12-20",
+ "nota": "primera tanda a mano",
+ "lote": {
+  "id": "msgbatch_019AvWNn9Kp9uNLDHXeRJQJg",
+  "t": 1797793689,
+  "modo": "normal",
+  "dias": 5,
+  "c": {
+   "modelo": "haiku",
+   "temas": "",
+   "max_fichas": 6,
+   "max_busquedas": 10
+  }
+ }
+}

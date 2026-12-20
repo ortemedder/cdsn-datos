@@ -1,14 +1,15 @@
-# ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación): una búsqueda a la semana con la IA (tools/raxxla_red.py).
+# ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación): búsqueda con la IA (tools/raxxla_red.py).
+# r1.1: los días, la hora, el modelo y el tope de gasto están en raxxla_red_config.json (Almirantazgo).
 # Como el reloj (schedule) de GitHub no se lanza nunca en este repositorio (ver cronica.yml), también arranca
-# cuando el escucha sube faccion.json; si la última búsqueda fue hace menos de 7 días, termina en segundos.
-# A mano desde Actions: «prueba» busca y enseña las fichas sin escribir.
+# cuando el escucha sube faccion.json (cada 15 min); el script decide si toca y, si no, termina en segundos.
+# A mano desde Actions: «normal» busca ya y guarda; «prueba» busca y enseña las fichas sin guardar.
 name: raxxla_red
 on:
   push:
     branches: [main]
     paths: [faccion.json]
   schedule:
-    - cron: "41 9 * * 0"     # domingos 09:41 UTC
+    - cron: "23 * * * *"     # cada hora (si algún día GitHub lo lanza); el script decide si toca
   workflow_dispatch:
     inputs:
       modo:
@@ -28,23 +29,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: Mirar si toca
-        id: mira
-        run: |
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, time
-          try: t = json.load(open("raxxla_red_estado.json")).get("t", 0)
-          except Exception: t = 0
-          toca = time.time() - t >= 7 * 86400 or "${{ github.event_name }}" == "workflow_dispatch"
-          print("toca=" + ("si" if toca else "no"))
-          PY
       - name: Buscar en la red
-        if: steps.mira.outputs.toca == 'si'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: python3 tools/raxxla_red.py "${{ github.event.inputs.modo || 'normal' }}"
+        run: python3 tools/raxxla_red.py "${{ github.event.inputs.modo || 'auto' }}"
       - name: Subir
-        if: steps.mira.outputs.toca == 'si' && github.event.inputs.modo != 'prueba'
+        if: always() && github.event.inputs.modo != 'prueba'
         run: |
           git config user.name "cdsn-raxxla"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

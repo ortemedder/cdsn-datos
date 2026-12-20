@@ -1,0 +1,34 @@
+{
+ "busquedas": [
+  {
+   "fecha": "2026-12-20",
+   "hora": "20:23",
+   "modo": "recuperar",
+   "modelo": "haiku",
+   "coste": 0.106,
+   "lote_id": "msgbatch_019AvWNn9Kp9uNLDHXeRJQJg",
+   "nota": "recuperado para ver el detalle (no se tocaron las fichas)",
+   "consultas": [
+    "Elite Dangerous Galnet December 2026",
+    "Raxxla Dark Wheel news",
+    "Elite Dangerous Soontill Omphalos Rift news",
+    "Raxxla Elite Dangerous December 2026",
+    "Elite Dangerous Raxxla forum thread latest",
+    "Elite Dangerous patch notes December 2026",
+    "Dark Wheel Elite Dangerous 2026 new clue",
+    "Raxxla Frontier developers 2026 hint",
+    "Elite Dangerous Raxxla video December",
+    "reddit EliteDangerous Raxxla 2026"
+   ],
+   "lecturas": [
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest",
+    "https://www.elitedangerous.com/news/updates",
+    "https://steamdb.info/patchnotes/27377212/",
+    "https://steamdb.info/patchnotes/27235210/",
+    "https://elite-dangerous.fandom.com/wiki/Raxxla"
+   ],
+   "propuestas": [],
+   "texto": "No he encontrado novedades que pueda verificar, así que no añado fichas ni actualizaciones.\n\nLo que pude revisar:\n- Las notas de parche de Steam (Law & Disorder y su primera actualización) no mencionan Raxxla, la Rueda Oscura, Soontill ni el Omphalos Rift.\n- La wiki de Raxxla en Fandom ya está en el archivo.\n- Una búsqueda devolvió un artículo de alphapixeldev sobre una estación de la Rueda Oscura encontrada con navegación por fotos (hace 61 días, fuera de la ventana de 5 días). Solo vi su título, no su contenido, así que no puedo fichar nada sobre él. Merece revisarlo a mano.\n- El hilo «The Quest To Find Raxxla» en su página más reciente no estaba disponible para lectura, y la herramienta de búsqueda y lectura alcanzó su límite antes de poder abrir más páginas.\n\nLa cobertura de esta pasada es incompleta: no pude revisar el hilo actual del foro, Reddit ni los directos de Frontier.\n\n{\"fichas\": [], \"actualiza\": []}"
+  }
+ ]
+}

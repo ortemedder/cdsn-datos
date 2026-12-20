@@ -2,7 +2,8 @@
 # r1.1: los días, la hora, el modelo y el tope de gasto están en raxxla_red_config.json (Almirantazgo).
 # Como el reloj (schedule) de GitHub no se lanza nunca en este repositorio (ver cronica.yml), también arranca
 # cuando el escucha sube faccion.json (cada 15 min); el script decide si toca y, si no, termina en segundos.
-# A mano desde Actions: «normal» busca ya y guarda; «prueba» busca y enseña las fichas sin guardar.
+# r1.4: si hay una búsqueda por lote en marcha, cada arranque mira si ya ha terminado y, si es así, la recoge.
+# A petición desde el Almirantazgo (botón 🔎 Buscar ahora, con el modelo que se elija) o a mano desde Actions: «normal» busca ya y guarda; «prueba» busca y enseña las fichas sin guardar.
 name: raxxla_red
 on:
   push:
@@ -17,6 +18,20 @@ on:
         default: "normal"
         type: choice
         options: [normal, prueba]
+      modelo:
+        description: "Modelo solo para esta búsqueda (config = el de los parámetros)"
+        default: "config"
+        type: choice
+        options: [config, opus, sonnet, haiku]
+      lote:
+        description: "Por lote (−50 %, tarda hasta ~1 h) o al momento (config = el de los parámetros)"
+        default: "config"
+        type: choice
+        options: [config, si, "no"]
+      temas:
+        description: "Temas solo para esta búsqueda (opcional)"
+        default: ""
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -32,6 +47,9 @@ jobs:
       - name: Buscar en la red
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RAXXLA_MODELO: ${{ github.event.inputs.modelo }}
+          RAXXLA_TEMAS: ${{ github.event.inputs.temas }}
+          RAXXLA_LOTE: ${{ github.event.inputs.lote }}
         run: python3 tools/raxxla_red.py "${{ github.event.inputs.modo || 'auto' }}"
       - name: Subir
         if: always() && github.event.inputs.modo != 'prueba'

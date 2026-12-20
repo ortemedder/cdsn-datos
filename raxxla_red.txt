@@ -10,7 +10,9 @@
 #   fuente: enlace (puede haber varias líneas fuente:)
 #   El resto, el resumen. **así** = negrita.
 # Una línea con solo --- separa fichas; la más nueva, arriba. [off] en una ficha = no sale.
-# El trabajo semanal (raxxla_red.yml) añade fichas nuevas arriba y nunca toca las que ya hay.
+# La búsqueda automática (raxxla_red.yml) añade las fichas nuevas arriba con «nuevo: fecha». Si lo que encuentra
+# amplía una ficha que ya existe, la actualiza: le añade sus enlaces y un «**Novedad del …:**», la sube arriba y
+# le pone «actualizado: fecha». Esas marcas se quitan solas en la búsqueda siguiente.
 
 20/12/2026 · Lo que se discute ahora en el foro de Frontier
 tipo: comunidad

@@ -1,0 +1,60 @@
+# ARCHIVO DE LA RED · RAXXLA · 🔒 SECRETO, EN PREPARACIÓN
+# Lo que Claude encuentra en la red sobre Raxxla (foros, wikis, prensa, declaraciones de Frontier).
+# Por ahora solo se ve en el Almirantazgo (pestaña 🌀 Raxxla › 🛰 Archivo de la red). Se abrirá en
+# «¿Dónde está RAXXLA?» cuando se encienda «raxxla_red» en ⚙ Ajustes.
+# Ojo: este archivo está en cdsn-datos, que es público; no pongas aquí nada que no pueda leer cualquiera.
+#
+# Cómo se escribe cada ficha:
+#   Primera línea = fecha en que se añadió · titular
+#   tipo: canon | desarrolladores | comunidad | pista | prensa
+#   fuente: enlace (puede haber varias líneas fuente:)
+#   El resto, el resumen. **así** = negrita.
+# Una línea con solo --- separa fichas; la más nueva, arriba. [off] en una ficha = no sale.
+# El trabajo semanal (raxxla_red.yml) añade fichas nuevas arriba y nunca toca las que ya hay.
+
+20/12/2026 · Lo que se discute ahora en el foro de Frontier
+tipo: comunidad
+fuente: https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/post-10429793
+El hilo «The Quest To Find Raxxla», abierto el 20 de julio de 2015, sigue vivo y pasa de las 1.900 páginas. Las líneas de trabajo de los últimos mensajes son estas:
+- **La imagen del Codex.** Se buscó una estación Coriolis u Orbis en órbita muy cerrada alrededor de una octava luna junto a una enana roja. Los propios buscadores concluyen que no es físicamente posible y que la imagen probablemente muestra una Orbis normal junto a un planeta.
+- **La Rueda Oscura de Shinrarta como tapadera.** La facción The Dark Wheel de Shinrarta Dezhra sería un señuelo y la «verdadera» Rueda Oscura, una red suelta de facciones.
+- **El brindis como mapa.** Leer «Por…» como «Hacia…», de modo que el brindis sería una ruta en varias etapas. Alguien propone el cuerpo **Ra 10 a** por el juego de palabras.
+- **Las novelas Sun Dragon y Tau Ceti Mission** como fuente de la metáfora de la «Princesa Astrophel».
+Casi todo es especulación sin verificar.
+---
+20/12/2026 · ¿Qué fue de la Rueda Oscura? Los jugadores piden una estación oculta
+tipo: comunidad
+fuente: https://forums.frontier.co.uk/threads/the-dark-wheel-hidden-station.632622/
+Hilo reciente del foro oficial, ya cerrado: diez años después del lanzamiento, un piloto pregunta si los planes de Frontier para Raxxla y la Rueda Oscura se pararon, cambiaron o nunca existieron. Recuerda que las misiones de The Dark Wheel en Shinrarta Dezhra dejaron de salir sin explicación y pide una estación oculta de la Rueda Oscura con lore o puzles. **Ningún miembro de Frontier contestó.** Se cita que Drew Wagar dijo que los escritores no tenían información sobre Raxxla ni la Rueda Oscura.
+---
+20/12/2026 · «Turning the Wheel»: expandir la Rueda Oscura por el BGS
+tipo: comunidad
+fuente: https://antixenoinitiative.com/turning-the-wheel/
+Propuesta de CMDR Kai Zen en la web de la Anti-Xeno Initiative (29 de mayo de 2020). Parte de la idea de que Raxxla está detrás de un «candado» que los jugadores pueden abrir, y plantea probar si expandir la facción The Dark Wheel con el BGS desbloquea permisos o misiones nuevas. Fases: llevarla a Sol, luego a Lave, luego a Robigo (el sistema más cercano a Polaris) y por último a 50 sistemas. Varios grupos se apuntaron. **Interesa al escuadrón porque es trabajo de BGS, lo nuestro.** Según el foro hubo intentos de expandir la Rueda Oscura a finales de 2018 y en mayo de 2020, sin resultado conocido.
+---
+20/12/2026 · Las reliquias de Soontill
+tipo: canon
+fuente: https://elite-dangerous.fandom.com/wiki/Soontill
+fuente: https://community.elitedangerous.com/galnet/18-MAY-3301
+Soontill es el otro mundo legendario de The Dark Wheel: un planeta con tesoros thargoides cuya posición solo conoce la Rueda Oscura. En la novela, los hermanos Ryder se dividieron entre buscar Raxxla o Soontill, y acabaron encontrando Soontill. En el juego existen las **Soontill Relics**, losas de material desconocido cubiertas de pictogramas, que solo se venden en Cheranovsky City (sistema Ngurii). Galnet (10 de febrero y 18 de mayo de 3301): no son de fabricación humana, tienen probablemente decenas de miles de años y no coinciden con materiales thargoides conocidos. El sistema Soontill del juego existe pero no tiene nada especial, de ahí que esté en la lista de exclusión de nuestra sección.
+---
+20/12/2026 · El Misterio de la Grieta de Formidine y la «Children of Raxxla»
+tipo: comunidad
+fuente: https://mein-mmo.de/en/elite-dangerous-schiffswrack-frage,152387
+fuente: https://forums.frontier.co.uk/threads/the-formidine-rift-mystery-part-4.324796/latest
+El mayor puzle resuelto por la comunidad cerca de Raxxla. Nace de la novela **Elite: Reclamation** de Drew Wagar, donde Rebecca no recuerda la Grieta de Formidine. En abril de 2017, el grupo de jugadores **Children of Raxxla** encontró a la deriva el megabuque **Zurara**, sin nadie a bordo; sus registros de audio tienen la voz de Rebecca y hablan de experimentos con una sustancia que convertía a la tripulación en asesinos. Demostró que Frontier sí esconde secretos en la galaxia y que pueden tardar años en aparecer. No resolvió nada sobre Raxxla en sí.
+---
+20/12/2026 · El Omphalos Rift y el renombre de Delphi
+tipo: canon
+fuente: https://elite-dangerous.fandom.com/wiki/Raxxla
+En la base de conocimiento que llegó con la actualización 3.3, Raxxla se asocia con el **Omphalos Rift** (de la palabra griega para «ombligo»), descrito como una puerta entre universos paralelos. La propia entrada dice que se parece demasiado al cuento infantil *La princesa Astrophel y las estrellas en espiral*, lo que le quitó credibilidad. A la vez, el sistema de la sede de Aegis, Pleiades Sector IR-W d1-55, pasó a llamarse **Delphi** (el «ombligo del mundo» de los griegos). La comunidad lo lleva estudiando desde entonces sin conclusión.
+---
+20/12/2026 · Lo que han dicho los de Frontier
+tipo: desarrolladores
+fuente: https://elite-dangerous.fandom.com/wiki/Raxxla
+fuente: https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/page-1544
+- **David Braben, 8 de julio de 2014** (BAFTA Games Showcase), según Drew Wagar: «Sí. Y sabemos dónde está». Wagar lo contó en septiembre de 2015 y con detalle en junio de 2021.
+- **Michael Brookes**, antiguo productor ejecutivo: «No habrá pistas». Más tarde, en una entrevista con DJTruthsayer: está «en la Vía Láctea, pero no puedo decir dónde».
+- **Drew Wagar, marzo de 2019**: Brookes le dijo que Raxxla está en el juego.
+- **Frontier como empresa** nunca ha confirmado ni negado oficialmente su existencia ni su posición.
+Todo esto es de segunda mano; no hay un comunicado oficial.

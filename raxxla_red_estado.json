@@ -1,6 +1,6 @@
 {
- "t": 1797794125,
- "fecha": "2026-12-20",
+ "t": 1797828503,
+ "fecha": "2026-12-21",
  "ultimas": [
   {
    "fecha": "2026-12-20",
@@ -16,5 +16,17 @@
    "actualizadas": 0
   }
  ],
- "gastado_mes": 0.106
+ "gastado_mes": 0.106,
+ "lote": {
+  "id": "msgbatch_01EqJ22NbfduLULGCeVHXCRA",
+  "t": 1797828503,
+  "modo": "auto",
+  "dias": 5,
+  "c": {
+   "modelo": "sonnet",
+   "temas": "",
+   "max_fichas": 6,
+   "max_busquedas": 14
+  }
+ }
 }

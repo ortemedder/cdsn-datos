@@ -106,3 +106,15 @@ Cuando la cabeza le echa humo no pide permiso de tierra: **arranca su vieja moto
 **Servicios:** escucha de pistas a cualquier hora, contraste de rumores del foro con datos de verdad y consejos para no volverte loco buscando… aunque él ya no tiene remedio.
 **Su bitácora está abierta** en la sección [🌀 ¿Dónde está RAXXLA?](#padrino) de La Crónica. Si tienes una pista, una coordenada o una corazonada, llévasela: no te la cobrará, solo te la agradecerá.
 pie: Sin créditos · Sin fama · Solo la verdad del juego
+---
+¡LANZADA LA SONDA! RUMBO: RAXXLA
+~ El Padrino señala, la sala aplaude y uno se lo pierde en el baño
+cmdr: MK1 EL PADRINO
+img: anuncio-sonda.jpg
+Sala de control del escuadrón, hora de despegue. **MK1 El Padrino**, director del Proyecto RAXXLA, levantó el brazo, apuntó a la galaxia y dijo solo una palabra: «Suéltenla». Y la sonda salió disparada hacia lo desconocido con más ilusión que combustible.
+Lleva a bordo un escáner de última generación, una fotocopia del cuaderno del Padrino (el original no lo suelta ni para ducharse) y un termo de café por si se encuentra a alguien al llegar.
+En la sala, todo el mundo señalaba la ventana: unos a la sonda, otros a la galaxia y uno, por pura costumbre, a la cafetera. Los técnicos juran que la consola marcó «SEÑAL: QUIZÁ», que en el idioma del Padrino es casi un sí.
+El único que se perdió el despegue fue el compañero del rincón, sentado en el último modelo de **Kerwin Len Dao Co.**, instalado dentro de la sala de control «por si la misión se alargaba». Asegura que lo siguió en directo por la tableta y con mejor imagen que nadie. Nadie le ha pedido más detalles.
+**Misión:** recorrer la galaxia escuchando cada señal rara, cada transmisión cortada y cada rumor de taberna, y volver con lo que encuentre. Si vuelve con las manos vacías, el Padrino ya tiene la respuesta preparada: «Otro sitio descartado. Ya queda menos».
+Sigue la misión en [🌀 ¿Dónde está RAXXLA?](#padrino).
+pie: Rumbo: desconocido · Combustible: optimismo · Retorno: cuando haya noticias

@@ -6,7 +6,7 @@
   "comunicados": true,
   "operaciones": true,
   "nueva_version": true,
-  "raxxla_red": true,
+  "raxxla_red": false,
   "parte_sonda": true,
   "discord_parte": true
 }

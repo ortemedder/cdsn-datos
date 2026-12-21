@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""r1.1 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+"""r1.7 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+r1.7: PARTE SEMANAL DE LA SONDA (público, raxxla_parte.json): en cada búsqueda la IA escribe también un parte corto
+      para los visitantes (señal principal, pistas abiertas y cerradas, nivel de señal y una frase del Padrino).
+      Sin costes, modelo ni descartes. Las fuentes barridas y las fichas nuevas/actualizadas las pone el programa.
+      Se ve en la web solo con el interruptor «parte_sonda» de ajustes.json.
 r1.6: la IA tiene que ABRIR siempre el hilo del foro, Reddit, Galnet y las noticias de Frontier antes de concluir,
       y resumir lo nuevo del hilo del foro como actualización de su ficha. Esfuerzo alto. La ventana de días sale
       de los días configurados (una vez por semana = 8 días).
@@ -32,7 +36,8 @@ ARCHIVO = os.path.join(RAIZ, "raxxla_red.txt")
 ESTADO = os.path.join(RAIZ, "raxxla_red_estado.json")   # búsquedas hechas y lo que costó cada una
 CONFIG = os.path.join(RAIZ, "raxxla_red_config.json")
 DETALLE = os.path.join(RAIZ, "raxxla_red_detalle.json")   # lo que contestó la IA en cada búsqueda (las 20 últimas)
-VISTO = {"consultas": [], "lecturas": [], "texto": ""}   # se va llenando con cada respuesta de la API   # parámetros (Almirantazgo › 🌀 Raxxla › 🛰 Archivo de la red)
+PARTE = os.path.join(RAIZ, "raxxla_parte.json")   # r1.7: partes semanales para la web (públicos, sin costes)
+VISTO = {"consultas": [], "lecturas": [], "texto": "", "dias": 8, "t": 0}   # se va llenando con cada respuesta de la API   # parámetros (Almirantazgo › 🌀 Raxxla › 🛰 Archivo de la red)
 API = "https://api.anthropic.com/v1/messages"
 MODELOS = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5"}
 PRECIO = {"opus": (4.0, 20.0), "sonnet": (2.0, 10.0), "haiku": (0.10, 0.50)}   # $ por millón de tokens (entrada, salida)
@@ -67,6 +72,16 @@ o old.reddit.com) y sigue con las demás.
 (quién, qué propone, si alguien lo ha comprobado) y mándalo en «actualiza» con el titular de la ficha del foro{foro}. \
 Solo si de verdad no hay mensajes en esa ventana, no lo actualices.
 4. Antes del JSON, escribe en pocas líneas qué páginas abriste y qué viste en cada una (aunque no haya nada nuevo).
+5. Escribe también el PARTE SEMANAL DE LA SONDA, que se publica en la web del escuadrón para todos los pilotos. \
+Tono de transmisión de una sonda de investigación: serio, con algo de misterio, pero sin exagerar ni inventar. \
+NADA técnico de esta tarea (ni costes, ni modelos, ni «fichas descartadas», ni «JSON»). Español de España.
+   - «senal»: la señal principal de la semana, 2 a 4 frases (lo más interesante que se ha visto, aunque sea poco; \
+si no hubo nada, dilo con elegancia: «silencio en todas las frecuencias…»).
+   - «abiertas»: 0 a 3 pistas o teorías que siguen vivas o que alguien está investigando (una línea cada una).
+   - «cerradas»: 0 a 3 pistas que se han descartado o comprobado esta semana (una línea cada una).
+   - «nivel»: de 1 (silencio) a 5 (señal fortísima: un hallazgo o una declaración de Frontier) según lo movida que esté la semana.
+   - «frase»: una frase corta y con carácter de MK1 EL PADRINO, el explorador veterano del escuadrón que lleva la \
+bitácora de Raxxla (sobrio, irónico, nunca se rinde). Sin comillas.
 
 Reglas:
 - Nada inventado: cada ficha sale de una página que has leído, y lleva su enlace.
@@ -81,7 +96,8 @@ con el titular EXACTO de la ficha que ya existe y, en «resumen», solo lo nuevo
 
 Al terminar, tu ÚLTIMO mensaje debe ser SOLO un JSON así, sin nada más:
 {{"fichas": [{{"titular": "…", "tipo": "comunidad", "fuentes": ["https://…"], "resumen": "…"}}],
- "actualiza": [{{"titular": "titular exacto de la ficha que ya existe", "fuentes": ["https://…"], "resumen": "solo lo nuevo"}}]}}"""
+ "actualiza": [{{"titular": "titular exacto de la ficha que ya existe", "fuentes": ["https://…"], "resumen": "solo lo nuevo"}}],
+ "parte": {{"senal": "…", "abiertas": ["…"], "cerradas": ["…"], "nivel": 2, "frase": "…"}}}}"""
 
 
 def lee_json(f, defecto):
@@ -444,6 +460,7 @@ def procesa(txt, ex, j, gasto, est, ahora, modo):
         return
     apunta(est, ahora, {**gasto, "actualizadas": len(cambios)}, len(nuevas), modo)
     escribe(txt, nuevas, cambios)   # también sin novedades: así se quitan las marcas de la búsqueda anterior
+    parte(j.get("parte"), ahora, [f["titular"] for f in nuevas], [titular(bl[i]) for i, _ in cambios])
     print(f"{len(nuevas)} fichas nuevas y {len(cambios)} actualizadas" if nuevas or cambios else "Nada nuevo esta vez.")
 
 
@@ -461,6 +478,47 @@ def detalle(ahora, gasto, prop, modo):
     json.dump(d, open(DETALLE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+FRECUENCIAS = [   # r1.7: nombre bonito de cada sitio para «frecuencias barridas» (en el orden en que se enseñan)
+    ("forums.frontier.co.uk", "Foro de Frontier"), ("reddit.com", "Reddit"), ("community.elitedangerous.com", "Galnet"),
+    ("elitedangerous.com", "Noticias de Frontier"), ("fandom.com", "Wiki de Elite"), ("youtube.com", "YouTube"),
+    ("twitch.tv", "Twitch"), ("steamdb.info", "Notas de parche"), ("store.steampowered.com", "Steam"),
+    ("inara.cz", "Inara"), ("edsm.net", "EDSM"), ("canonn.science", "Canonn"), ("x.com", "X"), ("twitter.com", "X"),
+]
+
+
+def frecuencias(urls):
+    vistas = []
+    for u in urls:
+        dom = re.sub(r"^https?://(www\.|old\.)?", "", str(u)).split("/")[0].lower()
+        nom = next((n for d, n in FRECUENCIAS if dom == d or dom.endswith("." + d)), None) or re.sub(r"^www\.", "", dom)
+        if nom and nom not in vistas:
+            vistas.append(nom)
+    orden = [n for _, n in FRECUENCIAS]
+    return sorted(vistas, key=lambda n: orden.index(n) if n in orden else 99)[:8]
+
+
+def parte(p, ahora, nuevas, actualizadas):
+    """r1.7: guarda el parte semanal de la sonda (lo que se enseña en la web). Sin costes ni nada técnico."""
+    if not isinstance(p, dict) or not str(p.get("senal", "")).strip():
+        print("  (sin parte de la sonda esta vez)")
+        return
+    lin = lambda xs: [str(x).strip()[:300] for x in (xs if isinstance(xs, list) else []) if str(x).strip()][:3]
+    try:
+        nivel = max(1, min(5, int(p.get("nivel") or 1)))
+    except (TypeError, ValueError):
+        nivel = 1
+    d = lee_json(PARTE, {"partes": []})
+    hasta = datetime.datetime.fromtimestamp(VISTO["t"], MADRID).date() if VISTO["t"] else ahora.date()
+    n = max([x.get("n", 0) for x in d.get("partes", [])] + [0]) + 1
+    d["partes"] = ([{"n": n, "fecha": ahora.date().isoformat(), "desde": (hasta - datetime.timedelta(days=VISTO["dias"])).isoformat(),
+                     "hasta": hasta.isoformat(), "senal": str(p["senal"]).strip()[:900], "abiertas": lin(p.get("abiertas")),
+                     "cerradas": lin(p.get("cerradas")), "nivel": nivel, "frase": str(p.get("frase", "")).strip().strip('"«»')[:240],
+                     "frecuencias": frecuencias(VISTO["lecturas"]), "nuevas": nuevas[:6],
+                     "actualizadas": actualizadas[:6]}] + d.get("partes", []))[:52]
+    json.dump(d, open(PARTE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"  📡 parte de la sonda n.º {n} (nivel {nivel})")
+
+
 def guarda(est):
     json.dump(est, open(ESTADO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
@@ -469,6 +527,7 @@ def main():
     modo = sys.argv[1] if len(sys.argv) > 1 else "normal"
     c, est, ahora = config(), lee_json(ESTADO, {}), datetime.datetime.now(MADRID)
     dias = int(os.environ.get("RAXXLA_DIAS") or ventana(c))
+    VISTO["dias"], VISTO["t"] = dias, int(ahora.timestamp())
     txt = lee_archivo()
     ex = fichas_existentes(txt)
     if modo == "recuperar":   # solo para ver el detalle de un lote ya hecho: no toca las fichas ni el gasto
@@ -494,6 +553,7 @@ def main():
                                     "nota": "el lote caducó sin respuesta"}, 0, lote.get("modo", "auto"))
             return
         est.pop("lote")
+        VISTO["dias"], VISTO["t"] = lote.get("dias", dias), lote.get("t", 0)   # el parte cubre hasta el día en que se envió
         print(f"Lote {lote['id']} terminado.")
         return procesa(txt, ex, r[0], r[1], est, ahora, lote.get("modo", "auto"))
     if modo == "auto":

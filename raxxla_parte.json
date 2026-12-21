@@ -1,0 +1,24 @@
+{
+ "partes": [
+  {
+   "n": 1,
+   "fecha": "2026-12-21",
+   "desde": "2026-12-13",
+   "hasta": "2026-12-21",
+   "senal": "Primera transmisión de la sonda. Esta semana no ha habido un hallazgo nuevo, pero el hilo «The Quest To Find Raxxla» del foro de Frontier sigue vivo, con más de 1.900 páginas: se discute si la imagen del Codex muestra una estación imposible y si el brindis de la Rueda Oscura es en realidad una ruta. Frontier sigue sin decir nada.",
+   "abiertas": [
+    "El brindis como mapa: leer «Por…» como «Hacia…» y seguirlo como una ruta. Alguien apunta al cuerpo Ra 10 a.",
+    "La facción The Dark Wheel de Shinrarta Dezhra como tapadera de la verdadera Rueda Oscura.",
+    "«Turning the Wheel»: expandir la Rueda Oscura por el BGS, trabajo de escuadrón."
+   ],
+   "cerradas": [
+    "La estación en órbita imposible de la imagen del Codex: los propios buscadores concluyen que es una Orbis normal junto a un planeta."
+   ],
+   "nivel": 2,
+   "frase": "Diez años buscando una puerta. Si fuera fácil, ya la habría abierto un turista.",
+   "frecuencias": ["Foro de Frontier", "Galnet", "Wiki de Elite"],
+   "nuevas": [],
+   "actualizadas": ["Lo que se discute ahora en el foro de Frontier"]
+  }
+ ]
+}

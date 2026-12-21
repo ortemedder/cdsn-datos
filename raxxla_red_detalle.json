@@ -1,6 +1,24 @@
 {
  "busquedas": [
   {
+   "fecha": "2026-12-21",
+   "hora": "06:03",
+   "modo": "auto",
+   "modelo": "sonnet",
+   "coste": 0.08,
+   "lote_id": "msgbatch_01EqJ22NbfduLULGCeVHXCRA",
+   "consultas": [
+    "Elite Dangerous Galnet Raxxla",
+    "reddit EliteDangerous Raxxla",
+    "Raxxla Elite Dangerous news",
+    "The Quest To Find Raxxla forum latest",
+    "Elite Dangerous Raxxla Dark Wheel December 2026"
+   ],
+   "lecturas": [],
+   "propuestas": [],
+   "texto": "Nada reciente y verificable en los resultados.\n\n{\"fichas\": [], \"actualiza\": []}"
+  },
+  {
    "fecha": "2026-12-20",
    "hora": "20:23",
    "modo": "recuperar",

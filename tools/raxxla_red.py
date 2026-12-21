@@ -1,5 +1,12 @@
 #!/usr/bin/env python3
-"""r1.1 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+"""r1.7 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+r1.7: PARTE SEMANAL DE LA SONDA (público, raxxla_parte.json): en cada búsqueda la IA escribe también un parte corto
+      para los visitantes (señal principal, pistas abiertas y cerradas, nivel de señal y una frase del Padrino).
+      Sin costes, modelo ni descartes. Las fuentes barridas y las fichas nuevas/actualizadas las pone el programa.
+      Se ve en la web solo con el interruptor «parte_sonda» de ajustes.json.
+r1.6: la IA tiene que ABRIR siempre el hilo del foro, Reddit, Galnet y las noticias de Frontier antes de concluir,
+      y resumir lo nuevo del hilo del foro como actualización de su ficha. Esfuerzo alto. La ventana de días sale
+      de los días configurados (una vez por semana = 8 días).
 r1.5: guarda el detalle de cada búsqueda en raxxla_red_detalle.json (consultas que hizo la IA, páginas que leyó,
       fichas que propuso y qué se hizo con cada una, con el motivo si se descartó); se ve en el Almirantazgo.
       Modo «recuperar»: vuelve a bajar el resultado de un lote ya hecho (RAXXLA_LOTE_ID) solo para ver su detalle.
@@ -29,12 +36,20 @@ ARCHIVO = os.path.join(RAIZ, "raxxla_red.txt")
 ESTADO = os.path.join(RAIZ, "raxxla_red_estado.json")   # búsquedas hechas y lo que costó cada una
 CONFIG = os.path.join(RAIZ, "raxxla_red_config.json")
 DETALLE = os.path.join(RAIZ, "raxxla_red_detalle.json")   # lo que contestó la IA en cada búsqueda (las 20 últimas)
-VISTO = {"consultas": [], "lecturas": [], "texto": ""}   # se va llenando con cada respuesta de la API   # parámetros (Almirantazgo › 🌀 Raxxla › 🛰 Archivo de la red)
+PARTE = os.path.join(RAIZ, "raxxla_parte.json")   # r1.7: partes semanales para la web (públicos, sin costes)
+VISTO = {"consultas": [], "lecturas": [], "texto": "", "dias": 8, "t": 0}   # se va llenando con cada respuesta de la API   # parámetros (Almirantazgo › 🌀 Raxxla › 🛰 Archivo de la red)
 API = "https://api.anthropic.com/v1/messages"
 MODELOS = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5"}
 PRECIO = {"opus": (4.0, 20.0), "sonnet": (2.0, 10.0), "haiku": (0.10, 0.50)}   # $ por millón de tokens (entrada, salida)
 PRECIO_BUSQUEDA = 0.01                                                     # $ por búsqueda web (10 $ cada 1.000)
 DIAS = ["lun", "mar", "mie", "jue", "vie", "sab", "dom"]
+PAGINAS_FIJAS = [   # r1.6: la IA las abre siempre (web_fetch solo abre direcciones que estén en la conversación)
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest",
+    "https://old.reddit.com/r/EliteDangerous/search?q=raxxla&restrict_sr=on&sort=new&t=month",
+    "https://www.reddit.com/r/EliteDangerous/search/?q=raxxla&sort=new",
+    "https://community.elitedangerous.com/galnet",
+    "https://www.elitedangerous.com/news",
+]
 MADRID = zoneinfo.ZoneInfo("Europe/Madrid")
 DEF = {"activo": True, "dias": ["lun", "vie"], "hora": "10:00", "modelo": "opus", "max_fichas": 5,
        "max_busquedas": 10, "temas": "", "tope_mes": 8, "lote": True}
@@ -47,6 +62,26 @@ y pistas relacionadas.
 Busca en la web NOVEDADES de los últimos {dias} días (hoy es {hoy}): mensajes nuevos en el hilo «The Quest To Find Raxxla» \
 del foro de Frontier, Reddit (r/EliteDangerous), wikis, Galnet, notas de parche, directos de Frontier, prensa o vídeos. \
 También vale algo más antiguo e importante que NO esté ya en el archivo.
+
+Cómo trabajar (OBLIGATORIO, no te quedes en los resultados del buscador):
+1. ABRE con web_fetch, una a una, las páginas fijas que te paso en el mensaje (el hilo del foro, Reddit, Galnet, noticias \
+de Frontier). Si alguna no se puede abrir, prueba otra dirección del mismo sitio (por ejemplo la página anterior del hilo, \
+o old.reddit.com) y sigue con las demás.
+2. Después busca con web_search lo que hayas visto mencionar y ABRE los resultados que parezcan nuevos antes de decidir.
+3. El hilo del foro casi siempre tiene mensajes nuevos: resume las teorías, sistemas, pistas o discusiones de esos días \
+(quién, qué propone, si alguien lo ha comprobado) y mándalo en «actualiza» con el titular de la ficha del foro{foro}. \
+Solo si de verdad no hay mensajes en esa ventana, no lo actualices.
+4. Antes del JSON, escribe en pocas líneas qué páginas abriste y qué viste en cada una (aunque no haya nada nuevo).
+5. Escribe también el PARTE SEMANAL DE LA SONDA, que se publica en la web del escuadrón para todos los pilotos. \
+Tono de transmisión de una sonda de investigación: serio, con algo de misterio, pero sin exagerar ni inventar. \
+NADA técnico de esta tarea (ni costes, ni modelos, ni «fichas descartadas», ni «JSON»). Español de España.
+   - «senal»: la señal principal de la semana, 2 a 4 frases (lo más interesante que se ha visto, aunque sea poco; \
+si no hubo nada, dilo con elegancia: «silencio en todas las frecuencias…»).
+   - «abiertas»: 0 a 3 pistas o teorías que siguen vivas o que alguien está investigando (una línea cada una).
+   - «cerradas»: 0 a 3 pistas que se han descartado o comprobado esta semana (una línea cada una).
+   - «nivel»: de 1 (silencio) a 5 (señal fortísima: un hallazgo o una declaración de Frontier) según lo movida que esté la semana.
+   - «frase»: una frase corta y con carácter de MK1 EL PADRINO, el explorador veterano del escuadrón que lleva la \
+bitácora de Raxxla (sobrio, irónico, nunca se rinde). Sin comillas.
 
 Reglas:
 - Nada inventado: cada ficha sale de una página que has leído, y lleva su enlace.
@@ -61,7 +96,8 @@ con el titular EXACTO de la ficha que ya existe y, en «resumen», solo lo nuevo
 
 Al terminar, tu ÚLTIMO mensaje debe ser SOLO un JSON así, sin nada más:
 {{"fichas": [{{"titular": "…", "tipo": "comunidad", "fuentes": ["https://…"], "resumen": "…"}}],
- "actualiza": [{{"titular": "titular exacto de la ficha que ya existe", "fuentes": ["https://…"], "resumen": "solo lo nuevo"}}]}}"""
+ "actualiza": [{{"titular": "titular exacto de la ficha que ya existe", "fuentes": ["https://…"], "resumen": "solo lo nuevo"}}],
+ "parte": {{"senal": "…", "abiertas": ["…"], "cerradas": ["…"], "nivel": 2, "frase": "…"}}}}"""
 
 
 def lee_json(f, defecto):
@@ -109,6 +145,15 @@ def toca(c, est, ahora):
     return True, "toca"
 
 
+def ventana(c):
+    """Días hacia atrás que mira: el hueco más largo entre dos días de búsqueda, más uno de solape (1/semana = 8)."""
+    d = sorted(DIAS.index(x) for x in c["dias"])
+    if not d:
+        return 8
+    huecos = [(d[(i + 1) % len(d)] - d[i]) % 7 or 7 for i in range(len(d))]
+    return max(huecos) + 1
+
+
 def lee_archivo():
     try:
         return open(ARCHIVO, encoding="utf-8").read()
@@ -119,7 +164,7 @@ def lee_archivo():
 def fichas_existentes(txt):
     """Titulares y enlaces de lo que ya hay, para no repetir."""
     cuerpo = "\n".join(l for l in txt.split("\n") if not l.lstrip().startswith("#"))
-    tit, urls = [], set()
+    tit, urls, foro = [], set(), ""
     for b in re.split(r"^---\s*$", cuerpo, flags=re.M):
         ls = [l for l in b.strip().split("\n") if l.strip()]
         if not ls:
@@ -129,7 +174,9 @@ def fichas_existentes(txt):
             m = re.match(r"\s*fuente\s*:\s*(\S+)", l, re.I)
             if m:
                 urls.add(normaliza(m.group(1)))
-    return tit, urls
+                if "the-quest-to-find-raxxla" in m.group(1) and not foro:
+                    foro = ls[0].strip()
+    return tit, urls, foro
 
 
 def normaliza(u):
@@ -156,14 +203,18 @@ def peticion(existentes, dias, c, lote=False):
     hoy = datetime.datetime.now(MADRID)
     yaesta = "\n".join(f"- {t}" for t in existentes[0]) or "(vacío)"
     enlaces = "\n".join(sorted(existentes[1])) or "(ninguno)"
-    msgs = [{"role": "user", "content": f"FICHAS QUE YA ESTÁN EN EL ARCHIVO:\n{yaesta}\n\nENLACES YA USADOS:\n{enlaces}\n\n"
-                                        "Busca novedades y devuélveme el JSON."}]
+    fijas = "\n".join(f"- {u}" for u in PAGINAS_FIJAS)
+    msgs = [{"role": "user", "content": f"PÁGINAS QUE TIENES QUE ABRIR SIEMPRE:\n{fijas}\n\n"
+                                        f"FICHAS QUE YA ESTÁN EN EL ARCHIVO:\n{yaesta}\n\nENLACES YA USADOS:\n{enlaces}\n\n"
+                                        "Ábrelas, busca novedades y devuélveme el JSON."}]
+    foro = next((t for t in existentes[0] if "foro" in t.lower()), "") if len(existentes) < 3 else existentes[2]
+    foro = f" («{foro.split(' · ', 1)[-1]}»)" if foro else " (si no existe, crea una ficha nueva para el hilo)"
     temas = f"\n- Además, el almirante quiere que mires especialmente esto: {c['temas'].strip()}" if c["temas"].strip() else ""
     cuerpo = {"model": MODELOS[c["modelo"]], "max_tokens": 16000,
-              "system": INSTRUCCIONES.format(dias=dias, hoy=hoy.strftime("%d/%m/%Y"), maxf=c["max_fichas"], temas=temas),
-              "thinking": {"type": "adaptive"}, "output_config": {"effort": "medium"},
+              "system": INSTRUCCIONES.format(dias=dias, hoy=hoy.strftime("%d/%m/%Y"), maxf=c["max_fichas"], temas=temas, foro=foro),
+              "thinking": {"type": "adaptive"}, "output_config": {"effort": "high"},
               "tools": [{"type": "web_search_20260318", "name": "web_search", "max_uses": c["max_busquedas"]},
-                        {"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": max(3, c["max_busquedas"] // 2)}],
+                        {"type": "web_fetch_20260318", "name": "web_fetch", "max_uses": len(PAGINAS_FIJAS) + max(3, c["max_busquedas"] // 2)}],
               "messages": msgs}
     if c["modelo"] != "haiku" and not lote:   # Haiku no tiene alternativa automática; los lotes no admiten «fallbacks»
         cuerpo["fallbacks"] = "default"
@@ -210,7 +261,7 @@ def interpreta(r, uso, modelo):
     print(f"  {modelo}{' (lote)' if til else ''}: {gasto['tin']} tokens de entrada, {gasto['tout']} de salida, "
           f"{gasto['busquedas']} búsquedas · {gasto['coste']} $")
     texto = "".join(x.get("text", "") for x in r.get("content", []) if x.get("type") == "text")
-    VISTO["texto"] = texto[-4000:]
+    VISTO["texto"] = texto[:texto.rfind('{"fichas"')].strip()[-4000:] if '{"fichas"' in texto else texto[-4000:]   # su informe, sin el JSON
     m = re.search(r"\{.*\}", texto, re.S)
     if not m:
         print("La IA no devolvió el JSON:\n" + texto[-800:])
@@ -409,6 +460,7 @@ def procesa(txt, ex, j, gasto, est, ahora, modo):
         return
     apunta(est, ahora, {**gasto, "actualizadas": len(cambios)}, len(nuevas), modo)
     escribe(txt, nuevas, cambios)   # también sin novedades: así se quitan las marcas de la búsqueda anterior
+    parte(j.get("parte"), ahora, [f["titular"] for f in nuevas], [titular(bl[i]) for i, _ in cambios])
     print(f"{len(nuevas)} fichas nuevas y {len(cambios)} actualizadas" if nuevas or cambios else "Nada nuevo esta vez.")
 
 
@@ -421,9 +473,50 @@ def detalle(ahora, gasto, prop, modo):
                         "modelo": gasto.get("modelo"), "coste": gasto.get("coste"), "lote_id": gasto.get("lote_id", ""),
                         **({"nota": gasto["nota"]} if gasto.get("nota") else {}),
                         "consultas": VISTO["consultas"][:40], "lecturas": VISTO["lecturas"][:40],
-                        "propuestas": prop, "texto": VISTO["texto"] if not prop else ""}]
+                        "propuestas": prop, "texto": VISTO["texto"]}]
                       + d.get("busquedas", []))[:20]
     json.dump(d, open(DETALLE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+FRECUENCIAS = [   # r1.7: nombre bonito de cada sitio para «frecuencias barridas» (en el orden en que se enseñan)
+    ("forums.frontier.co.uk", "Foro de Frontier"), ("reddit.com", "Reddit"), ("community.elitedangerous.com", "Galnet"),
+    ("elitedangerous.com", "Noticias de Frontier"), ("fandom.com", "Wiki de Elite"), ("youtube.com", "YouTube"),
+    ("twitch.tv", "Twitch"), ("steamdb.info", "Notas de parche"), ("store.steampowered.com", "Steam"),
+    ("inara.cz", "Inara"), ("edsm.net", "EDSM"), ("canonn.science", "Canonn"), ("x.com", "X"), ("twitter.com", "X"),
+]
+
+
+def frecuencias(urls):
+    vistas = []
+    for u in urls:
+        dom = re.sub(r"^https?://(www\.|old\.)?", "", str(u)).split("/")[0].lower()
+        nom = next((n for d, n in FRECUENCIAS if dom == d or dom.endswith("." + d)), None) or re.sub(r"^www\.", "", dom)
+        if nom and nom not in vistas:
+            vistas.append(nom)
+    orden = [n for _, n in FRECUENCIAS]
+    return sorted(vistas, key=lambda n: orden.index(n) if n in orden else 99)[:8]
+
+
+def parte(p, ahora, nuevas, actualizadas):
+    """r1.7: guarda el parte semanal de la sonda (lo que se enseña en la web). Sin costes ni nada técnico."""
+    if not isinstance(p, dict) or not str(p.get("senal", "")).strip():
+        print("  (sin parte de la sonda esta vez)")
+        return
+    lin = lambda xs: [str(x).strip()[:300] for x in (xs if isinstance(xs, list) else []) if str(x).strip()][:3]
+    try:
+        nivel = max(1, min(5, int(p.get("nivel") or 1)))
+    except (TypeError, ValueError):
+        nivel = 1
+    d = lee_json(PARTE, {"partes": []})
+    hasta = datetime.datetime.fromtimestamp(VISTO["t"], MADRID).date() if VISTO["t"] else ahora.date()
+    n = max([x.get("n", 0) for x in d.get("partes", [])] + [0]) + 1
+    d["partes"] = ([{"n": n, "fecha": ahora.date().isoformat(), "desde": (hasta - datetime.timedelta(days=VISTO["dias"])).isoformat(),
+                     "hasta": hasta.isoformat(), "senal": str(p["senal"]).strip()[:900], "abiertas": lin(p.get("abiertas")),
+                     "cerradas": lin(p.get("cerradas")), "nivel": nivel, "frase": str(p.get("frase", "")).strip().strip('"«»')[:240],
+                     "frecuencias": frecuencias(VISTO["lecturas"]), "nuevas": nuevas[:6],
+                     "actualizadas": actualizadas[:6]}] + d.get("partes", []))[:52]
+    json.dump(d, open(PARTE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"  📡 parte de la sonda n.º {n} (nivel {nivel})")
 
 
 def guarda(est):
@@ -433,7 +526,8 @@ def guarda(est):
 def main():
     modo = sys.argv[1] if len(sys.argv) > 1 else "normal"
     c, est, ahora = config(), lee_json(ESTADO, {}), datetime.datetime.now(MADRID)
-    dias = int(os.environ.get("RAXXLA_DIAS") or 5)   # dos veces por semana: mira los últimos 5 días (con solape)
+    dias = int(os.environ.get("RAXXLA_DIAS") or ventana(c))
+    VISTO["dias"], VISTO["t"] = dias, int(ahora.timestamp())
     txt = lee_archivo()
     ex = fichas_existentes(txt)
     if modo == "recuperar":   # solo para ver el detalle de un lote ya hecho: no toca las fichas ni el gasto
@@ -459,6 +553,7 @@ def main():
                                     "nota": "el lote caducó sin respuesta"}, 0, lote.get("modo", "auto"))
             return
         est.pop("lote")
+        VISTO["dias"], VISTO["t"] = lote.get("dias", dias), lote.get("t", 0)   # el parte cubre hasta el día en que se envió
         print(f"Lote {lote['id']} terminado.")
         return procesa(txt, ex, r[0], r[1], est, ahora, lote.get("modo", "auto"))
     if modo == "auto":

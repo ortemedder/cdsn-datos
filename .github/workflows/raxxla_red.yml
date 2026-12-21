@@ -63,6 +63,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add raxxla_red.txt raxxla_red_estado.json
           if [ -f raxxla_red_detalle.json ]; then git add raxxla_red_detalle.json; fi
+          if [ -f raxxla_parte.json ]; then git add raxxla_parte.json; fi
           git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
           git commit -q -m "Archivo de la red (Raxxla) $(date -u +%d/%m/%Y)"
           for i in 1 2 3 4 5; do

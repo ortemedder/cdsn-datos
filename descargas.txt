@@ -8,3 +8,11 @@
 #   resto          = para qué sirve (**negrita**)
 # Una línea con solo --- separa una descarga de la siguiente. Las líneas con # no salen.
 # Una línea [off] dentro de una descarga = apagada (se guarda, pero no sale).
+
+cdsn-edmc-main
+archivo: descargas/cdsn-edmc-main-20261222.zip
+peso: 41 KB
+fecha: 23/12/2026
+Plugin CDSN para EDMC (v0.3.4)
+Panel de Caballeros de Sion dentro de EDMC. Según dónde estés, te muestra la influencia, las alertas, la tarea del día y dónde vender para ayudar a la facción. Con EDMCModernOverlay, también da avisos dentro del juego.
+Compartir tus acciones y tu flota es opcional, viene desactivado y necesita la clave de escuadrón. Tu flota solo la ven el almirante y el estado mayor. ACtualiza sólo.

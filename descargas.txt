@@ -9,7 +9,7 @@
 # Una línea con solo --- separa una descarga de la siguiente. Las líneas con # no salen.
 # Una línea [off] dentro de una descarga = apagada (se guarda, pero no sale).
 
-cdsn-edmc-main
+Plugin CDSN para EDMC
 archivo: descargas/cdsn-edmc-main-20261222.zip
 peso: 41 KB
 fecha: 23/12/2026

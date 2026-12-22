@@ -376,7 +376,7 @@ def preparar(F, H, A, tope):
         if n in sis and (x["critico"] or (x["niv"] == 2 and x.get("imp") in (1, 2))):
             if x["tit"].startswith("HUECO") or x["tit"] == "EXPANSIÓN ENEMIGA":
                 acc = "mantener la influencia de CDSN alta para que la facción que entre lo haga lo más baja posible"
-            elif x["ico"] in ACC:
+            elif x["ico"] in ACC and x["tit"] != "DERROTA":   # a1.8: DERROTA = ya terminó, no hay donde combatir
                 acc = ACC[x["ico"]]
             else:
                 acc = "subir influencia: misiones de CDSN, comercio con beneficio y datos de exploración"

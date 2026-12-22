@@ -37,6 +37,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main          # lo último de main: si esperó en la cola, tiene que ver lo que guardó el trabajo anterior
           fetch-depth: 1
       - name: Mirar si hace falta
         id: mira
@@ -60,7 +61,7 @@ jobs:
           CRONICA_NOTA: ${{ github.event.inputs.nota }}
         run: python3 tools/cronica.py "${{ github.event.inputs.modo || 'auto' }}"
       - name: Subir
-        if: steps.mira.outputs.saltar != 'si'
+        if: always() && steps.mira.outputs.saltar == 'no'   # c1.28: también si falla el paso anterior: el lote enviado queda apuntado
         run: |
           git config user.name "cdsn-cronica"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

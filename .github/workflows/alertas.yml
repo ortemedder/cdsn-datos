@@ -5,7 +5,7 @@ name: alertas
 on:
   push:
     branches: [main]
-    paths: [faccion.json, imprescindibles.txt, arquitectos.txt, operaciones.txt, ajustes.json]
+    paths: [faccion.json, imprescindibles.txt, arquitectos.txt, operaciones.txt, ordenes.txt, ajustes.json]
   workflow_dispatch:
 permissions:
   contents: write

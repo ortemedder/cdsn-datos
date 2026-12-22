@@ -20,6 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main          # lo último de main: si esperó en la cola, tiene que ver lo que guardó el trabajo anterior
           fetch-depth: 1
       - name: Mirar si hace falta
         id: mira

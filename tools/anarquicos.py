@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-# anarquicos.py v1.1 - sistemas anarquicos cerca de los sistemas que controla CDSN
+# anarquicos.py v1.3 - sistemas anarquicos cerca de los sistemas que controla CDSN
 # Lo ejecuta GitHub Actions una vez al dia (.github/workflows/anarquicos.yml).
 # Lee faccion.json (sistemas con ctrl=True), pregunta a EDSM los sistemas a <= RADIO ly
 # y guarda anarquicos.json. La web (cdsn-web, pestaña Anarquías) solo lee ese archivo.
 # Version previa a Law & Disorder (9/12/2026): ya cuenta el gobierno nuevo «Criminal».
 # v1.1: overlaps de mineria (overlaps.txt, fijo) con coordenadas de EDSM (solo la primera vez)
 #       y, para cada sistema donde esta CDSN, los overlaps a <= RADIO_OVL ly (para la resistencia de la web).
+# v1.3: si EDSM no contesta para un sistema, se conservan sus anárquicos de la vez anterior (no vuelven luego como «NUEVO»).
 import json, math, os, sys, time, urllib.parse, urllib.request
 
 RADIO = 30                     # ly (si se desmadra, 20)
@@ -80,6 +81,13 @@ def main():
             k += 1
         print(" ", n, "->", k, "anárquicos")
 
+    # v1.3: sistemas sin respuesta: lo que se sabía de ellos la vez anterior
+    for n in errores:
+        for an, v in (antes.get("anarquicos") or {}).items():
+            if n in (v.get("cerca") or {}):
+                a = anq.setdefault(an, {**{k: x for k, x in v.items() if k not in ("pad", "primero", "min")}, "cerca": {}})
+                a["cerca"][n] = v["cerca"][n]
+
     # puerto grande (L): solo se pregunta la primera vez (las estaciones cambian poco)
     for n, a in anq.items():
         if pad_antes.get(n) in ("L", "M", "-"):
@@ -144,7 +152,7 @@ def main():
     lista = {n: sorted(([an, a["cerca"][n]] for an, a in anq.items() if n in a["cerca"]),
                        key=lambda t: t[1]) for n in nuestros}
     salida = {
-        "ver": "a1.1", "t": ahora, "radio": RADIO, "fuente": "EDSM",
+        "ver": "a1.3", "t": ahora, "radio": RADIO, "fuente": "EDSM",
         "nota": "Versión previa a Law & Disorder (Crimen y castigo, 9/12/2026)",
         "primera_vez": not antes, "dias_nuevo": DIAS_NUEVO,
         "nuestros": {n: {"pos": s["pos"], "anq": lista[n]} for n, s in nuestros.items()},

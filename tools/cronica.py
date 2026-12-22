@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.27"   # c1.27: si Haiku se queda sin salida, se rescata lo que llegó completo (parte «recortado»); max_salida 70.000
+VER = "c1.28"   # c1.28: dos partes tras un tick el mismo día ya no se pisan (antes de las 15:00 es AM); el lote enviado no se pierde si falla la API
+# antes: c1.27   # c1.27: si Haiku se queda sin salida, se rescata lo que llegó completo (parte «recortado»); max_salida 70.000
 # antes: c1.26   # c1.26: tope de tokens realista (≈1,5 caracteres por token, contando las instrucciones) y tope 99.000
 # antes: c1.25   # c1.25: una línea opcional sobre el cuaderno de MK1 EL PADRINO (campo raxxla), un día de cada tres
 # antes: c1.24   # c1.24: sin la mera presencia (colonizados por otros e históricos sin control), salvo conflicto o retirada
@@ -28,6 +29,8 @@ VER = "c1.27"   # c1.27: si Haiku se queda sin salida, se rescata lo que llegó 
 # antes: c1.19   # c1.9: siguiente tick = tick_prox del escucha (el mismo que la web)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
+sys.path.insert(0, AQUI)
+import alertas as AL
 MAD = ZoneInfo("Europe/Madrid")
 API = "https://api.anthropic.com/v1"
 MODELOS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5", "opus": "claude-opus-5-5"}
@@ -216,26 +219,13 @@ def contribuciones(C, sis, S):
 
 
 def ordenes(nombres, S):
-    """c1.21: ordenes.txt · una orden por línea · «# …» comentario · «[off]» apagada · «· hasta DD/MM» opcional."""
-    L, hoy = [], datetime.now(MAD)
-    try:
-        with open(ruta("ordenes.txt"), encoding="utf-8") as f:
-            filas = f.read().splitlines()
-    except FileNotFoundError:
-        return L
-    for x in filas:
-        x = x.strip()
-        if not x or x.startswith("#") or x.lower().startswith("[off]"):
+    """c1.21: ordenes.txt · una orden por línea · «# …» comentario · «[off]» apagada · «· hasta DD/MM[/AAAA]» opcional."""
+    L = []
+    for x, visto in AL.vistas("ordenes.txt").items():
+        m = re.search(r"\s*[·|-]?\s*hasta (?:el )?(\d{1,2})/(\d{1,2})(?:/(\d{2,4}))?\s*$", x, re.I)
+        fin = AL.fin_hasta(m.group(1), m.group(2), m.group(3), visto) if m else None      # c1.28: ver alertas.py
+        if fin and fin < time.time():
             continue
-        m = re.search(r"\s*[·|-]?\s*hasta (?:el )?(\d{1,2})/(\d{1,2})\s*$", x, re.I)
-        if m:
-            d, mes = int(m.group(1)), int(m.group(2))
-            anio = hoy.year + (1 if mes < hoy.month - 6 else 0)
-            try:
-                if datetime(anio, mes, d, 23, 59, tzinfo=MAD) < hoy:
-                    continue
-            except ValueError:
-                pass
         for n in nombres:                       # los nombres de sistema, con su código como en el resto de datos
             if n in x:
                 x = x.replace(n, S(n))
@@ -410,8 +400,6 @@ def preparar(F, H, A, tope):
     def grupo(n):
         return niv.get(n.lower()) or (20 if n.lower() in cmdr else 50 if n.lower() in her else 99)
     # tareas obligatorias: lo que se puede perder hoy, con las MISMAS alertas que la web (tools/alertas.py, a1.0)
-    sys.path.insert(0, AQUI)
-    import alertas as AL
     ALx = AL.calcula(F, A)
     ACC = {"⚔": "zonas de conflicto y misiones de combate a favor de CDSN",
            "✉": "misiones, comercio con beneficio y datos de exploración en estaciones de CDSN (sin violencia)"}
@@ -847,6 +835,16 @@ def hora_hoy(ahora, hhmm):
     return datetime.combine(ahora.date(), datetime.strptime(hhmm, "%H:%M").time(), MAD)
 
 
+def edicion_tick(ahora):
+    """c1.28: el parte de después de un tick es PM, o AM si sale antes de las 15:00. Si ese día ya hay uno bueno con ese
+    nombre, usa el otro: la web enseña un parte por edición y día, y antes el segundo PM borraba al primero."""
+    hoy = ahora.strftime("%Y-%m-%d")
+    ya = {x.get("edicion") for x in (lee("cronica_ia.json", {}) or {}).get("partes") or []
+          if x.get("fecha") == hoy and not x.get("roto") and not x.get("perdido")}
+    ed, otra = ("AM", "PM") if ahora.hour < 15 else ("PM", "AM")
+    return otra if ed in ya and otra not in ya else ed
+
+
 def flash(cfg, info, ahora):
     """c1.3: SITREP FLASH. Sale si: han pasado >= flash_horas (10) desde el último parte; en alertas.json hay un FLASH
     (alerta crítica en un bastión, dato fresco, sin operación propia) activo desde hace >= flash_confirma (60) min;
@@ -892,8 +890,8 @@ def toca_enviar(cfg, info, ahora):
             fl = flash(cfg, info, ahora)
             return (True, fl) if fl else (False, "hace menos de 8 h del último parte")
         if pm_ya:
-            info["edicion"] = "PM"
-            return True, f"SITREP PM: {h_tras:g} h después del tick de las {datetime.fromtimestamp(tg, MAD):%H:%M}"
+            info["edicion"] = edicion_tick(ahora)
+            return True, f"SITREP {info['edicion']}: {h_tras:g} h después del tick de las {datetime.fromtimestamp(tg, MAD):%H:%M}"
         r0 = hora_hoy(ahora, cfg.get("respaldo", "08:00"))      # c1.4: el AM de respaldo solo por la mañana (4 h tras la hora)
         if r0 <= ahora < r0 + timedelta(hours=4) and ahora.timestamp() - ult_t >= 20 * 3600:
             info["edicion"] = "AM"
@@ -1130,7 +1128,16 @@ def main():
 
     # recoger un lote pendiente
     if est.get("batch") and not est.get("recogido"):
-        recoger(est)
+        try:
+            recoger(est)
+        except (SystemExit, Exception) as e:
+            if time.time() - est.get("enviado", 0) < 26 * 3600:   # los lotes caducan a las 24 h
+                raise
+            print("Lote perdido:", e)                    # c1.28: no se queda esperando para siempre
+            for m in est.get("modelos") or modelos:
+                guardar_parte({"type": "caducado"}, m, est, cfg, nombres, info)
+            est["recogido"] = int(time.time())
+            escribe("cronica_estado.json", est)
         return
     info["ult_tick"], info["ult_t"] = est.get("tick_parte") or 0, est.get("enviado") or 0
     info["ult_normal"], info["ult_flash"] = est.get("ult_normal") or est.get("enviado") or 0, est.get("ult_flash")
@@ -1179,8 +1186,11 @@ def main():
     # c1.1: esperar aquí mismo (hasta ~30 min) para publicar en cuanto llegue
     for _ in range(int(cfg.get("espera_min", 30))):
         time.sleep(60)
-        if recoger(est):
-            break
+        try:
+            if recoger(est):
+                break
+        except (SystemExit, Exception) as e:             # c1.28: un fallo suelto de la API o de la red: se vuelve a mirar
+            print("Aviso, se reintenta en 1 min:", e)
 
 
 if __name__ == "__main__":

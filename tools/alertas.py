@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# alertas.py a1.2 - Calcula UNA sola vez las alertas de cada sistema de CDSN y las guarda en alertas.json.
+# alertas.py a1.7 - Calcula UNA sola vez las alertas de cada sistema de CDSN y las guarda en alertas.json.
 # Mismas reglas que tenía la web (app.js v1.43: alerta0, alerta, hueco, bastiones, CMDRs de CDSN), para que
 # la web, el radar y el parte de la IA lean las mismas alertas. Lo lanza GitHub Actions cada vez que el escucha sube
 # faccion.json (.github/workflows/alertas.yml).
@@ -7,8 +7,10 @@
 #   python3 tools/alertas.py ver      -> además enseña las alertas por pantalla
 import json, os, re, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
-VER = "a1.6"   # a1.6: acciones de nuestros pilotos (plugin CDSN de EDMC) para distinguir ataques de gente propia
+VER = "a1.7"   # a1.7: «hasta DD/MM» sin año se entiende según el día en que se escribió la línea (no revive al cambiar de año)
+# a1.6: acciones de nuestros pilotos (plugin CDSN de EDMC) para distinguir ataques de gente propia
 # a1.5: retirada solo por debajo del 2,5 % (con más se cancela)
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FAC = "Caballeros de Sion"
@@ -117,20 +119,47 @@ def nos_txt(o):
     return f"{o['n']} acci{'ón' if o['n'] == 1 else 'ones'} de {o['c']} piloto{'' if o['c'] == 1 else 's'} de CDSN" + (f" (+{o['inf']} inf.)" if o["inf"] else "")
 
 
+def lineas(archivo):
+    """Líneas que cuentan de un archivo escrito a mano: sin vacías, comentarios (#) ni apagadas ([off])."""
+    try:
+        with open(ruta(archivo), encoding="utf-8") as f:
+            L = [x.strip() for x in f]
+    except OSError:
+        return []
+    return [x for x in L if x and not x.startswith("#") and not x.lower().startswith("[off]")]
+
+
+def vistas(archivo):
+    """a1.7: {línea: cuándo se vio por primera vez}. Se guarda en alertas.json («vistas»); una línea nueva cuenta desde ahora.
+    La fecha del archivo no sirve: en GitHub Actions siempre es la de la descarga."""
+    V = ((lee("alertas.json", {}) or {}).get("vistas") or {}).get(archivo) or {}
+    return {x: V.get(x) or int(NOW) for x in lineas(archivo)}
+
+
+def fin_hasta(d, mes_, anio, visto):
+    """a1.7: final del día «hasta DD/MM[/AAAA]». Sin año: el más cercano al día en que se escribió la línea."""
+    if anio:
+        anios = [int(anio) + (2000 if int(anio) < 100 else 0)]
+    else:
+        y = datetime.fromtimestamp(visto, timezone.utc).year
+        anios = [y - 1, y, y + 1]
+    F = []
+    for y in anios:
+        try:
+            F.append(datetime(y, int(mes_), int(d), 23, 59, tzinfo=ZoneInfo("Europe/Madrid")).timestamp())
+        except ValueError:
+            pass
+    return min(F, key=lambda t: abs(t - visto)) if F else None
+
+
 def cargar_ops():
     """a1.2: operaciones.txt -> {sistema_en_minúsculas: {"sys","txt","hasta"}} solo las que siguen vigentes.
-    Formato: Sistema = qué hacemos · hasta DD/MM[/AAAA]. Sin fecha: 7 días desde el cambio del archivo."""
+    Formato: Sistema = qué hacemos · hasta DD/MM[/AAAA]. Sin fecha: 7 días desde que se escribe la línea."""
     out = {}
     if (lee("ajustes.json", {}) or {}).get("operaciones") is False:   # a1.3: interruptor general del Almirantazgo
         return out
-    try:
-        mt = os.path.getmtime(ruta("operaciones.txt"))
-        L = open(ruta("operaciones.txt"), encoding="utf-8").read().splitlines()
-    except OSError:
-        return out
-    hoy = datetime.now(timezone.utc)
-    for l in L:
-        if "=" not in l or l.lstrip().startswith("#") or l.lstrip().lower().startswith("[off]"):   # a1.3: [off] = apagada
+    for l, visto in vistas("operaciones.txt").items():
+        if "=" not in l:
             continue
         a, b = [x.strip() for x in l.split("=", 1)]
         if not a or not b:
@@ -138,19 +167,10 @@ def cargar_ops():
         hasta = None
         m = re.search(r"[·\-,;]?\s*hasta\s+(\d{1,2})[/.-](\d{1,2})(?:[/.-](\d{2,4}))?\s*$", b, re.I)
         if m:
-            d, me, y = int(m.group(1)), int(m.group(2)), m.group(3)
-            y = int(y) if y else hoy.year
-            y = y + 2000 if y < 100 else y
-            try:
-                f = datetime(y, me, d, 23, 59, tzinfo=timezone(timedelta(hours=1)))
-                if not m.group(3) and f < hoy - timedelta(days=180):
-                    f = f.replace(year=y + 1)
-                hasta = f.timestamp()
-            except ValueError:
-                hasta = None
+            hasta = fin_hasta(m.group(1), m.group(2), m.group(3), visto)
             b = b[:m.start()].strip(" ·-,;")
         else:
-            hasta = mt + 7 * 86400
+            hasta = visto + 7 * 86400
         if hasta and hasta < NOW:
             continue
         out[a.lower()] = {"sys": a, "txt": b, "hasta": int(hasta) if hasta else None}
@@ -525,7 +545,8 @@ def main():
             flash[n] = {"desde": (prev.get(n) or {}).get("desde") or int(NOW), "tit": x["tit"], "txt": x["txt"], "imp": x["imp"]}
     res = {"ver": VER, "t": int(NOW), "dato_t": F.get("t"), "n": len(out),
            "graves": sum(1 for x in out.values() if x["niv"] == 2), "avisos": sum(1 for x in out.values() if x["niv"] == 1),
-           "flash": flash, "ops": list(cargar_ops().values()), "sistemas": out}
+           "flash": flash, "ops": list(cargar_ops().values()), "sistemas": out,
+           "vistas": {a: vistas(a) for a in ("operaciones.txt", "ordenes.txt")}}
     with open(ruta("alertas.json"), "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False, separators=(",", ":"))
     print(f"alertas.json: {len(out)} sistemas · {res['graves']} graves · {res['avisos']} avisos · flash {list(flash)} · ops {len(res['ops'])}")

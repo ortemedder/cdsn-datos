@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.29"   # c1.29: la API obliga a que el parte sea un JSON con su forma (ESQUEMA); si llega roto o perdido, se pide otra vez (una sola)
+VER = "c1.30"   # c1.30: el SITREP ESPECIAL sale siempre como ESPECIAL y con su indicación, aunque ya toque el PM
+# antes: c1.29   # c1.29: la API obliga a que el parte sea un JSON con su forma (ESQUEMA); si llega roto o perdido, se pide otra vez (una sola)
 # antes: c1.28   # c1.28: dos partes tras un tick el mismo día ya no se pisan (antes de las 15:00 es AM); el lote enviado no se pierde si falla la API
 # antes: c1.27   # c1.27: si Haiku se queda sin salida, se rescata lo que llegó completo (parte «recortado»); max_salida 70.000
 # antes: c1.26   # c1.26: tope de tokens realista (≈1,5 caracteres por token, contando las instrucciones) y tope 99.000
@@ -1187,7 +1188,7 @@ def main():
         return
     al_llegar = modo == "forzar" or not re.match(r"^\d\d:\d\d$", str(cfg.get("publicar", "")))
     pub = ahora if al_llegar else hora_hoy(ahora, cfg["publicar"])
-    ed = info.get("edicion") or ("AM" if ahora.hour < 14 else "PM")
+    ed = "ESP" if esp else info.get("edicion") or ("AM" if ahora.hour < 14 else "PM")
     libre = ed == "FLASH" or (ed == "ESP" and not cuenta)   # no cuenta para la regla de 8 h ni para el tick
     entrada = cabecera(ed, nota, info.get("flash")) + texto
     cuerpo = {"requests": [{"custom_id": m, "params": params(m, entrada, cfg, info.get("critico", True), ed)} for m in modelos]}

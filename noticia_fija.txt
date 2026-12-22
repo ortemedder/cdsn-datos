@@ -70,3 +70,33 @@ Entrega	Sistema	Estación / Puerto	Estado actual
 5/6	Any Na	Libby Orbital	100% Confirmado (venta de café raro).
 6/6	Stuemeae FG-Y d7561	Explorer's Anchorage	100% Confirmado (junto a Sagittarius A*).
 ---
+img: comunicados/reunionbenapus1226-20261223-76947.jpg
+EL ALTO MANDO SE REÚNE EN BENAPUS PARA DECIDIR EL RUMBO DE CABALLEROS DE SION
+
+Con motivo de las próximas fiestas navideñas, el almirante Ortem Ed Der reúne a sus mandos en Phillips Hub para analizar la situación de la facción, su presente y su futuro.
+
+CUARTEL GENERAL, PHILLIPS HUB (BENAPUS). Con la Navidad a la vuelta de la esquina y parte de la flota de regreso a puerto, el Alto Mando aprovecha las fiestas para sentarse a la misma mesa. Con el mapa de la galaxia desplegado, ha empezado a revisar, sistema a sistema, el estado de la facción.
+
+DE DÓNDE VENIMOS
+
+El balance del último mes es bueno. Caballeros de Sion controla 72 sistemas, tres más que a finales de noviembre, y está presente en más de 200. De los trece conflictos cerrados en ese tiempo se han ganado nueve, con dos empates y dos derrotas. Las últimas victorias tienen nombre: HIP 102444, donde se tomó Meitner Enterprise, y Trianguli Sector SU-O a6-1, donde Sirius Corporation cayó por 2 a 1 y Person Sanctuary sigue siendo nuestra.
+
+DÓNDE ESTAMOS
+
+No todo son buenas noticias. Los bastiones de Catun y Mau pierden influencia, y en Catun ni las visitas de los últimos días han frenado la caída. Natural Atese Front presiona en Tucanae Sector HR-W d1-68, THE AZGHARIE sigue bajo vigilancia y en Diaguthivar hay una guerra empatada que pide pilotos de combate. En Ngargambo, la batalla se libra en las urnas.
+
+CADA ACCIÓN CUENTA, SI SE VE
+
+El nuevo sistema de contribuciones se está implantando poco a poco, y ya deja ver los primeros nombres de la semana: TRUENO_3400, con 267 acciones, CERO PATATERO, con 146, y DARKLEIR con sus misiones. Son solo los primeros: muchos comandantes trabajan por la facción sin aparecer todavía, porque aún no tienen instalado el complemento.
+
+Por eso el Almirantazgo pide a todos que instalen el plugin de Caballeros de Sion para EDMC, ya disponible en la pestaña Descargas de nuestra web. Muestra la influencia, las alertas y la tarea del día según dónde estés, y se actualiza solo. Para que vuestras acciones cuenten hay que activar «Compartir», que viene apagado, y pedir la clave al almirante. Al compartir acciones solo se envía lo que hacéis a favor de CDSN: la acción, el sistema y el nombre del comandante. Compartir también la flota es opcional, y solo la ven el almirante y el estado mayor.
+
+HACIA DÓNDE VAMOS
+
+Tres preguntas presiden la reunión. ¿Seguimos creciendo o reforzamos lo que ya es nuestro? ¿Cómo frenamos la caída de los bastiones? ¿Y cómo debe organizarse la flota para afrontar el nuevo año?
+
+Las puertas de la sala siguen cerradas. En los próximos días, el Almirantazgo comunicará las decisiones tomadas.
+
+Hasta entonces, felices fiestas, motores calientes y ojos en el escáner.
+
+Veritas est vita. Fly safe, comandantes. o7

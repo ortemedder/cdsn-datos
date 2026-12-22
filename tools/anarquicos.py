@@ -153,7 +153,7 @@ def main():
                        key=lambda t: t[1]) for n in nuestros}
     salida = {
         "ver": "a1.3", "t": ahora, "radio": RADIO, "fuente": "EDSM",
-        "nota": "Versión previa a Law & Disorder (Crimen y castigo, 9/12/2026)",
+        "nota": "Cuenta las anarquías y los sistemas Criminales de Law & Disorder (9/12/2026)",
         "primera_vez": not antes, "dias_nuevo": DIAS_NUEVO,
         "nuestros": {n: {"pos": s["pos"], "anq": lista[n]} for n, s in nuestros.items()},
         "anarquicos": anq, "errores": errores,

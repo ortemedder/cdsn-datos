@@ -9,7 +9,8 @@ import json, os, re, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-VER = "a1.7"   # a1.7: «hasta DD/MM» sin año se entiende según el día en que se escribió la línea (no revive al cambiar de año)
+VER = "a1.8"   # a1.8: conflictos terminados, VENTAJA BAJA por debajo de 7 (como la web) y datos viejos sin alarma
+# a1.7: «hasta DD/MM» sin año se entiende según el día en que se escribió la línea (no revive al cambiar de año)
 # a1.6: acciones de nuestros pilotos (plugin CDSN de EDMC) para distinguir ataques de gente propia
 # a1.5: retirada solo por debajo del 2,5 % (con más se cancela)
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -27,7 +28,7 @@ SEGN = {"$SYSTEM_SECURITY_high;": 3, "$SYSTEM_SECURITY_medium;": 2, "$SYSTEM_SEC
 SEGT = ["sin ley", "baja", "media", "alta"]
 MIN_BUENOS = ["Platinum", "Painite", "LTD", "Void Opals", "Osmium"]
 MIN_ES = {"Platinum": "Platino", "Painite": "Painita", "Osmium": "Osmio", "Void Opals": "Ópalos del vacío"}
-CRIT = re.compile(r"DECISIVO|DERROTA|RETIRADA INMINENTE|^RETIRADA$|POSIBLE ATAQUE|^HUECO")
+CRIT = re.compile(r"DECISIVO|EN DERROTA|RETIRADA INMINENTE|^RETIRADA$|POSIBLE ATAQUE|^HUECO")
 NOW = time.time()
 # a1.2: operaciones propias (operaciones.txt) y FLASH
 OVR = re.compile(r"^(POSIBLE ATAQUE|BAJADA|ACTIVIDAD INUSUAL|VENTAJA BAJA|PRESENCIA EN PELIGRO|PROBABLE POWERPLAY|EXPANSIÓN ENEMIGA|HUECO|POSIBLE HUECO)")
@@ -256,6 +257,50 @@ def conflicto(c):
             "diaTxt": f"día {'' if exacto else '≥'}{dia}/{DIAS_CONF}"}
 
 
+def fin_conf(c):
+    """a1.8: conflicto terminado (estado vacío, con el marcador final), igual que finConf en la web."""
+    g, p, t = c.get("ganados") or 0, c.get("perdidos") or 0, (c.get("tipo") or "").lower()
+    r = "G" if g > p else "P" if p > g else "E"
+    q = " · ".join(x for x in (
+        ("perdemos " if r == "P" else "conservamos ") + c["en_juego"] if c.get("en_juego") else "",
+        "ganamos " + c["en_juego_rival"] if r == "G" and c.get("en_juego_rival") else "") if x)
+    niv, tit, tono = {"G": (1, "VICTORIA ✓", "fa"), "P": (2, "DERROTA", "gr"), "E": (1, "EMPATE", "av")}[r]
+    return [niv, tit, f"{TIPO.get(t, 'Conflicto')} contra {c.get('contra')} · terminada {g}-{p}" + (f" · {q}" if q else ""),
+            tono, "✉" if t == "election" else "⚔", False, False]
+
+
+# ---------- a1.8: antigüedad del dato (mismas reglas que la web) ----------
+FRESCO = 2      # días: con un dato más viejo no se puede decir «desde ayer»
+VIEJO = 7       # días: con un dato más viejo, una alerta grave pasa a aviso y pide visitar el sistema
+SIN_EDAD = re.compile(r"^EXPANSIÓN ENEMIGA|SIN CONFIRMAR|^ESTACIÓN")   # no dependen de la edad del dato, o ya la dicen
+
+
+def edad(s):
+    return max(0, (NOW - (s.get("t") or NOW)) / 86400)
+
+
+def hace_dias(s):
+    d = max(1, int(edad(s)))
+    return f"dato de hace {d} día{'' if d == 1 else 's'}"
+
+
+def conf_viejo(s, c):
+    """El conflicto ya tuvo que acabar desde que se vio por última vez."""
+    if c.get("estado") == "active":
+        return edad(s) > DIAS_CONF + 1 - conflicto(c)["dia"]
+    return c.get("estado") == "pending" and edad(s) > DIAS_CONF + 1
+
+
+def txt_vent(vent, s):
+    return f"por detrás de {s.get('segunda')} por {c1(-vent)} puntos" if vent < 0 else f"solo {c1(vent)} sobre {s.get('segunda')}"
+
+
+def con_edad(s, a):
+    if a[0] != 2 or edad(s) <= VIEJO or SIN_EDAD.search(a[1] or ""):
+        return a
+    return [1, a[1], f"{a[2]} · {hace_dias(s)}: hay que visitarlo", "av", a[4] if len(a) > 4 else "", False, False]
+
+
 def amenazas(F):
     A = {}
     for desde, v in (F.get("vecinos") or {}).items():
@@ -401,6 +446,9 @@ def alerta0(s, ctx):
     for c in s.get("conflictos") or []:
         t = TIPO.get((c.get("tipo") or "").lower(), "Conflicto")
         ico = "✉" if (c.get("tipo") or "").lower() == "election" else "⚔"
+        if conf_viejo(s, c):
+            return [1, "CONFLICTO SIN CONFIRMAR", f"{t} contra {c.get('contra')} · {hace_dias(s)}: ya debió terminar, hay que visitarlo",
+                    "av", ico, False, False]
         if c.get("estado") == "active":
             k = conflicto(c)
             return [2, k["tit"], f"{t} contra {c.get('contra')} · {k['diaTxt']} · {k['g']}-{k['p']}"
@@ -408,13 +456,15 @@ def alerta0(s, ctx):
                     k["tono"], k["ico"], k["parp"], k["alarma"]]
         if c.get("estado") == "pending":
             return [2, t.upper() + " PEND.", f"contra {c.get('contra')} · empieza en el próximo tick", "pu", ico, False, False]
+        if c.get("estado") not in ("active", "pending") and edad(s) <= VIEJO:
+            return fin_conf(c)
     if "Retreat" in (s.get("activos") or []) or "Retreat" in (s.get("pendientes") or []):
         return [2, "RETIRADA", f"influencia {c1(inf)} %", "gr"]
     if inf and 0 < inf < 2.5:
         return [2, "RETIRADA INMINENTE", f"{c1(inf)} % · {d_bajo(s)} por debajo del 2,5 % (se va a los 5–6)", "gr", "", True, True]
     vent = inf - (s.get("segunda_inf") or 0)
-    if s.get("ctrl") and vent < 5:
-        return [2, "VENTAJA BAJA", f"solo {c1(vent)} sobre {s.get('segunda')}", "gr"]
+    if s.get("ctrl") and vent < 7:
+        return [2, "VENTAJA BAJA", txt_vent(vent, s), "gr"]
     at = ataque(s)
     nos = NOS.get(s["sys"].lower())   # a1.6: hoy o ayer hubo acciones de nuestros pilotos en el sistema
     if at and at["baja"] and nos:
@@ -429,7 +479,7 @@ def alerta0(s, ctx):
     hu = hueco(s, niv, es_hist, AMZ)
     if hu:
         return [2 if hu["grave"] else 1, hu["tit"], hu["txt"], "gr" if hu["grave"] else "av", "⚠"]
-    if s.get("prev") is not None and s["prev"] - inf >= 3:
+    if s.get("prev") is not None and s["prev"] - inf >= 3 and edad(s) <= FRESCO:
         return [1, "BAJADA", f"{c1(inf - s['prev'])} desde ayer", "av"]
     if at and nos:
         return [1, "ACTIVIDAD NUESTRA", f"{at['txt']} · {nos_txt(nos)}", "fa", "🤝"]
@@ -446,12 +496,16 @@ def alerta0(s, ctx):
     sb = seg_baja(s)
     if sb:
         return [1, "SEGURIDAD BAJADA", f"de {sb['de']} a {sb['a']}", "av"]
-    if "Expansion" in (s.get("pendientes") or []):
+    if "Expansion" in (s.get("pendientes") or []) and edad(s) <= VIEJO:
         return [1, "EXPANSIÓN PEND.", "", "av"]
     return [0, "", "", "no"]
 
 
 def alerta(s, ctx):
+    return con_edad(s, alerta_niv(s, ctx))
+
+
+def alerta_niv(s, ctx):
     niv = ctx[0]
     a = alerta0(s, ctx)
     nv = niv.get(s["sys"].lower()) or 0
@@ -461,7 +515,7 @@ def alerta(s, ctx):
             return a
         if inf and 0 < inf < 10:
             return [2, "PRESENCIA EN PELIGRO", f"{c1(inf)} % (por debajo del 10 %) · ◇ bastión", "gr"]
-        if prev is not None and prev - inf >= 1.5:
+        if prev is not None and prev - inf >= 1.5 and edad(s) <= FRESCO:
             return [2, "BAJADA", f"{c1(inf - prev)} desde ayer · ◇ bastión", "gr"]
         if a[1] in ("EXPANSIÓN ENEMIGA", "BAJADA", "ACTIVIDAD INUSUAL"):
             return [2, a[1], a[2] + " · ◇ bastión", "gr"] + a[4:7]
@@ -474,8 +528,8 @@ def alerta(s, ctx):
         return a
     vent = inf - (s.get("segunda_inf") or 0)
     if s.get("ctrl") and vent < 10:
-        return [2, "VENTAJA BAJA", f"solo {c1(vent)} sobre {s.get('segunda')} · ◆ bastión", "gr"]
-    if prev is not None and prev - inf >= 1.5:
+        return [2, "VENTAJA BAJA", txt_vent(vent, s) + " · ◆ bastión", "gr"]
+    if prev is not None and prev - inf >= 1.5 and edad(s) <= FRESCO:
         return [2, "BAJADA", f"{c1(inf - prev)} desde ayer · ◆ bastión", "gr"]
     return a
 

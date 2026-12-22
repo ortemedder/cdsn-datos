@@ -57,7 +57,12 @@ def mes(n):
 
 
 # ---------- listas a mano: bastiones, arquitectos, miembros ----------
+LISTAS = []    # se leen una sola vez: las usan calcula(), sistemas_nuevos() y cronica.py
+
+
 def cargar_listas():
+    if LISTAS:
+        return LISTAS[0]
     niv, n_act = {}, 1
     try:
         for l in open(ruta("imprescindibles.txt"), encoding="utf-8"):
@@ -85,7 +90,8 @@ def cargar_listas():
                     miem[l.strip().lower()] = l.strip()
     except Exception:
         pass
-    return niv, arq, miem
+    LISTAS.append((niv, arq, miem))
+    return LISTAS[0]
 
 
 CTB_URL = "https://cdsn.ortemedder-de7.workers.dev/resumen"

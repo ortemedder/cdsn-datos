@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cronica.py v1.1 - «Parte del día» de Caballeros de Sion escrito por la IA (API de Claude, Batch API)
+# cronica.py - «Parte del día» de Caballeros de Sion escrito por la IA (API de Claude, Batch API)
 # Lo ejecuta GitHub Actions cada hora por la mañana (.github/workflows/cronica.yml). Ajustes en cronica_config.json.
 #   python3 tools/cronica.py            -> modo normal: envía el lote cuando toca y recoge el parte cuando está listo
 #   python3 tools/cronica.py local      -> solo prepara los datos y dice cuánto ocupan (sin API, gratis)
@@ -8,7 +8,7 @@
 # Resultado: cronica_ia.json (la web lo enseña a la hora de publicar). Estado interno: cronica_estado.json.
 # c1.1 (27/11/2026): envío fijo («envio": "F", hora «enviar») y publicación al llegar («publicar": "al_llegar"): tras
 #   enviar, espera en el mismo trabajo hasta ~30 min a que el lote termine. Traduce los #N/@N que se le escapen a la IA.
-#   Marca los partes rotos («roto» + motivo + texto en bruto) y los perdidos (error de la API), sin reintentar.
+#   Marca los partes rotos («roto» + motivo + texto en bruto) y los perdidos (error de la API); c1.29: se reintenta una vez.
 #   Numeración del periódico: AÑO (año galáctico - 3311) y N.º continuo desde el primer parte automático («inicio»).
 # c1.2 (27/11/2026): un parte por tick («envio": "T"): SITREP PM 2 h después del tick; si a las 08:00 no hay parte en
 #   20 h, SITREP AM; nunca dos con menos de 8 h. Antigüedad de los datos (no concluir con datos de más de 2 días),
@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.28"   # c1.28: dos partes tras un tick el mismo día ya no se pisan (antes de las 15:00 es AM); el lote enviado no se pierde si falla la API
+VER = "c1.29"   # c1.29: la API obliga a que el parte sea un JSON con su forma (ESQUEMA); si llega roto o perdido, se pide otra vez (una sola)
+# antes: c1.28   # c1.28: dos partes tras un tick el mismo día ya no se pisan (antes de las 15:00 es AM); el lote enviado no se pierde si falla la API
 # antes: c1.27   # c1.27: si Haiku se queda sin salida, se rescata lo que llegó completo (parte «recortado»); max_salida 70.000
 # antes: c1.26   # c1.26: tope de tokens realista (≈1,5 caracteres por token, contando las instrucciones) y tope 99.000
 # antes: c1.25   # c1.25: una línea opcional sobre el cuaderno de MK1 EL PADRINO (campo raxxla), un día de cada tres
@@ -319,26 +320,8 @@ def preparar(F, H, A, tope):
         except Exception as e:
             print("Cuaderno del Padrino:", e)
     # --- bastiones (imprescindibles.txt, a mano) e historicos (heredados de arquitectos.txt) ---
-    niv, n_act = {}, 1
-    try:
-        with open(ruta("imprescindibles.txt"), encoding="utf-8") as f:
-            for l in f:
-                x = l.strip()
-                m = re.match(r"^\[\s*nivel\s*(\d+)\s*\]$", x, re.I)
-                if m:
-                    n_act = int(m.group(1))
-                elif x and not x.startswith("#"):
-                    niv[x.lower()] = n_act
-    except OSError:
-        pass
-    her = set()
-    try:
-        with open(ruta("arquitectos.txt"), encoding="utf-8") as f:
-            for l in f:
-                if "=" in l and not l.lstrip().startswith("#") and re.match(r"\s*heredad", l.split("=", 1)[1], re.I):
-                    her.add(l.split("=", 1)[0].strip().lower())
-    except OSError:
-        pass
+    niv, arq, miem = AL.cargar_listas()             # c1.29: las mismas listas que alertas.py
+    her = {s for s, a in arq.items() if re.match(r"heredad", a, re.I)}
     Li = []
     for v in sorted(set(niv.values())):
         ns = [S(n) for n in sis if niv.get(n.lower()) == v]
@@ -366,24 +349,7 @@ def preparar(F, H, A, tope):
     if Lh:
         partes["HUECOS EN HISTÓRICOS/BASTIONES (otra facción se retira: puede entrar una de fuera y quitarnos influencia)"] = Lh
     # sistemas de CMDRs de CDSN: el arquitecto es miembro (miembros.txt de cdsn-web); el arquitecto no cambia nunca
-    miem = {}
-    try:
-        with urllib.request.urlopen("https://raw.githubusercontent.com/ortemedder/cdsn-web/main/miembros.txt", timeout=20) as r:
-            for l in r.read().decode("utf-8").splitlines():
-                if l.strip() and not l.strip().startswith("#"):
-                    miem[l.strip().lower()] = l.strip()
-    except Exception:
-        pass
-    cmdr = {}
-    try:
-        with open(ruta("arquitectos.txt"), encoding="utf-8") as f:
-            for l in f:
-                if "=" in l and not l.lstrip().startswith("#"):
-                    a, b = [x.strip() for x in l.split("=", 1)]
-                    if b.lower() in miem:
-                        cmdr[a.lower()] = miem[b.lower()]
-    except OSError:
-        pass
+    cmdr = {s: miem[a.lower()] for s, a in arq.items() if a.lower() in miem}
     # c1.24: fuera la mera presencia (colonizados por otros e históricos sin control): solo entran si hay conflicto o retirada
     if miem:   # sin la lista de miembros no se sabe cuáles son de CMDRs de CDSN: no se quita nada
         def serio(s_):
@@ -762,7 +728,17 @@ def api(metodo, camino, cuerpo=None, url=None):
         raise SystemExit(f"Error de la API {e.code}: {e.read().decode('utf-8', 'replace')[:500]}")
 
 
-def params(modelo, texto, cfg, critico=True, edicion="PM"):
+def objeto(**campos):
+    return {"type": "object", "properties": campos, "required": list(campos), "additionalProperties": False}
+
+
+TXT = {"type": "string"}
+ESQUEMA = objeto(titular=TXT, entradilla=TXT, puntos={"type": "array", "items": objeto(titulo=TXT, texto=TXT)},
+                 hacer={"type": "array", "items": TXT}, oportunidad=TXT, raxxla=TXT,
+                 riesgo={"type": "string", "enum": ["bajo", "medio", "alto"]})
+
+
+def params(modelo, texto, cfg, critico=True, edicion="PM", esquema=True):
     nombre = {"AM": "SITREP AM, el parte matutino", "ESP": "SITREP ESPECIAL, un parte pedido a mano por el almirante", "FLASH": "SITREP FLASH, un parte extraordinario fuera de hora porque ha \
 pasado algo muy grave en un bastión"}.get(edicion, "SITREP PM, el parte vespertino")
     sal = cfg.get("flash_salida", 12000) if edicion == "FLASH" else cfg.get("max_salida", 12000)
@@ -777,6 +753,8 @@ pasado algo muy grave en un bastión"}.get(edicion, "SITREP PM, el parte vespert
     if ef != "sin":
         p["thinking"] = {"type": "adaptive"}
         p["output_config"] = {"effort": ef}
+    if esquema:                                         # c1.29: el parte sale siempre con esta forma
+        p.setdefault("output_config", {})["format"] = {"type": "json_schema", "schema": ESQUEMA}
     return p
 
 
@@ -937,7 +915,7 @@ def traducir(o, ds, df):
 
 
 def roto(p, m):
-    """Motivo por el que el parte no vale (vacío = está bien). No se reintenta: la web lo enseña como interceptado."""
+    """Motivo por el que el parte no vale (vacío = está bien). La web lo enseña como interceptado (c1.29: se pide otra vez, una sola)."""
     if m.get("stop_reason") == "max_tokens":
         return "cortado (llegó al límite de salida)"
     if not isinstance(p, dict):
@@ -1084,6 +1062,17 @@ def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
           + (f" · ROTO: {p['motivo']}" if p.get("roto") else "") + (" · PERDIDO" if p.get("perdido") else ""))
 
 
+def cabecera(ed, nota, fl):
+    """Lo que va delante de los datos: la orden del SITREP ESPECIAL o lo que ha provocado el FLASH (c1.3)."""
+    if ed == "ESP" and nota:
+        return f"ORDEN DEL ALMIRANTE (lo que pide en este parte): {nota}\n\n"
+    if ed == "FLASH":
+        return "SITUACIÓN FLASH (lo que ha provocado este parte extraordinario):\n" + "\n".join(
+            f"- {n}: {x.get('tit')} · {x.get('txt')} · activo desde las {datetime.fromtimestamp(x.get('desde') or 0, MAD):%H:%M}"
+            for n, x in fl or []) + "\n\n"
+    return ""
+
+
 def main():
     modo = (sys.argv[1] if len(sys.argv) > 1 else "auto").lower()
     cfg = lee("cronica_config.json", {})
@@ -1126,10 +1115,51 @@ def main():
         escribe("cronica_estado.json", est)
         return True
 
+    def reintenta(est):
+        """c1.29: si algún parte llegó roto o perdido, se pide otra vez, una sola y sin el formato obligatorio (por si el fallo
+        es ese). Mismo día y edición: sustituye al roto y conserva su número. Devuelve el estado nuevo, o None si no hace falta."""
+        malos = [p["modelo"] for p in (lee("cronica_ia.json", {}) or {}).get("partes") or []
+                 if p.get("fecha") == est["fecha"] and p.get("edicion", "") == est.get("edicion", "")
+                 and p.get("modelo") in (est.get("modelos") or []) and (p.get("roto") or p.get("perdido"))]
+        if not malos or est.get("reintento"):
+            return None
+        ed, esp_ = est.get("edicion", ""), est.get("especial") or {}
+        txt = cabecera(ed, esp_.get("nota"), est.get("flash")) + texto
+        try:
+            b = json.loads(api("POST", "/messages/batches", {"requests": [
+                {"custom_id": m, "params": params(m, txt, cfg, info.get("critico", True), ed, esquema=False)} for m in malos]}))
+        except (SystemExit, Exception) as e:
+            print("No se pudo reintentar:", e)
+            return None
+        n = {k: v for k, v in est.items() if k not in ("recogido", "roto")}
+        n.update({"batch": b["id"], "enviado": int(time.time()), "modelos": malos, "reintento": True,
+                  "info": {k: info[k] for k in ("tick", "al_dia", "ctrl")}, "tokens_aprox": info["tokens_aprox"]})
+        n.update({k: info.get(k) or v for k, v in (("dic_s", []), ("dic_f", []), ("oblig", []), ("foto", {}), ("nums", []), ("orden", {}))})
+        if ed != "FLASH" and not (ed == "ESP" and not esp_.get("cuenta")):
+            n["ult_normal"] = n["enviado"]
+        escribe("cronica_estado.json", n)
+        print(f"Parte roto o perdido: se pide otra vez ({b['id']})")
+        return n
+
+    def espera(est):
+        """c1.1: espera aquí mismo (hasta ~30 min por lote) para publicar en cuanto llegue."""
+        while est:
+            for _ in range(int(cfg.get("espera_min", 30)) if not est.get("reintento") else 10):
+                time.sleep(60)
+                try:
+                    if recoger(est):
+                        break
+                except (SystemExit, Exception) as e:     # c1.28: un fallo suelto de la API o de la red: se vuelve a mirar
+                    print("Aviso, se reintenta en 1 min:", e)
+            else:
+                return                                   # no ha llegado: lo recoge el siguiente arranque
+            est = reintenta(est)
+
     # recoger un lote pendiente
     if est.get("batch") and not est.get("recogido"):
         try:
-            recoger(est)
+            if recoger(est):
+                espera(reintenta(est))
         except (SystemExit, Exception) as e:
             if time.time() - est.get("enviado", 0) < 26 * 3600:   # los lotes caducan a las 24 h
                 raise
@@ -1158,14 +1188,9 @@ def main():
     al_llegar = modo == "forzar" or not re.match(r"^\d\d:\d\d$", str(cfg.get("publicar", "")))
     pub = ahora if al_llegar else hora_hoy(ahora, cfg["publicar"])
     ed = info.get("edicion") or ("AM" if ahora.hour < 14 else "PM")
-    if ed == "ESP" and nota:
-        texto = f"ORDEN DEL ALMIRANTE (lo que pide en este parte): {nota}\n\n" + texto
     libre = ed == "FLASH" or (ed == "ESP" and not cuenta)   # no cuenta para la regla de 8 h ni para el tick
-    if ed == "FLASH":                               # c1.3: lo que ha provocado el FLASH va delante de los datos
-        texto = "SITUACIÓN FLASH (lo que ha provocado este parte extraordinario):\n" + "\n".join(
-            f"- {n}: {x.get('tit')} · {x.get('txt')} · activo desde las {datetime.fromtimestamp(x.get('desde') or 0, MAD):%H:%M}"
-            for n, x in info.get("flash") or []) + "\n\n" + texto
-    cuerpo = {"requests": [{"custom_id": m, "params": params(m, texto, cfg, info.get("critico", True), ed)} for m in modelos]}
+    entrada = cabecera(ed, nota, info.get("flash")) + texto
+    cuerpo = {"requests": [{"custom_id": m, "params": params(m, entrada, cfg, info.get("critico", True), ed)} for m in modelos]}
     b = json.loads(api("POST", "/messages/batches", cuerpo))
     est = {"fecha": hoy, "batch": b["id"], "enviado": int(time.time()), "modelos": modelos,
            "publicar_t": int(time.time()) if al_llegar or ahora >= pub else int(pub.timestamp()),
@@ -1177,20 +1202,14 @@ def main():
            "nums": info.get("nums") or [],
            "orden": info.get("orden") or {},
            "ult_normal": info.get("ult_normal") or 0 if libre else int(time.time()),
+           "flash": info.get("flash") if ed == "FLASH" else None,
            "especial": {"cuenta": cuenta, "nota": nota} if ed == "ESP" else None,
            "ult_normal_prev": info.get("ult_normal") or 0,
            "ult_flash": hoy if ed == "FLASH" else info.get("ult_flash"),
            "tokens_aprox": info["tokens_aprox"], "motivo": motivo}
     escribe("cronica_estado.json", est)
     print(f"Lote enviado: {b['id']} ({', '.join(modelos)})")
-    # c1.1: esperar aquí mismo (hasta ~30 min) para publicar en cuanto llegue
-    for _ in range(int(cfg.get("espera_min", 30))):
-        time.sleep(60)
-        try:
-            if recoger(est):
-                break
-        except (SystemExit, Exception) as e:             # c1.28: un fallo suelto de la API o de la red: se vuelve a mirar
-            print("Aviso, se reintenta en 1 min:", e)
+    espera(est)
 
 
 if __name__ == "__main__":

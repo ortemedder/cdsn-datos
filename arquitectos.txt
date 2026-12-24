@@ -224,3 +224,6 @@ Swoilz HX-G b2-2 = heredado
 
 # Nuevos 21/12/2026
 Swoilz SE-D b4-3 = heredado
+
+# Nuevos 24/12/2026
+Swoilz BM-C d52 = heredado

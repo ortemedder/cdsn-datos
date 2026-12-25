@@ -7,3 +7,73 @@
 #   resto          = para qué sirve (**negrita**)
 # Una línea con solo --- separa un enlace del siguiente. Las líneas con # no salen.
 # Una línea [off] dentro de un enlace = apagado (se guarda, pero no sale).
+
+Inara · Caballeros de Sion
+url: https://inara.cz/elite/minorfaction/36648/
+cat: BGS y facción
+La ficha de nuestra facción: **sistemas, influencias y estados**.
+---
+EDSM
+url: https://www.edsm.net/
+cat: BGS y facción
+Mapa de la galaxia con los datos de cada sistema y de cada cuerpo.
+---
+BGS-Tally
+url: https://github.com/aussig/BGS-Tally
+cat: BGS y facción
+Plugin de EDMC que cuenta lo que haces por cada facción (BGS, colonización, Powerplay) y lo puede publicar en Discord.
+---
+EDMC · instalador
+url: https://github.com/EDCD/EDMarketConnector/releases/latest
+cat: BGS y facción
+El programa que necesita **nuestro plugin CDSN** (está en ⬇ Descargas). Comparte con la comunidad lo que ves en el juego.
+---
+Raven Colonial
+url: https://ravencolonial.com
+cat: Colonización
+Planifica y sigue las obras de colonización: economía prevista, lista de la compra y obras en equipo.
+---
+Guía oficial de colonización
+url: https://www.elitedangerous.com/news/system-colonisation-guide
+cat: Colonización
+La guía de Frontier: cómo reclamar un sistema y construir en él.
+---
+Spansh
+url: https://spansh.co.uk/plotter
+cat: Rutas, naves y minería
+Rutas por estrellas de neutrones, de comercio, de exploración y de portanaves.
+---
+Coriolis
+url: https://coriolis.io/
+cat: Rutas, naves y minería
+Diseña y compara naves y su equipamiento.
+---
+EDTools · Minería
+url: https://edtools.cc/miner
+cat: Rutas, naves y minería
+Dónde minar cada mineral y dónde venderlo mejor.
+---
+Odyssey Materials Helper
+url: https://github.com/jixxed/ed-odyssey-materials-helper
+cat: Rutas, naves y minería
+Lleva la cuenta de los materiales a pie y te dice lo que te falta para cada mejora de trajes y armas.
+---
+ED Ship Anatomy
+url: https://siriuscorp.cc/edsa/
+cat: Rutas, naves y minería
+Dónde está cada módulo y cada punto débil de las naves: útil para el combate.
+---
+Fuel Rats · Necesito combustible
+url: https://fuelrats.com/i-need-fuel
+cat: Ayuda y comunidad
+¿Sin combustible? Te rescatan **gratis**.
+---
+Fleetcarrier.space
+url: https://fleetcarrier.space
+cat: Ayuda y comunidad
+Sigue dónde están los portanaves.
+---
+EDCodex
+url: https://edcodex.info/?m=tools
+cat: Ayuda y comunidad
+Directorio con más de 300 herramientas de la comunidad, por si buscas algo concreto.

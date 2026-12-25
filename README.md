@@ -10,3 +10,8 @@
 
 ## Alertas
 `tools/alertas.py` + `.github/workflows/alertas.yml`: calcula `alertas.json` (lo leen la web, el radar y el parte) cada vez que cambia `faccion.json` o una lista a mano. En `operaciones.txt` y `ordenes.txt`, «hasta DD/MM» sin año es la fecha más cercana al día en que se escribe la línea; para más de 6 meses, poner el año (DD/MM/AAAA). Una operación sin fecha dura 7 días.
+
+## Cuaderno de campo y excursión de la semana
+`tools/codice.py` suma en `codice.json` los hallazgos del códice que trae `faccion.json` (que solo guarda los 30 últimos). Va dentro de `alertas.yml`. La web los enseña en 🌿 Cuaderno de campo.
+
+`excursiones.txt`: un lugar por semana para 🔭 La excursión de la semana, escrito a mano. El formato está explicado al principio del archivo.

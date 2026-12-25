@@ -63,6 +63,11 @@ url: https://coriolis.io/
 cat: Rutas, naves y minería
 Diseña y compara naves y su equipamiento.
 ---
+EDSY
+url: https://edsy.org/
+cat: Rutas, naves y minería
+Diseña naves con todo detalle: ingenieros, efectos experimentales y comparación de módulos.
+---
 EDTools · Minería
 url: https://edtools.cc/miner
 cat: Rutas, naves y minería

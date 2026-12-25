@@ -28,6 +28,21 @@ url: https://github.com/EDCD/EDMarketConnector/releases/latest
 cat: BGS y facción
 El programa que necesita **nuestro plugin CDSN** (está en ⬇ Descargas). Comparte con la comunidad lo que ves en el juego.
 ---
+Elite BGS
+url: https://elitebgs.app/
+cat: BGS y facción
+Historial de influencia de las facciones y hora del tick.
+---
+ED Server Tick
+url: https://edservertick.de/
+cat: BGS y facción
+La hora prevista del próximo tick.
+---
+Elite Tactical Network
+url: https://elite-bgs.store/
+cat: BGS y facción
+Plataforma de inteligencia del BGS y coordinación de escuadrones.
+---
 Raven Colonial
 url: https://ravencolonial.com
 cat: Colonización
@@ -62,6 +77,56 @@ ED Ship Anatomy
 url: https://siriuscorp.cc/edsa/
 cat: Rutas, naves y minería
 Dónde está cada módulo y cada punto débil de las naves: útil para el combate.
+---
+Ardent Insight
+url: https://ardent-insight.com/
+cat: Comercio y portanaves
+Precios y pedidos de mercancías en todas las estaciones (lo que antes hacía EDDB).
+---
+Dónde comprar portanaves
+url: https://roguey.co.uk/elite-dangerous/fleet-carriers/sale-locations/
+cat: Comercio y portanaves
+Lista de estaciones que venden portanaves.
+---
+CMDR's Toolbox
+url: https://cmdrs-toolbox.com/
+cat: Comercio y portanaves
+Probador de escudos, calculadora de portanaves y rutas de comercio.
+---
+EDAstro
+url: https://edastro.com/
+cat: Exploración y exobiología
+Mapas de la galaxia, estadísticas y récords.
+---
+Canonn · Exobiología
+url: https://canonn.science/codex/surface-biology/
+cat: Exploración y exobiología
+Guía de las especies biológicas y de los misterios de la galaxia.
+---
+ED-DSN · Flora
+url: https://ed-dsn.net/en/exobiological-flora/
+cat: Exploración y exobiología
+Ficha de cada especie exobiológica.
+---
+SrvSurvey
+url: https://github.com/njthomson/SrvSurvey
+cat: Exploración y exobiología
+Overlay para escanear biología y yacimientos guardianes; también sigue las obras de colonización con Raven Colonial.
+---
+Élite Dangereuse (ES)
+url: https://elitedangereuse.fr/es/index.php
+cat: En español y mandos
+Lore, aventuras narrativas y herramientas, **en español**.
+---
+EliteESP
+url: https://eliteesp.es/
+cat: En español y mandos
+Comunidad hispana de Elite: noticias y guías.
+---
+EDRefCard
+url: https://edrefcard.info/
+cat: En español y mandos
+Imprime una chuleta con tus controles de HOTAS o teclado.
 ---
 Fuel Rats · Necesito combustible
 url: https://fuelrats.com/i-need-fuel

@@ -1,0 +1,111 @@
+# LA EXCURSIÓN DE LA SEMANA · sale en la web, en 🔭 La excursión de la semana, y en una línea de La Crónica
+# Cambia sola cada lunes, en el orden de este archivo. Al acabarse la lista, vuelve a empezar.
+# inicio = lunes en que sale el primer lugar. Para añadir más, ponlos al FINAL (así no se mueve el orden).
+#
+# Formato de cada lugar (separados por una línea con solo ---):
+#   1.ª línea   = nombre en español
+#   orig: …     = nombre original en el catálogo
+#   sis: …      = sistema          cuerpo: … = cuerpo concreto (opcional)
+#   pos: x y z  = coordenadas (para calcular la distancia desde Catun)
+#   tipo: …     = clase de lugar
+#   dibujo: …   = luna, choque, ojos, agujero, nebulosa o jets
+#   llevar: …   = consejo para el viaje
+#   autor: …    = quién lo envió al catálogo        url: … = su ficha
+#   resto       = la historia (**negrita**)
+# Una línea [off] dentro de un lugar = apagado: se salta.
+# Fuente: Galactic Exploration Catalog (GEC) de EDAstro, https://edastro.com/gec/ , licencia CC BY-NC-SA 3.0.
+# Los textos son resúmenes en español de esas fichas y llevan la misma licencia. Hay que citar siempre autor y url.
+inicio: 2026-12-21
+---
+El coloso en rosa
+orig: Behemoth In The Pink
+sis: Graea Hypue AL-X d1-48
+cuerpo: 1 a
+pos: -1125.38 -848.156 13188.3
+tipo: Vistas y paisajes
+dibujo: luna
+llevar: SRV, colector de combustible y la cámara preparada.
+autor: MattG, en nombre de Kvothe the Bloodless
+url: https://edastro.com/gec/view/356
+Una luna helada gira muy inclinada alrededor de un gigante gaseoso con anillos. Su fina atmósfera de oxígeno tiñe el cielo de rosa y púrpura, y del suelo salen géiseres de agua. Además hay vida: bacterias y árboles cerebro.
+---
+Las rocas que chocan
+orig: Cyanean Rocks
+sis: Synuefe WH-F c0
+cuerpo: 1
+pos: -29.4688 -184.062 -1061.81
+tipo: Curiosidades planetarias
+dibujo: choque
+llevar: Paciencia y un buen reloj. Es la excursión más cercana de la lista.
+autor: catálogo GEC, con observaciones de Canonn
+url: https://edastro.com/gec/view/16
+Los antiguos griegos hablaban de unas rocas que se cerraban de golpe sobre los barcos. Aquí hay dos planetas muy juntos, y el que tiene anillos lleva además dos lunas pastoras. Los cuatro cuerpos pasan tan cerca que **pueden chocar cada 8 días**, más o menos. Un equipo de Canonn vio uno de esos choques en 3306. En los cuatro se puede aterrizar, aunque conviene elegir bien el momento.
+---
+Los ojos que te miran
+orig: Eerie Eyes
+sis: Pyroifoea SS-Y b15-0
+cuerpo: 11
+pos: 3098.06 -1020.59 5677.19
+tipo: Gigante gaseoso verde
+dibujo: ojos
+llevar: La cámara y, si sobra bodega, el láser de minería: en los anillos hay diamantes, ópalos y tritio.
+autor: Homunk
+url: https://edastro.com/gec/view/312
+Un gigante gaseoso de color rojo óxido con tormentas verdes que brillan. La luz la dan **organismos que flotan en sus nubes** y se juntan en los grandes ciclones, así que el planeta parece tener varios ojos abiertos. Está tan tumbado que cada polo pasa medio año de día y medio año de noche.
+---
+La pesadilla gravitatoria
+orig: Gravitational Nightmare
+sis: Drojia XK-D c26-0
+cuerpo: 3 a y 3 b
+pos: 2137.69 -1131.34 3904.78
+tipo: Curiosidades planetarias
+dibujo: choque
+llevar: Disipadores de calor (el suelo ronda los 675 °C) y el motor en marcha.
+autor: MattG
+url: https://edastro.com/gec/view/240
+Cinco cuerpos apretados en muy poco espacio, con dos lunas que **chocan cada 31 horas y media**. La de dentro da la vuelta en poco más de 2 horas y la de fuera tarda unos minutos más, así que siempre acaban alcanzándose. En las dos se puede aterrizar. Nadie dice que sea buena idea.
+---
+La colección de maravillas
+orig: Collection of Wonders
+sis: Skaude AA-A h294
+pos: -5131.72 -275.625 10365.2
+tipo: Estrellas y agujeros negros
+dibujo: agujero
+llevar: Calma con el acelerador: hay dos agujeros negros y una estrella de neutrones.
+autor: CMDR dkO, en nombre de Miekuel
+url: https://edastro.com/gec/view/303
+Una parada clásica de camino a Colonia que lo tiene casi todo en un solo sistema: **dos agujeros negros** dando vueltas uno alrededor del otro, una enana blanca con anillos, una estrella de neutrones con anillos todavía mayores y varios gigantes gaseosos. Hasta tiene baliza turística, para que nadie diga que no estaba señalizado.
+---
+El edén de Oephaird
+orig: Eden in Oephaird
+sis: Oephaird CF-A e7699
+pos: -551.125 178.562 17000.8
+tipo: Nebulosas
+dibujo: nebulosa
+llevar: Cámara y buen salto. Dentro de la nebulosa no hay donde aterrizar.
+autor: PhoenixBlue, en nombre de Taino Marley
+url: https://edastro.com/gec/view/572
+La estrella murió hace unos 280 millones de años y dejó una nebulosa y una estrella de neutrones. Y allí, contra todo pronóstico, hay **una luna como la Tierra**, a unos 5 °C de media, que gira alrededor de un planeta abrasado a 1.600 °C. Nadie sabe explicar cómo sigue viva.
+---
+El mundo de la muerte
+orig: Monde de la Mort / World of Death
+sis: Spoihaae XE-X d2-9
+pos: -9346.12 -1472.09 19659.1
+tipo: Curiosidades planetarias
+dibujo: jets
+llevar: Disipadores de calor, SRV y el seguro de la nave al día. Solo para pilotos con mucha calma.
+autor: Baxder, en nombre de Leif_Erikson y EtherealCereal
+url: https://edastro.com/gec/view/92
+Un planeta pequeño que da vueltas pegado a una enana blanca y **atraviesa sus chorros en cada órbita**. Solo se puede bajar cuando se aleja lo suficiente de la estrella, y esa ventana dura poco. Quien aterriza tiene la enana blanca llenando el cielo. Hay que despegar siempre fuera de los chorros.
+---
+El tesoro perdido de Eldritch
+orig: Eldritch Gate's Lost Treasure
+sis: Shaulai DL-P d5-274
+cuerpo: 7
+pos: -21382.7 -0.84375 28866.6
+tipo: Gigante gaseoso verde · Historia
+dibujo: ojos
+llevar: Víveres para semanas. Es la excursión más larga de la lista.
+autor: Orange, en nombre de Kelly Eldridge
+url: https://edastro.com/gec/view/219
+En 3301, CMDR Kelly Eldridge fotografió el gigante gaseoso más raro que había visto. Fue **el primer gigante verde conocido**, pero no apuntó el sistema y se perdió la pista. Quedaron una foto y unas líneas de su diario. Siete años después, los exploradores lo encontraron siguiendo la ruta del diario y comparando las estrellas de aquella foto.

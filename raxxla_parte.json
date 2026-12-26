@@ -31,7 +31,20 @@
    ],
    "actualizadas": [
     "Lo que se discute ahora en el foro de Frontier"
-   ]
+   ],
+   "abiertas_url": [
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest"
+   ],
+   "cerradas_url": [
+    "https://alphapixeldev.com/celestial-vision-navigation-elite-dangerous-dark-wheel-station/",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest"
+   ],
+   "enlaces": {
+    "El menú de 2015 con la «estación oscura»: la imagen estaba tomada en Sol": "https://alphapixeldev.com/celestial-vision-navigation-elite-dangerous-dark-wheel-station/",
+    "Lo que se discute ahora en el foro de Frontier": "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest"
+   }
   },
   {
    "n": 1,
@@ -57,7 +70,18 @@
    "nuevas": [],
    "actualizadas": [
     "Lo que se discute ahora en el foro de Frontier"
-   ]
+   ],
+   "abiertas_url": [
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/post-10429793",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/post-10429793",
+    "https://antixenoinitiative.com/turning-the-wheel/"
+   ],
+   "cerradas_url": [
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/post-10429793"
+   ],
+   "enlaces": {
+    "Lo que se discute ahora en el foro de Frontier": "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/post-10429793"
+   }
   }
  ]
 }

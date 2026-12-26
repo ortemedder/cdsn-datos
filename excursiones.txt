@@ -8,7 +8,7 @@
 #   sis: …      = sistema          cuerpo: … = cuerpo concreto (opcional)
 #   pos: x y z  = coordenadas (para calcular la distancia desde Catun)
 #   tipo: …     = clase de lugar
-#   dibujo: …   = luna, choque, ojos, agujero, nebulosa o jets
+#   dibujo: …   = luna, choque, ojos, agujero, nebulosa, jets, anillos, ciudad, gigante, percebes o sol
 #   llevar: …   = consejo para el viaje
 #   autor: …    = quién lo envió al catálogo        url: … = su ficha
 #   resto       = la historia (**negrita**)
@@ -29,6 +29,18 @@ autor: MattG, en nombre de Kvothe the Bloodless
 url: https://edastro.com/gec/view/356
 Una luna helada gira muy inclinada alrededor de un gigante gaseoso con anillos. Su fina atmósfera de oxígeno tiñe el cielo de rosa y púrpura, y del suelo salen géiseres de agua. Además hay vida: bacterias y árboles cerebro.
 ---
+La luna con anillos de Fuca Point
+orig: Al'Ameira Dua, Fuca Point
+sis: LHS 200
+cuerpo: 1 a
+pos: 10.8438 -12.7188 -22.9688
+tipo: Vistas y paisajes · De paseo
+dibujo: anillos
+llevar: Un traje con buen propulsor y ganas de trepar.
+autor: CMDR Marx, en nombre de la Federación de Pilotos
+url: https://edastro.com/gec/view/251
+Una luna habitada **con anillos propios** y una atmósfera fina de oxígeno, algo raro dentro de la burbuja. Encima asoma un gigante gaseoso que también lleva anillos. En Fuca Point hay cúpulas de cristal con cultivos y una torre de más de 500 metros. Se puede trepar por ella, aunque la gravedad de 0,34 g no lo pone fácil y a la punta no se llega. A las autoridades parece darles igual.
+---
 Las rocas que chocan
 orig: Cyanean Rocks
 sis: Synuefe WH-F c0
@@ -40,6 +52,18 @@ llevar: Paciencia y un buen reloj. Es la excursión más cercana de la lista.
 autor: catálogo GEC, con observaciones de Canonn
 url: https://edastro.com/gec/view/16
 Los antiguos griegos hablaban de unas rocas que se cerraban de golpe sobre los barcos. Aquí hay dos planetas muy juntos, y el que tiene anillos lleva además dos lunas pastoras. Los cuatro cuerpos pasan tan cerca que **pueden chocar cada 8 días**, más o menos. Un equipo de Canonn vio uno de esos choques en 3306. En los cuatro se puede aterrizar, aunque conviene elegir bien el momento.
+---
+La ciudad de las carreras
+orig: A. E. B City
+sis: NLTT 10259
+cuerpo: 1 d
+pos: 107.625 -95.9688 41.875
+tipo: Sistema habitado · Carreras de SRV
+dibujo: ciudad
+llevar: Un SRV, y otro de repuesto.
+autor: CMDR Marx
+url: https://edastro.com/gec/view/645
+Un puerto construido en 3311 que ocupa **la cima entera de una montaña**, con edificios que cuelgan sobre el precipicio. Los pilotos corren con el SRV por el borde y saltan de un contrafuerte a otro con los propulsores. Completar una vuelta sin caerse tiene mérito. El puerto lo consiente, pero que a nadie se le ocurra quedarse parado en la plataforma.
 ---
 Los ojos que te miran
 orig: Eerie Eyes
@@ -53,6 +77,17 @@ autor: Homunk
 url: https://edastro.com/gec/view/312
 Un gigante gaseoso de color rojo óxido con tormentas verdes que brillan. La luz la dan **organismos que flotan en sus nubes** y se juntan en los grandes ciclones, así que el planeta parece tener varios ojos abiertos. Está tan tumbado que cada polo pasa medio año de día y medio año de noche.
 ---
+El faro de Jackson
+orig: Jackson's Lighthouse
+sis: Jackson's Lighthouse
+pos: 157 -27 -70
+tipo: Estrella de neutrones · Baliza turística
+dibujo: jets
+llevar: Colector de combustible y una unidad de reparación (AFMU), por si el motor se queja.
+autor: LCU No Fool Like One
+url: https://edastro.com/gec/view/379
+La estrella de neutrones principal **más cercana a Sol**, y el mejor sitio para aprender a sobrecargar el motor de salto. Suele haber portanaves cerca, por si algo sale mal. Dicen que por aquí se esconde la Cueva de Jackson, un planetoide lleno de túneles de piratas. Nadie ha demostrado que exista: la única pista son las memorias de una pirata.
+---
 La pesadilla gravitatoria
 orig: Gravitational Nightmare
 sis: Drojia XK-D c26-0
@@ -65,6 +100,17 @@ autor: MattG
 url: https://edastro.com/gec/view/240
 Cinco cuerpos apretados en muy poco espacio, con dos lunas que **chocan cada 31 horas y media**. La de dentro da la vuelta en poco más de 2 horas y la de fuera tarda unos minutos más, así que siempre acaban alcanzándose. En las dos se puede aterrizar. Nadie dice que sea buena idea.
 ---
+El gigante a punto de estallar
+orig: Betelgeuse
+sis: Betelgeuse
+pos: 169.406 -72.5 -462.625
+tipo: Estrellas · Baliza turística
+dibujo: gigante
+llevar: Colector de combustible y disipadores de calor.
+autor: LCU No Fool Like One
+url: https://edastro.com/gec/view/393
+La supergigante roja del hombro de Orión, la misma que se ve desde la Tierra. Si estuviera en el lugar del Sol, **se tragaría Marte**. Es tan grande que se puede repostar hasta la altura de su primer planeta, a 2.451 segundos luz. En el siglo XXI perdió brillo y muchos creyeron que iba a explotar. Sigue ahí. Tiene dos balizas turísticas, y en el segundo cuerpo se puede aterrizar.
+---
 La colección de maravillas
 orig: Collection of Wonders
 sis: Skaude AA-A h294
@@ -76,6 +122,18 @@ autor: CMDR dkO, en nombre de Miekuel
 url: https://edastro.com/gec/view/303
 Una parada clásica de camino a Colonia que lo tiene casi todo en un solo sistema: **dos agujeros negros** dando vueltas uno alrededor del otro, una enana blanca con anillos, una estrella de neutrones con anillos todavía mayores y varios gigantes gaseosos. Hasta tiene baliza turística, para que nadie diga que no estaba señalizado.
 ---
+El cráter de los percebes
+orig: Canonn Crater
+sis: Pleiades Sector JC-U b3-2
+cuerpo: 2
+pos: -73.625 -135.75 -359.719
+tipo: Misterio · Thargoides
+dibujo: percebes
+llevar: SRV. La baliza está en 49,059 de latitud y 102,957 de longitud.
+autor: LCU No Fool Like One
+url: https://edastro.com/gec/view/406
+Un cráter de paredes empinadas y más de 50 km de ancho que guarda **cinco colonias de percebes thargoides**. En todo el planeta hay veinte. De aquí salieron metaaleaciones hasta 3305, cuando los percebes de las Pléyades se agotaron. Ahora queda el paisaje, que da bastante respeto.
+---
 El edén de Oephaird
 orig: Eden in Oephaird
 sis: Oephaird CF-A e7699
@@ -86,6 +144,17 @@ llevar: Cámara y buen salto. Dentro de la nebulosa no hay donde aterrizar.
 autor: PhoenixBlue, en nombre de Taino Marley
 url: https://edastro.com/gec/view/572
 La estrella murió hace unos 280 millones de años y dejó una nebulosa y una estrella de neutrones. Y allí, contra todo pronóstico, hay **una luna como la Tierra**, a unos 5 °C de media, que gira alrededor de un planeta abrasado a 1.600 °C. Nadie sabe explicar cómo sigue viva.
+---
+De vuelta a casa
+orig: The Solar System
+sis: Sol
+pos: 0 0 0
+tipo: Historia · Sistema habitado
+dibujo: sol
+llevar: El permiso de Sol. Sin él no se entra: lo da la Federación al subir de rango en su marina.
+autor: Arcanic
+url: https://edastro.com/gec/view/254
+La cuna de la humanidad y la capital de la Federación. La Tierra, los anillos de Saturno, la mancha roja de Júpiter y Marte, **el primer planeta terraformado**, en 2291. Muy lejos de la estrella siguen viajando las dos sondas Voyager, lanzadas en 1977. En Tritón no se puede aterrizar: la Federación de Pilotos lo tiene cerrado.
 ---
 El mundo de la muerte
 orig: Monde de la Mort / World of Death

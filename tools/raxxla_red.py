@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""r1.7 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+"""r1.8 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+r1.8: el parte de la sonda lleva el enlace a la web original de cada pista («abiertas_url», «cerradas_url») y de cada
+      noticia («enlaces», por titular). Solo se guardan enlaces a páginas que la IA abrió o que están en el archivo.
 r1.7: PARTE SEMANAL DE LA SONDA (público, raxxla_parte.json): en cada búsqueda la IA escribe también un parte corto
       para los visitantes (señal principal, pistas abiertas y cerradas, nivel de señal y una frase del Padrino).
       Sin costes, modelo ni descartes. Las fuentes barridas y las fichas nuevas/actualizadas las pone el programa.
@@ -79,6 +81,8 @@ NADA técnico de esta tarea (ni costes, ni modelos, ni «fichas descartadas», n
 si no hubo nada, dilo con elegancia: «silencio en todas las frecuencias…»).
    - «abiertas»: 0 a 3 pistas o teorías que siguen vivas o que alguien está investigando (una línea cada una).
    - «cerradas»: 0 a 3 pistas que se han descartado o comprobado esta semana (una línea cada una).
+   - Cada pista, abierta o cerrada, lleva en «url» la página donde la has leído. Si es del foro, el enlace al mensaje \
+concreto (…/post-NÚMERO) cuando lo veas en la página; si no, el de la página del hilo. No inventes enlaces: si no lo tienes, deja «url» vacía.
    - «nivel»: de 1 (silencio) a 5 (señal fortísima: un hallazgo o una declaración de Frontier) según lo movida que esté la semana.
    - «frase»: una frase corta y con carácter de MK1 EL PADRINO, el explorador veterano del escuadrón que lleva la \
 bitácora de Raxxla (sobrio, irónico, nunca se rinde). Sin comillas.
@@ -97,7 +101,7 @@ con el titular EXACTO de la ficha que ya existe y, en «resumen», solo lo nuevo
 Al terminar, tu ÚLTIMO mensaje debe ser SOLO un JSON así, sin nada más:
 {{"fichas": [{{"titular": "…", "tipo": "comunidad", "fuentes": ["https://…"], "resumen": "…"}}],
  "actualiza": [{{"titular": "titular exacto de la ficha que ya existe", "fuentes": ["https://…"], "resumen": "solo lo nuevo"}}],
- "parte": {{"senal": "…", "abiertas": ["…"], "cerradas": ["…"], "nivel": 2, "frase": "…"}}}}"""
+ "parte": {{"senal": "…", "abiertas": [{{"texto": "…", "url": "https://…"}}], "cerradas": [{{"texto": "…", "url": "https://…"}}], "nivel": 2, "frase": "…"}}}}"""
 
 
 def lee_json(f, defecto):
@@ -460,7 +464,7 @@ def procesa(txt, ex, j, gasto, est, ahora, modo):
         return
     apunta(est, ahora, {**gasto, "actualizadas": len(cambios)}, len(nuevas), modo)
     escribe(txt, nuevas, cambios)   # también sin novedades: así se quitan las marcas de la búsqueda anterior
-    parte(j.get("parte"), ahora, [f["titular"] for f in nuevas], [titular(bl[i]) for i, _ in cambios])
+    parte(j.get("parte"), ahora, [(f["titular"], f["fuentes"]) for f in nuevas], [(titular(bl[i]), f["fuentes"]) for i, f in cambios], ex[1])
     print(f"{len(nuevas)} fichas nuevas y {len(cambios)} actualizadas" if nuevas or cambios else "Nada nuevo esta vez.")
 
 
@@ -497,12 +501,32 @@ def frecuencias(urls):
     return sorted(vistas, key=lambda n: orden.index(n) if n in orden else 99)[:8]
 
 
-def parte(p, ahora, nuevas, actualizadas):
-    """r1.7: guarda el parte semanal de la sonda (lo que se enseña en la web). Sin costes ni nada técnico."""
+def sitio(u):
+    """La página de un enlace, para comparar: en el foro vale cualquier mensaje o página del mismo hilo."""
+    u = normaliza(u)
+    m = re.match(r"https://forums\.frontier\.co\.uk/threads/(?:[^/]*\.)?\d+", u)
+    return m.group(0) if m else u
+
+
+def parte(p, ahora, nuevas, actualizadas, archivo=()):
+    """r1.7: guarda el parte semanal de la sonda (lo que se enseña en la web). Sin costes ni nada técnico.
+    nuevas y actualizadas: [(titular, [fuentes])]. archivo: enlaces que ya estaban en el archivo."""
     if not isinstance(p, dict) or not str(p.get("senal", "")).strip():
         print("  (sin parte de la sonda esta vez)")
         return
-    lin = lambda xs: [str(x).strip()[:300] for x in (xs if isinstance(xs, list) else []) if str(x).strip()][:3]
+    leidas = {sitio(str(u)) for u in [*VISTO["lecturas"], *archivo, *(u for _, fu in nuevas + actualizadas for u in fu)]}
+
+    def pistas(xs):
+        """[(texto, enlace)]: r1.8, cada pista es {"texto","url"}; se admite también el texto a secas."""
+        L = []
+        for x in xs if isinstance(xs, list) else []:
+            t, u = (x.get("texto"), x.get("url")) if isinstance(x, dict) else (x, "")
+            t, u = str(t or "").strip()[:300], str(u or "").strip()
+            if t:
+                L.append((t, u if re.match(r"https?://\S+$", u) and sitio(u) in leidas else ""))
+        return L[:3]
+
+    ab, ce = pistas(p.get("abiertas")), pistas(p.get("cerradas"))
     try:
         nivel = max(1, min(5, int(p.get("nivel") or 1)))
     except (TypeError, ValueError):
@@ -511,10 +535,11 @@ def parte(p, ahora, nuevas, actualizadas):
     hasta = datetime.datetime.fromtimestamp(VISTO["t"], MADRID).date() if VISTO["t"] else ahora.date()
     n = max([x.get("n", 0) for x in d.get("partes", [])] + [0]) + 1
     d["partes"] = ([{"n": n, "fecha": ahora.date().isoformat(), "desde": (hasta - datetime.timedelta(days=VISTO["dias"])).isoformat(),
-                     "hasta": hasta.isoformat(), "senal": str(p["senal"]).strip()[:900], "abiertas": lin(p.get("abiertas")),
-                     "cerradas": lin(p.get("cerradas")), "nivel": nivel, "frase": str(p.get("frase", "")).strip().strip('"«»')[:240],
-                     "frecuencias": frecuencias(VISTO["lecturas"]), "nuevas": nuevas[:6],
-                     "actualizadas": actualizadas[:6]}] + d.get("partes", []))[:52]
+                     "hasta": hasta.isoformat(), "senal": str(p["senal"]).strip()[:900], "abiertas": [t for t, _ in ab],
+                     "cerradas": [t for t, _ in ce], "abiertas_url": [u for _, u in ab], "cerradas_url": [u for _, u in ce], "nivel": nivel, "frase": str(p.get("frase", "")).strip().strip('"«»')[:240],
+                     "frecuencias": frecuencias(VISTO["lecturas"]), "nuevas": [t for t, _ in nuevas[:6]],
+                     "actualizadas": [t for t, _ in actualizadas[:6]],
+                     "enlaces": {t: fu[0] for t, fu in nuevas[:6] + actualizadas[:6] if fu}}] + d.get("partes", []))[:52]
     json.dump(d, open(PARTE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"  📡 parte de la sonda n.º {n} (nivel {nivel})")
 

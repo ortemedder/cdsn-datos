@@ -53,6 +53,11 @@ url: https://www.elitedangerous.com/news/system-colonisation-guide
 cat: Colonización
 La guía de Frontier: cómo reclamar un sistema y construir en él.
 ---
+Guía de colonización de CMDR Dubior
+url: https://docs.google.com/document/d/1XI4z6Q9wFjBFk0mH3bdl33nw3df18pvUYXXGtVfSXbI/
+cat: Colonización
+La guía avanzada: economías, distribución del sistema y transporte de materiales. Sigue en obras: lo que está **en amarillo** no está confirmado. En inglés.
+---
 Spansh
 url: https://spansh.co.uk/plotter
 cat: Rutas, naves y minería
@@ -82,6 +87,11 @@ ED Ship Anatomy
 url: https://siriuscorp.cc/edsa/
 cat: Rutas, naves y minería
 Dónde está cada módulo y cada punto débil de las naves: útil para el combate.
+---
+EDMining
+url: https://edmining.com/
+cat: Rutas, naves y minería
+Cómo se mina con cada método (láser, núcleo y subsuperficie), con equipo, naves y puntos de minería que envían los jugadores. En inglés.
 ---
 Ardent Insight
 url: https://ardent-insight.com/
@@ -118,6 +128,21 @@ url: https://github.com/njthomson/SrvSurvey
 cat: Exploración y exobiología
 Overlay para escanear biología y yacimientos guardianes; también sigue las obras de colonización con Raven Colonial.
 ---
+EDDiscovery
+url: https://github.com/EDDiscovery/EDDiscovery/releases/latest
+cat: Exploración y exobiología
+Programa para el PC que guarda tu **historial de vuelo**: viajes, escaneos y mapas de la galaxia en 2D y 3D. En inglés.
+---
+Observatory
+url: https://observatory.xjph.net/release
+cat: Exploración y exobiología
+Programa para el PC que lee tu diario de vuelo y **te avisa de lo interesante** en cada sistema que exploras. En inglés.
+---
+BioInsights
+url: https://edjp.colacube.net/observatory
+cat: Exploración y exobiología
+Complemento de Observatory: con los datos del escáner predice **qué vida puede haber** en un planeta, para saber si merece la pena bajar. En inglés.
+---
 Élite Dangereuse (ES)
 url: https://elitedangereuse.fr/es/index.php
 cat: En español y mandos
@@ -147,3 +172,8 @@ EDCodex
 url: https://edcodex.info/?m=tools
 cat: Ayuda y comunidad
 Directorio con más de 300 herramientas de la comunidad, por si buscas algo concreto.
+---
+Guía combinada de Elite Dangerous
+url: https://kcrazeynate.github.io/elite-dangerous-guide/
+cat: Ayuda y comunidad
+**Todo el juego en una página**: primeros pasos, comercio, minería, exploración, ingenieros, Powerplay, portanaves y más. En inglés; comprueba las cifras antes de fiarte.

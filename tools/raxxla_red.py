@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""r1.8 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+"""r1.9 · ARCHIVO DE LA RED sobre Raxxla (🔒 secreto, en preparación).
+r1.9: cada parte de la sonda guarda la hora en que sale («t»): la web avisa en la cabecera durante 48 horas.
 r1.8: el parte de la sonda lleva el enlace a la web original de cada pista («abiertas_url», «cerradas_url») y de cada
       noticia («enlaces», por titular). Solo se guardan enlaces a páginas que la IA abrió o que están en el archivo.
 r1.7: PARTE SEMANAL DE LA SONDA (público, raxxla_parte.json): en cada búsqueda la IA escribe también un parte corto
@@ -534,7 +535,7 @@ def parte(p, ahora, nuevas, actualizadas, archivo=()):
     d = lee_json(PARTE, {"partes": []})
     hasta = datetime.datetime.fromtimestamp(VISTO["t"], MADRID).date() if VISTO["t"] else ahora.date()
     n = max([x.get("n", 0) for x in d.get("partes", [])] + [0]) + 1
-    d["partes"] = ([{"n": n, "fecha": ahora.date().isoformat(), "desde": (hasta - datetime.timedelta(days=VISTO["dias"])).isoformat(),
+    d["partes"] = ([{"n": n, "fecha": ahora.date().isoformat(), "t": int(ahora.timestamp()), "desde": (hasta - datetime.timedelta(days=VISTO["dias"])).isoformat(),
                      "hasta": hasta.isoformat(), "senal": str(p["senal"]).strip()[:900], "abiertas": [t for t, _ in ab],
                      "cerradas": [t for t, _ in ce], "abiertas_url": [u for _, u in ab], "cerradas_url": [u for _, u in ce], "nivel": nivel, "frase": str(p.get("frase", "")).strip().strip('"«»')[:240],
                      "frecuencias": frecuencias(VISTO["lecturas"]), "nuevas": [t for t, _ in nuevas[:6]],

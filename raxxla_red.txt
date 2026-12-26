@@ -23,7 +23,12 @@ fuente: https://docs.google.com/document/d/1JH1mY2wGinYDkCDI2WanCPsj-M9wstCnVk2D
 - **Dos teorías propias, sin pruebas:** que vivimos en una simulación, un bucle que mantienen los Guardianes con las estructuras desconocidas y sus balizas, y que hay que cuestionar a las autoridades del juego (Aegis, Azimuth).
 - **Capítulos que nos interesan:** R_XXLA, la Rueda Oscura y la Orden de los Doce, **«Radios de la Rueda: posibles ubicaciones y cómo viajar entre ellas»**, la investigación del **pico de Rackham**, los **obeliscos y el lenguaje de los Guardianes** con «lugares sin descubrir», trayectorias y las investigaciones de los **Titanes del Maelstrom**.
 - También recoge diarios de otros comandantes, herramientas de investigación y un suplemento de GalNet de 3308.
-Es material de la comunidad, con mucho humor interno y alguna pulla a otros grupos (Canonn). Sirve como mapa de pistas, no como fuente fiable. Los capítulos no se han leído todavía.
+Es material de la comunidad, con mucho humor interno y alguna pulla a otros grupos (Canonn). Sirve como mapa de pistas, no como fuente fiable.
+**Lo que dicen los capítulos (leídos el 26/12/2026):**
+- **«R_XXLA» (rol, sin pruebas):** Bluecrash afirma que encontró Raxxla el 24 de marzo de 3306. Según él, son unos «zigurats» del sistema **Karadjari**, en la estación **Dufay Vision**, capaces de «encoger y tragarse estrellas». Su grupo habla de «comprar» la estación, y en febrero de 3310 reconoce que sigue sin abrirse. Es una historia de rol del propio grupo.
+- **«Radios de la Rueda» (cálculos, sin probar):** CMDR Smoke Fumus toma **Facece**, **Colonia** y **Beagle Point**, junto con el centro de la galaxia, como puntos de una rueda y calcula dónde estarían los «radios» de la Rueda Oscura. Algunos caen cerca de **Sphaukuia PQ-J c23-B**, **Flyue Phoe DD-M c10-23** y **Blau Phoea LJ-W b19-10**, y muchos otros en zonas vacías. La teoría es que, si viajas entre esas estaciones como cápsula de escape («la muerte es mi regalo»), entrarías en la Rueda. El autor lo probó sin resultado.
+- **Pico de Rackham:** son sobre todo capturas y humor, pero señala una instalación científica de la que avisan que te mantengas lejos.
+- **Lenguaje de los Guardianes, obeliscos y Titanes del Maelstrom:** son trabajos de otros comandantes (Brettius Maximus, CGORE) sobre los Guardianes y los Thargoides. No hablan de Raxxla.
 ---
 26/12/2026 · El menú de 2015 con la «estación oscura»: la imagen estaba tomada en Sol
 nuevo: 26/12/2026

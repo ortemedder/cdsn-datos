@@ -1,6 +1,60 @@
 {
  "busquedas": [
   {
+   "fecha": "2026-12-26",
+   "hora": "06:03",
+   "modo": "auto",
+   "modelo": "sonnet",
+   "coste": 0.384,
+   "lote_id": "msgbatch_01CRYLZf1BciRwsMsFVt8yhE",
+   "consultas": [
+    "Raxxla reddit EliteDangerous",
+    "Dark Wheel Elite Dangerous Soontill",
+    "Elite Dangerous Raxxla Frontier statement",
+    "Omphalos Rift Elite Dangerous",
+    "Raxxla Elite Dangerous",
+    "Elite Dangerous Galnet Dark Wheel 2026",
+    "The Quest To Find Raxxla forum",
+    "Raxxla new clue December 2026"
+   ],
+   "lecturas": [
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest",
+    "https://www.elitedangerous.com/news",
+    "https://community.elitedangerous.com/galnet",
+    "https://old.reddit.com/r/EliteDangerous/search?q=raxxla&restrict_sr=on&sort=new&t=month",
+    "https://www.reddit.com/r/EliteDangerous/search/?q=raxxla&sort=new",
+    "https://github.com/RatherRude/Elite-Dangerous-AI-Integration/issues/321",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/page-1545",
+    "https://alphapixeldev.com/celestial-vision-navigation-elite-dangerous-dark-wheel-station/",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/page-1546",
+    "https://inara.cz/elite/logbook/96864/",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/page-1544"
+   ],
+   "propuestas": [
+    {
+     "como": "nueva",
+     "titular": "El menú de 2015 con la «estación oscura»: la imagen estaba tomada en Sol",
+     "tipo": "comunidad",
+     "fuentes": [
+      "https://alphapixeldev.com/celestial-vision-navigation-elite-dangerous-dark-wheel-station/"
+     ],
+     "resumen": "Artículo de CMDR XenonOfArcticus (AlphaPixel), publicado en octubre de 2026 según la propia página. Retoma el vídeo del menú de Elite Dangerous: Horizons (diciembre de 2015 a abril de 2019), con un SRV sobre una luna oscura y una estación Orbis sin luces, que muchos tomaron por la Rueda Oscura. Con visión por ordenador y el catálogo Hipparcos, el autor identificó 39 estrellas y concluyó que el cielo del menú es el de Sol (el sistema de la Tierra), mirando hacia Lira y Cisne, reflejado y recortado. Su conclusión es que no hay mensaje oculto, solo dirección de arte, y que la pista queda cerrada como callejón sin salida. Señala que Frontier nunca comentó la estación. No aporta ninguna pista nueva sobre la Rueda Oscura ni sobre Raxxla.",
+     "destino": "nueva"
+    },
+    {
+     "como": "actualiza",
+     "titular": "Lo que se discute ahora en el foro de Frontier",
+     "tipo": "",
+     "fuentes": [
+      "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest"
+     ],
+     "resumen": "Los últimos mensajes del hilo no muestran fecha en la página, así que no puedo asegurar que sean de los últimos 8 días. Un forero señala seis sistemas cercanos, todos de las Old Worlds, con planetas de idéntica masa y radio; Gurney Slade sería la excepción. Otro lo atribuye a un simple copia-pega de definiciones planetarias, ya que no forman un hexágono. Otro apunta que rodean un sistema de ingenieros, pero se le replica que casi cualquier grupo de seis sistemas lo haría. Se discute si están en la misma «boxel» (la celda del mapa generado por procedimiento) y se concluye que no: están a más de 10 años luz de separación en dos ejes. Otro participante sostiene que cinco de los seis sistemas fueron colocados a mano en coordenadas concretas y que Gurney Slade podría ser procedural, de donde se habría copiado el planeta. Nadie presenta una prueba de conexión con Raxxla, así que es especulación. Aparte, un forero pide que Frontier ponga en Polaris un texto como el de LFT 509 («sistema bloqueado por la Pilots' Federation, no se emiten permisos»). Dice que un campo vacío invita a pensar que hay un modo secreto de conseguir el permiso. Añade que, según un ticket de soporte, Frontier le dijo que no hay diferencia. Por último, otro usuario defiende que las interpretaciones de la novela, por ejemplo las de un canal de episodios con música, siguen siendo teorías nuevas aunque otros digan que no hay nada nuevo.",
+     "destino": "actualiza «Lo que se discute ahora en el foro de Frontier»"
+    }
+   ],
+   "texto": "Abrí cuatro de las cinco páginas fijas. Las dos de Reddit (old.reddit.com y www.reddit.com) no se pudieron abrir: la herramienta las bloquea. Tampoco pude abrir ninguna alternativa de Reddit. Esa parte queda sin cubrir.\n\n- **Hilo «The Quest To Find Raxxla» (/latest):** abre con mensajes recientes pero sin fechas visibles.\n  - Un debate sobre seis sistemas cercanos de las Old Worlds con planetas de la misma masa y radio, con Gurney Slade como excepción.\n  - Una queja sobre el permiso bloqueado de Polaris.\n  - Comentarios sobre las interpretaciones de la novela.\n- **Hilo, página 1544:** ya estaba en el archivo (Drew Wagar y el supuesto «retcon» de 2017). No lo repito.\n- **Galnet:** solo noticias de colonización y Powerplay, nada sobre Raxxla.\n- **elitedangerous.com/news:** solo las notas de la actualización de colonización (Trailblazers 3.3), sin relación con el tema.\n- **Búsquedas:** de los resultados nuevos, solo abrí con éxito un artículo de AlphaPixel sobre el menú de 2015. Un hilo de GitHub dio error por exceso de peticiones y una bitácora de Inara no se pudo abrir. Luego se agotó el límite de búsquedas.\n\n```json"
+  },
+  {
    "fecha": "2026-12-21",
    "hora": "06:03",
    "modo": "auto",

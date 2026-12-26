@@ -1,6 +1,39 @@
 {
  "partes": [
   {
+   "n": 2,
+   "fecha": "2026-12-26",
+   "desde": "2026-12-18",
+   "hasta": "2026-12-26",
+   "senal": "Semana de frecuencias casi mudas. Del foro llegan ecos sobre seis mundos gemelos en las Old Worlds y sobre el permiso sellado de Polaris, sin nada que los vincule con Raxxla. Lo más nítido es un análisis que sitúa la supuesta estación oscura del antiguo menú del juego en el cielo de Sol: arte, no mensaje. Frontier no ha dicho nada.",
+   "abiertas": [
+    "Los seis planetas idénticos de las Old Worlds: ¿copia-pega de los diseñadores o huella de algo deliberado? Sigue en debate, sin pruebas.",
+    "Polaris y su permiso sin texto: los pilotos piden a Frontier que aclare si hay forma de entrar o si el sistema está cerrado.",
+    "Las lecturas de la novela «The Dark Wheel» como posible guía de pistas, todavía sin comprobar."
+   ],
+   "cerradas": [
+    "La estación Orbis sin luces del menú de 2015 no esconde ninguna posición: el cielo es el de Sol y todo apunta a montaje artístico.",
+    "Los seis sistemas de las Old Worlds no comparten «boxel»: están demasiado separados en el mapa."
+   ],
+   "nivel": 2,
+   "frase": "Un callejón sin salida también es un mapa: ahora sabemos dónde no hay que volver a mirar.",
+   "frecuencias": [
+    "Foro de Frontier",
+    "Reddit",
+    "Galnet",
+    "Noticias de Frontier",
+    "Inara",
+    "github.com",
+    "alphapixeldev.com"
+   ],
+   "nuevas": [
+    "El menú de 2015 con la «estación oscura»: la imagen estaba tomada en Sol"
+   ],
+   "actualizadas": [
+    "Lo que se discute ahora en el foro de Frontier"
+   ]
+  },
+  {
    "n": 1,
    "fecha": "2026-12-21",
    "desde": "2026-12-13",
@@ -16,9 +49,15 @@
    ],
    "nivel": 2,
    "frase": "Diez años buscando una puerta. Si fuera fácil, ya la habría abierto un turista.",
-   "frecuencias": ["Foro de Frontier", "Galnet", "Wiki de Elite"],
+   "frecuencias": [
+    "Foro de Frontier",
+    "Galnet",
+    "Wiki de Elite"
+   ],
    "nuevas": [],
-   "actualizadas": ["Lo que se discute ahora en el foro de Frontier"]
+   "actualizadas": [
+    "Lo que se discute ahora en el foro de Frontier"
+   ]
   }
  ]
 }

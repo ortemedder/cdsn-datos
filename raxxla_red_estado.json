@@ -1,7 +1,21 @@
 {
- "t": 1798260526,
+ "t": 1798261429,
  "fecha": "2026-12-26",
  "ultimas": [
+  {
+   "fecha": "2026-12-26",
+   "hora": "06:03",
+   "modo": "auto",
+   "fichas": 1,
+   "modelo": "sonnet",
+   "tin": 276662,
+   "tout": 5556,
+   "busquedas": 8,
+   "coste": 0.384,
+   "lote": true,
+   "lote_id": "msgbatch_01CRYLZf1BciRwsMsFVt8yhE",
+   "actualizadas": 1
+  },
   {
    "fecha": "2026-12-21",
    "hora": "06:03",
@@ -30,17 +44,5 @@
    "actualizadas": 0
   }
  ],
- "gastado_mes": 0.186,
- "lote": {
-  "id": "msgbatch_01CRYLZf1BciRwsMsFVt8yhE",
-  "t": 1798260526,
-  "modo": "auto",
-  "dias": 8,
-  "c": {
-   "modelo": "sonnet",
-   "temas": "",
-   "max_fichas": 6,
-   "max_busquedas": 14
-  }
- }
+ "gastado_mes": 0.57
 }

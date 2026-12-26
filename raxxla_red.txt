@@ -14,6 +14,17 @@
 # amplía una ficha que ya existe, la actualiza: le añade sus enlaces y un «**Novedad del …:**», la sube arriba y
 # le pone «actualizado: fecha». Esas marcas se quitan solas en la búsqueda siguiente.
 
+26/12/2026 · La guía de los cazadores de Raxxla de CMDR Bluecrash
+nuevo: 26/12/2026
+tipo: comunidad
+fuente: https://docs.google.com/document/d/1JH1mY2wGinYDkCDI2WanCPsj-M9wstCnVk2DG5pAdWM/edit?usp=sharing
+«The Raxxla Hunter's Guide to the Galaxy (3308-Beyond)», versión 4.65, de **CMDR Bluecrash**, que se presenta como «Elder Zero» de un grupo llamado la **Orden de los Doce**. Nos la pasó el almirante en PDF. Es un documento vivo hecho en Google Docs: el PDF es sobre todo un índice con imágenes, y cada capítulo es otro documento enlazado. El autor pide que no se guarde copia porque lo va cambiando, así que aquí solo resumimos qué cubre.
+- **Su punto de partida:** juega mirándolo todo, sin destino fijo, porque según él lo único que hace falta es una Sidewinder y saber usar la cámara externa.
+- **Dos teorías propias, sin pruebas:** que vivimos en una simulación, un bucle que mantienen los Guardianes con las estructuras desconocidas y sus balizas, y que hay que cuestionar a las autoridades del juego (Aegis, Azimuth).
+- **Capítulos que nos interesan:** R_XXLA, la Rueda Oscura y la Orden de los Doce, **«Radios de la Rueda: posibles ubicaciones y cómo viajar entre ellas»**, la investigación del **pico de Rackham**, los **obeliscos y el lenguaje de los Guardianes** con «lugares sin descubrir», trayectorias y las investigaciones de los **Titanes del Maelstrom**.
+- También recoge diarios de otros comandantes, herramientas de investigación y un suplemento de GalNet de 3308.
+Es material de la comunidad, con mucho humor interno y alguna pulla a otros grupos (Canonn). Sirve como mapa de pistas, no como fuente fiable. Los capítulos no se han leído todavía.
+---
 26/12/2026 · El menú de 2015 con la «estación oscura»: la imagen estaba tomada en Sol
 nuevo: 26/12/2026
 tipo: comunidad

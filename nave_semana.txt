@@ -1,0 +1,51 @@
+# LA NAVE DE LA SEMANA · sale en la web, en 🚀 El concesionario › 🔔 Novedades
+# Cambia sola cada lunes, en el orden de este archivo. Al acabarse la lista, vuelve a empezar.
+# inicio = lunes en que sale la primera. Para añadir más, ponlas al FINAL (así no se mueve el orden).
+#
+# Formato de cada nave (separadas por una línea con solo ---):
+#   1.ª línea   = nombre de la nave en los datos del juego (cobramkiii, eagle, panthermkii…)
+#   url: …      = de dónde sale la historia (opcional)
+#   historia: … = su historia, en una línea (**negrita**)
+#   sirve: …    = para qué sirve, en una línea
+# El precio, las cifras y las estaciones que la venden los pone la web. Una línea [off] = apagada: se salta.
+inicio: 2026-12-28
+---
+cobramkiii
+url: https://en.wikipedia.org/wiki/Elite_(video_game)
+historia: En el primer Elite, el de 1984, era tu nave: salías al espacio con una Cobra Mk III, cien créditos y mucha inocencia. Más de cuarenta años después sigue en el catálogo.
+sirve: Para casi todo cuando se empieza: comercio, misiones y, sobre todo, salir corriendo.
+---
+eagle
+url: https://en.wikipedia.org/wiki/Frontier:_Elite_II
+historia: Con una Eagle empezaba Frontier: Elite II, de 1993. La heredabas junto con cien créditos, y a buscarse la vida.
+sirve: Para aprender a pelear sin arruinarse. Gira como pocas y, si la pierdes, el seguro cuesta menos que un café de estación.
+---
+viper
+url: https://wiki.alioth.net/index.php/Viper_(Classic)
+historia: Ya salía en el Elite de 1984, y casi nunca para dar buenas noticias: era la nave de la policía.
+sirve: Para cazar recompensas con poco dinero. Llega la primera, dispara y se va antes de que pregunten.
+---
+python
+url: https://wiki.alioth.net/index.php/Classic_Ships
+historia: Otra veterana del Elite de 1984, y de las que han envejecido bien. En Elite Dangerous lleva años siendo el todoterreno mediano de referencia.
+sirve: Para llevar mucha carga a sitios con plataforma mediana, sacar mineral o defenderse. Hace de todo y casi todo bien.
+---
+ferdelance
+url: https://wiki.alioth.net/index.php/Fer-de-Lance_(classic)
+historia: También viene del Elite de 1984, y ya entonces tenía fama de nave de cazarrecompensas con dinero.
+sirve: Para el combate, y para nada más. Un arma enorme, cuatro medianas y muy poca paciencia. No la use para mudanzas.
+---
+anaconda
+url: https://wiki.alioth.net/index.php/Classic_Ships
+historia: En el Elite de 1984 ya era de las grandes, y muchos pilotos siguen teniendo una foto suya encima de la cama.
+sirve: Para lo que quiera: carga, combate, minería o viajes largos. Solo pide plataforma grande y una cuenta corriente a juego.
+---
+panthermkii
+url: https://press.frontier.co.uk/press-release/elite-dangerous-pcmkii-announced
+historia: La Panther Clipper apareció en Frontier: Elite II, de 1993, y se hizo famosa por su tamaño y su bodega. Los pilotos la pidieron durante años, y la Mk II llegó a Elite Dangerous en 2025.
+sirve: Para mover montañas: es la que más carga de todo el concesionario. Frenarla es otro asunto.
+---
+mandalay
+url: https://elitedangerous.com/news/galnet/mandalay-released-zorgon-petersons-sco-friendly-explorer-ships-out
+historia: Zorgon Peterson la sacó con la idea de hacer la mejor nave mediana de exploración. Fue la tercera preparada para sacarle partido al motor SCO.
+sirve: Para irse lejos. Salta mucho, cabe en plataforma mediana y no hay que vender un riñón para comprarla.

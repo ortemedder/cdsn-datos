@@ -227,3 +227,6 @@ Swoilz SE-D b4-3 = heredado
 
 # Nuevos 24/12/2026
 Swoilz BM-C d52 = heredado
+
+# Nuevos 27/12/2026
+Polecteri = heredado

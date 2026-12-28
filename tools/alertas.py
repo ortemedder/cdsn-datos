@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# alertas.py a1.10 - Calcula UNA sola vez las alertas de cada sistema de CDSN y las guarda en alertas.json.
+# alertas.py a1.11 - Calcula UNA sola vez las alertas de cada sistema de CDSN y las guarda en alertas.json.
 # Mismas reglas que tenía la web (app.js v1.43: alerta0, alerta, hueco, bastiones, CMDRs de CDSN), para que
 # la web, el radar y el parte de la IA lean las mismas alertas. Lo lanza GitHub Actions cada vez que el escucha sube
 # faccion.json (.github/workflows/alertas.yml).
@@ -9,7 +9,8 @@ import json, os, re, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-VER = "a1.10"   # a1.10: las expansiones leves de los históricos también van juntas en la línea
+VER = "a1.11"   # a1.11: campo «eddn»: si llegan mensajes de toda la red (la web lo enseña en la cabecera)
+# a1.10: las expansiones leves de los históricos también van juntas en la línea
 # a1.9: un conflicto pendiente visto antes del último tick queda SIN CONFIRMAR; expansiones leves del resto, juntas en una línea
 # a1.8: conflictos terminados, VENTAJA BAJA por debajo de 7 (como la web) y datos viejos sin alarma
 # a1.7: «hasta DD/MM» sin año se entiende según el día en que se escribió la línea (no revive al cambiar de año)
@@ -618,6 +619,20 @@ def sistemas_nuevos(F):
     return len(ahora - antes) if antes else 0
 
 
+def eddn_red(F, x):
+    """a1.11: ¿llegan mensajes de toda la red? En faccion.json «ultimo» es solo el último de NUESTROS sistemas, así que se
+    compara el contador «msgs» con el de la subida anterior (x, guardado en alertas.json). La web hace la misma cuenta (eddnRed).
+    -> {"t": dato, "msgs": contador, "n": mensajes nuevos, "min": en cuántos minutos, "ult": último dato en que llegaban}"""
+    t, m = F.get("t"), (F.get("eddn") or {}).get("msgs")
+    x = x or {}
+    if not t or m is None or t <= (x.get("t") or 0):   # mismo dato (o más viejo): se queda como estaba
+        return x or None
+    if not x:
+        return {"t": t, "msgs": m, "n": None, "min": None, "ult": t}
+    n = m - x["msgs"] if m >= x["msgs"] else m   # si baja, el escucha se ha reiniciado y cuenta desde cero
+    return {"t": t, "msgs": m, "n": n, "min": round((t - x["t"]) / 60), "ult": t if n else x["ult"]}
+
+
 def main():
     F = lee("faccion.json", {}) or {}
     nn = sistemas_nuevos(F)
@@ -626,7 +641,8 @@ def main():
     out = calcula(F, lee("anarquicos.json", {}) or {})
     # a1.2: FLASH = alerta crítica en un bastión (nivel 1 o 2) con dato fresco (<6 h) y sin operación propia.
     # "desde" se guarda entre pasadas: el parte FLASH de la IA solo sale si sigue activo 1 h después (cronica.py).
-    prev = (lee("alertas.json", {}) or {}).get("flash") or {}
+    antes = lee("alertas.json", {}) or {}
+    prev = antes.get("flash") or {}
     S = F.get("sistemas") or {}
     flash = {}
     for n, x in out.items():
@@ -635,6 +651,7 @@ def main():
     res = {"ver": VER, "t": int(NOW), "dato_t": F.get("t"), "n": len(out),
            "graves": sum(1 for x in out.values() if x["niv"] == 2), "avisos": sum(1 for x in out.values() if x["niv"] == 1 and not x["junta"]),
            "exp_resto": exp_resto(out),   # a1.9: los que van juntos en una línea (no cuentan en «avisos»)
+           "eddn": eddn_red(F, antes.get("eddn")),
            "flash": flash, "ops": list(cargar_ops().values()), "sistemas": out,
            "vistas": {a: vistas(a) for a in ("operaciones.txt", "ordenes.txt")}}
     with open(ruta("alertas.json"), "w", encoding="utf-8") as f:

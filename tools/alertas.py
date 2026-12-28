@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# alertas.py a1.9 - Calcula UNA sola vez las alertas de cada sistema de CDSN y las guarda en alertas.json.
+# alertas.py a1.10 - Calcula UNA sola vez las alertas de cada sistema de CDSN y las guarda en alertas.json.
 # Mismas reglas que tenía la web (app.js v1.43: alerta0, alerta, hueco, bastiones, CMDRs de CDSN), para que
 # la web, el radar y el parte de la IA lean las mismas alertas. Lo lanza GitHub Actions cada vez que el escucha sube
 # faccion.json (.github/workflows/alertas.yml).
@@ -9,7 +9,8 @@ import json, os, re, sys, time, urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-VER = "a1.9"   # a1.9: un conflicto pendiente visto antes del último tick queda SIN CONFIRMAR; expansiones leves del resto, juntas en una línea
+VER = "a1.10"   # a1.10: las expansiones leves de los históricos también van juntas en la línea
+# a1.9: un conflicto pendiente visto antes del último tick queda SIN CONFIRMAR; expansiones leves del resto, juntas en una línea
 # a1.8: conflictos terminados, VENTAJA BAJA por debajo de 7 (como la web) y datos viejos sin alarma
 # a1.7: «hasta DD/MM» sin año se entiende según el día en que se escribió la línea (no revive al cambiar de año)
 # a1.6: acciones de nuestros pilotos (plugin CDSN de EDMC) para distinguir ataques de gente propia
@@ -551,7 +552,7 @@ def alerta_niv(s, ctx):
 
 
 def exp_resto(out):
-    """a1.9: resumen en una línea de las expansiones leves que no son de bastiones, históricos ni CMDRs de CDSN."""
+    """a1.9: resumen en una línea de las expansiones leves que no son de bastiones ni de CMDRs de CDSN (a1.10: los históricos también van aquí)."""
     J = [n for n, x in out.items() if x.get("junta")]
     p = sum(1 for n in J if out[n]["tit"] == "EXPANSIÓN PEND.")
     e = len(J) - p
@@ -581,8 +582,8 @@ def calcula(F, A):
         out[n] = {"niv": a[0], "tit": a[1], "txt": a[2], "tono": a[3], "ico": a[4] or "", "parp": bool(a[5]),
                   "alarma": bool(a[6]), "critico": bool(a[0] == 2 and CRIT.search(a[1] or "")), "grupo": grupo,
                   "imp": nv, "hist": es_hist(n), "cmdr": c}
-        # a1.9: expansión leve de un sistema del resto: sigue siendo un aviso (niv 1), pero la web la junta en una línea
-        out[n]["junta"] = a[0] == 1 and a[1] in ("EXPANSIÓN ENEMIGA", "EXPANSIÓN PEND.") and grupo == 99
+        # a1.9: expansión leve de un sistema del resto (a1.10: o histórico): sigue siendo un aviso (niv 1), pero la web la junta en una línea
+        out[n]["junta"] = a[0] == 1 and a[1] in ("EXPANSIÓN ENEMIGA", "EXPANSIÓN PEND.") and grupo in (50, 99)
         op = ops.get(n.lower())
         if op:   # a1.2: operación propia: no es un ataque, lo hacemos nosotros
             out[n]["op"] = op["txt"]

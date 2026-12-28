@@ -17,7 +17,8 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
-VER = "c1.30"   # c1.30: el SITREP ESPECIAL sale siempre como ESPECIAL y con su indicación, aunque ya toque el PM
+VER = "c1.31"   # c1.31: gasto del mes (partes + sonda de Raxxla) al final del último parte de cada mes
+# antes: c1.30   # c1.30: el SITREP ESPECIAL sale siempre como ESPECIAL y con su indicación, aunque ya toque el PM
 # antes: c1.29   # c1.29: la API obliga a que el parte sea un JSON con su forma (ESQUEMA); si llega roto o perdido, se pide otra vez (una sola)
 # antes: c1.28   # c1.28: dos partes tras un tick el mismo día ya no se pisan (antes de las 15:00 es AM); el lote enviado no se pierde si falla la API
 # antes: c1.27   # c1.27: si Haiku se queda sin salida, se rescata lo que llegó completo (parte «recortado»); max_salida 70.000
@@ -40,6 +41,9 @@ MODELOS = {"haiku": "claude-haiku-5-5", "sonnet": "claude-sonnet-5-5", "opus": "
 PRECIO = {"haiku": (0.05, 0.25, 0.25, 1.25), "sonnet": (1.0, 5.0, 1.0, 5.0), "opus": (2.0, 10.0, 2.0, 10.0)}
 DIAS = ["lunes", "martes", "miercoles", "jueves", "viernes", "sabado", "domingo"]
 GUARDA_DIAS = 30
+# c1.31: lo gastado en diciembre de 2026 antes de llevar la cuenta por meses, sacado del historial de git (los partes
+# rehechos se borran de cronica_ia.json, pero también se pagaron). «t» = llegada del último parte incluido.
+GASTO_INICIAL = {"2026-12": {"partes": 36, "coste": 0.6393, "modelos": ["haiku"], "t": 1798489634}}
 
 
 def ruta(n):
@@ -1050,6 +1054,10 @@ def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
               "tick": inf["tick"], "al_dia": inf["al_dia"], "ctrl": inf["ctrl"],
               "tokens_in": tin, "tokens_out": tout, "coste": coste(modelo, tin, tout),
               "dudosos": sorted(c for c in citados if c not in nombres), "t": int(time.time())})
+    suma_gasto(C, p)
+    g = None if p.get("roto") or p.get("perdido") else gasto_mes(C, est["fecha"])
+    if g:
+        p["gasto_mes"] = g
     C["partes"] = [x for x in C["partes"] if not (x.get("fecha") == est["fecha"] and x.get("modelo") == modelo
                                                   and x.get("edicion", "") == p["edicion"])] + [p]
     lim = (datetime.now(MAD) - timedelta(days=GUARDA_DIAS)).strftime("%Y-%m-%d")
@@ -1061,6 +1069,44 @@ def guardar_parte(res, modelo, est, cfg, nombres, info_ahora=None):
           + (f", nombres dudosos: {p['dudosos']}" if p["dudosos"] else "")
           + (f", cifras sin confirmar: {p['cifras']}" if p.get("cifras") else "")
           + (f" · ROTO: {p['motivo']}" if p.get("roto") else "") + (" · PERDIDO" if p.get("perdido") else ""))
+
+
+def suma_gasto(C, p):
+    """c1.31: apunta el coste del parte recién llegado en C["meses"], que no se borra a los 30 días ni al rehacer un parte.
+    Se llama antes de meter p en C["partes"]."""
+    M, mes = C.setdefault("meses", {}), p["fecha"][:7]
+    if mes not in M:
+        ini = GASTO_INICIAL.get(mes, {})
+        M[mes] = {"partes": ini.get("partes", 0), "coste": ini.get("coste", 0), "modelos": list(ini.get("modelos", []))}
+        previos = [x for x in C["partes"] if x.get("fecha", "")[:7] == mes and (x.get("t") or 0) > ini.get("t", 0)]
+    else:
+        previos = []
+    for x in previos + [p]:
+        M[mes]["partes"] += 1
+        M[mes]["coste"] = round(M[mes]["coste"] + (x.get("coste") or 0), 4)
+        if x["modelo"] not in M[mes]["modelos"]:
+            M[mes]["modelos"].append(x["modelo"])
+
+
+def gasto_mes(C, fecha):
+    """c1.31: el gasto que se enseña al final del parte. El último día del mes, el de ese mes; si ese día no hubo ningún
+    parte bueno, el primero del mes siguiente lleva el del mes anterior. El resto de los días, None."""
+    d, M = datetime.strptime(fecha, "%Y-%m-%d"), C.get("meses") or {}
+    mes = fecha[:7]
+    if (d + timedelta(days=1)).month == d.month:
+        mes = (d.replace(day=1) - timedelta(days=1)).strftime("%Y-%m")
+        if (M.get(mes) or {}).get("puesto"):
+            return None
+    if mes not in M:
+        return None
+    M[mes]["puesto"] = True
+    g = {"mes": mes, **{k: M[mes][k] for k in ("partes", "coste", "modelos")}}
+    R = [x for x in (lee("raxxla_red_estado.json", {}) or {}).get("ultimas") or []
+         if str(x.get("fecha", "")).startswith(mes) and x.get("coste")]
+    if R:
+        g["sonda"] = {"n": len(R), "coste": round(sum(x["coste"] for x in R), 4),
+                      "modelos": sorted({x.get("modelo", "?") for x in R})}
+    return g
 
 
 def cabecera(ed, nota, fl):

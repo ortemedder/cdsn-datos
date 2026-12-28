@@ -11,6 +11,9 @@
 ## Alertas
 `tools/alertas.py` + `.github/workflows/alertas.yml`: calcula `alertas.json` (lo leen la web, el radar y el parte) cada vez que cambia `faccion.json` o una lista a mano. En `operaciones.txt` y `ordenes.txt`, «hasta DD/MM» sin año es la fecha más cercana al día en que se escribe la línea; para más de 6 meses, poner el año (DD/MM/AAAA). Una operación sin fecha dura 7 días.
 
+## Radar de la pantalla
+`tools/radar.py` (dentro de `alertas.yml`) escribe `radar.txt`, un resumen de unos 70 KB para el radar ESP32 (repo `radar-cdsn`, v3.9 o posterior): todos los sistemas con las alertas de `alertas.json`, los que hay que visitar, los cambios desde el último tick, el titular del SITREP y la señal de la sonda. El formato está explicado al principio del script. En `radar_config.json` se cambian las horas de pantalla en negro sin instalar nada en el radar.
+
 ## Cuaderno de campo y excursión de la semana
 `tools/codice.py` suma en `codice.json` los hallazgos del códice que trae `faccion.json` (que solo guarda los 30 últimos). Va dentro de `alertas.yml`. La web los enseña en 🌿 Cuaderno de campo.
 

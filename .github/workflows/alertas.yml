@@ -5,7 +5,7 @@ name: alertas
 on:
   push:
     branches: [main]
-    paths: [faccion.json, imprescindibles.txt, arquitectos.txt, operaciones.txt, ordenes.txt, ajustes.json]
+    paths: [faccion.json, imprescindibles.txt, arquitectos.txt, operaciones.txt, ordenes.txt, ajustes.json, radar_config.json]
   workflow_dispatch:
 permissions:
   contents: write
@@ -28,12 +28,16 @@ jobs:
       - name: Apuntar las novedades del astillero (astillero.json, 🔔 Novedades del concesionario)
         continue-on-error: true
         run: python3 -B tools/astillero.py
+      - name: Preparar radar.txt (lo que pinta el radar de la pantalla, con estas mismas alertas)
+        continue-on-error: true
+        run: python3 -B tools/radar.py
       - name: Subir
         run: |
           git config user.name "cdsn-alertas"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add alertas.json noticias_extra.json codice.json
           [ -f astillero.json ] && git add astillero.json
+          [ -f radar.txt ] && git add radar.txt
           git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
           git commit -q -m "Alertas $(date -u +%d/%m/%Y\ %H:%M)"
           for i in 1 2 3 4 5; do

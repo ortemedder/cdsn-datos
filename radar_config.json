@@ -1,0 +1,4 @@
+{
+  "_ayuda": "Ajustes del radar de la pantalla (ESP32). noche: horas con la pantalla en negro, en hora de Madrid, «HH:MM-HH:MM»; vacío = nunca se apaga. El radar las lee de radar.txt en unos 25 minutos como mucho, sin instalar nada. De noche solo la enciende una alarma grave nueva (posible ataque, sistema en derrota o retirada inminente) o el botón BOOT.",
+  "noche": "00:30-08:30"
+}

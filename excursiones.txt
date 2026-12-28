@@ -9,6 +9,9 @@
 #   pos: x y z  = coordenadas (para calcular la distancia desde Catun)
 #   tipo: …     = clase de lugar
 #   dibujo: …   = luna, choque, ojos, agujero, nebulosa, jets, anillos, ciudad, gigante, percebes o sol
+#   foto: …     = captura del juego (opcional): archivo.jpg | autor | gec
+#                 El archivo va en la carpeta excursiones/ de cdsn-web. «gec» solo si sale del catálogo GEC.
+#                 Sin foto, sale el dibujo y se pide una captura a los pilotos.
 #   llevar: …   = consejo para el viaje
 #   autor: …    = quién lo envió al catálogo        url: … = su ficha
 #   resto       = la historia (**negrita**)
@@ -36,6 +39,7 @@ cuerpo: 1 a
 pos: 10.8438 -12.7188 -22.9688
 tipo: Vistas y paisajes · De paseo
 dibujo: anillos
+foto: fuca-point.jpg | CMDR Marx | gec
 llevar: Un traje con buen propulsor y ganas de trepar.
 autor: CMDR Marx, en nombre de la Federación de Pilotos
 url: https://edastro.com/gec/view/251
@@ -48,6 +52,7 @@ cuerpo: 1
 pos: -29.4688 -184.062 -1061.81
 tipo: Curiosidades planetarias
 dibujo: choque
+foto: rocas-que-chocan.jpg | LCU No Fool Like One | gec
 llevar: Paciencia y un buen reloj. Es la excursión más cercana de la lista.
 autor: catálogo GEC, con observaciones de Canonn
 url: https://edastro.com/gec/view/16
@@ -60,6 +65,7 @@ cuerpo: 1 d
 pos: 107.625 -95.9688 41.875
 tipo: Sistema habitado · Carreras de SRV
 dibujo: ciudad
+foto: ciudad-carreras.jpg | CMDR Marx | gec
 llevar: Un SRV, y otro de repuesto.
 autor: CMDR Marx
 url: https://edastro.com/gec/view/645
@@ -72,6 +78,7 @@ cuerpo: 11
 pos: 3098.06 -1020.59 5677.19
 tipo: Gigante gaseoso verde
 dibujo: ojos
+foto: ojos.jpg | CMDR Mooing | gec
 llevar: La cámara y, si sobra bodega, el láser de minería: en los anillos hay diamantes, ópalos y tritio.
 autor: Homunk
 url: https://edastro.com/gec/view/312
@@ -95,6 +102,7 @@ cuerpo: 3 a y 3 b
 pos: 2137.69 -1131.34 3904.78
 tipo: Curiosidades planetarias
 dibujo: choque
+foto: pesadilla.jpg | SpaceTrash67 | gec
 llevar: Disipadores de calor (el suelo ronda los 675 °C) y el motor en marcha.
 autor: MattG
 url: https://edastro.com/gec/view/240
@@ -117,6 +125,7 @@ sis: Skaude AA-A h294
 pos: -5131.72 -275.625 10365.2
 tipo: Estrellas y agujeros negros
 dibujo: agujero
+foto: coleccion.jpg | CMDR dkO | gec
 llevar: Calma con el acelerador: hay dos agujeros negros y una estrella de neutrones.
 autor: CMDR dkO, en nombre de Miekuel
 url: https://edastro.com/gec/view/303
@@ -151,6 +160,7 @@ sis: Sol
 pos: 0 0 0
 tipo: Historia · Sistema habitado
 dibujo: sol
+foto: voyager-1.jpg | Arcanic | gec
 llevar: El permiso de Sol. Sin él no se entra: lo da la Federación al subir de rango en su marina.
 autor: Arcanic
 url: https://edastro.com/gec/view/254
@@ -162,6 +172,7 @@ sis: Spoihaae XE-X d2-9
 pos: -9346.12 -1472.09 19659.1
 tipo: Curiosidades planetarias
 dibujo: jets
+foto: mundo-muerte.jpg | Baxder | gec
 llevar: Disipadores de calor, SRV y el seguro de la nave al día. Solo para pilotos con mucha calma.
 autor: Baxder, en nombre de Leif_Erikson y EtherealCereal
 url: https://edastro.com/gec/view/92
@@ -174,6 +185,7 @@ cuerpo: 7
 pos: -21382.7 -0.84375 28866.6
 tipo: Gigante gaseoso verde · Historia
 dibujo: ojos
+foto: eldritch.jpg | Arcanic | gec
 llevar: Víveres para semanas. Es la excursión más larga de la lista.
 autor: Orange, en nombre de Kelly Eldridge
 url: https://edastro.com/gec/view/219

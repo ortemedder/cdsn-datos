@@ -1,4 +1,4 @@
-V	1	1798520272	1798481168	1798567568
+V	1	1798521179	1798481168	1798567568
 N	1798489634	PM	Guerra igualada en Tucanae Sector HR-W d1-68 y Polecteri; dia decisivo en Ngargambo
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510

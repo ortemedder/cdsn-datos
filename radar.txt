@@ -1,4 +1,4 @@
-V	1	1798542894	1798481168	1798567568
+V	1	1798543799	1798481168	1798567568
 N	1798489634	PM	Guerra igualada en Tucanae Sector HR-W d1-68 y Polecteri; dia decisivo en Ngargambo
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -25,7 +25,7 @@ P	Synuefe UL-C c29-17	142	0
 P	Col 285 FT-F b12-4	97	0
 P	HIP 105541	70	0
 P	Tucanae RU-O b6-3	68	0
-P	Tucanae WA-N b7-3	66	0
+P	Tucanae WA-N b7-3	67	0
 P	Col 285 FT-F b12-6	47	0
 P	Col 285 NY-Q c5-8	41	0
 P	Col 285 KE-E b13-0	38	0
@@ -42,8 +42,8 @@ P	Tucanae SU-O b6-0	15	0
 P	Tucanae WA-N b7-2	15	0
 P	Col 285 MZ-D b13-0	12	0
 P	Tucanae TU-O b6-0	10	0
-P	BD+47 1285	8	0
 P	Tucanae SU-O b6-4	8	0
+P	BD+47 1285	8	0
 P	Hyades XV-L b8-3	7	0
 P	BD+44 1353	7	0
 P	Tucanae HH-V c2-12	6	0
@@ -72,7 +72,7 @@ S	Hyades DB-X d1-112	9.3	-114.8	15.90	16.00	e	1798500837	1798471811	1798536090	4
 S	Condharwal	-15.1	-81.2	25.25	25.05	ce	1798498059	1798410590	0	4846	-1	0,3,1,0,0,0,0,0,1	2	4	0	5	VENTAJA BAJA	solo 5,6 sobre Condharwal Council				|Expansion|	Caballeros de Sion:25.2;Condharwal Council:19.7;Order of Enblackenment:16.4;Democrats of Condharwal:12.3;Condharwal Exchange:11.2;Noblemen of Condharwal:10.9;Condharwal Purple Partn:4.3	1792907038:2690;1792998716:2753;1794232370:2662;1795256060:2636;1795802080:2609;1795907168:2601;1796078095:2611;1796499726:2503;1797131206:2505;1798410590:2525
 S	Trianguli SU-O a6-1	33.1	-57.1	44.22	44.83	ce	1798315584	1798270078	1798377540	6754	539	0,0,0,3,0,0,0,0,0	2	4	0	6	VENTAJA BAJA	solo 6,6 sobre Sirius Corporation				|Expansion|	Caballeros de Sion:44.2;Sirius Corporation:37.6;East India Company:18.1	1792361271:4782;1792434324:4802;1793245852:4716;1794079598:4523;1795389973:4473;1796048575:4335;1796548777:4406;1796951628:4077;1797459511:4483;1798270078:4422
 S	Tucanae HR-W d1-68	38.8	215.3	37.86	40.70	cea	1798502558	1798439186	1798501980	305	119	3,52,75,72,67,0,14,6,37	2	2	1	7	EMPATE - COLABORA!	Guerra contra Natural Atese Front - dia 1/7 - 0-0	0,0,1		Pippin Installation	Guerra|Expansion|	Natural Atese Front:37.9;Caballeros de Sion:37.9;Atese Industries:24.3	1797214466:6010;1797362928:6120;1797788706:5990;1797817945:6060;1797931772:5690;1798052791:5560;1798164730:5220;1798261768:4600;1798402581:4070;1798439186:3786
-S	HIP 37216	-41.2	-139.2	25.93	25.76	ea	1798542629	1798542629	0	1180	-1	1,0,53,0,5,0,0,0,0	2	2	1	8	EMPATE - COLABORA!	Guerra contra CROSS Corp - dia >=1/7 - 0-0	0,0,1		Joliot-Curie Relay	Guerra|Expansion|	Privateer's Alliance:48.1;Caballeros de Sion:25.9;CROSS Corp:25.9	1792073192:1668;1792141783:1890;1792309266:2130;1792512970:2060;1794588005:2071;1797086548:2061;1798220970:2576;1798542629:2593
+S	HIP 37216	-41.2	-139.2	25.93	25.76	ea	1798543158	1798542629	0	1180	-1	3,0,53,0,5,0,0,0,0	2	2	1	8	EMPATE - COLABORA!	Guerra contra CROSS Corp - dia >=1/7 - 0-0	0,0,1		Joliot-Curie Relay	Guerra|Expansion|	Privateer's Alliance:48.1;Caballeros de Sion:25.9;CROSS Corp:25.9	1792073192:1668;1792141783:1890;1792309266:2130;1792512970:2060;1794588005:2071;1797086548:2061;1798220970:2576;1798542629:2593
 S	Polecteri	-20.5	-142.5	9.20		eat	1798527217	1798527217	0	1088	-1	2,0,11,0,0,0,0,0,0	2	3	1	9	DEFENSA EN CURSO	Guerra contra Polecteri Fortune Company - dia >=2/7 - 2-0	2,0,2			Guerra|Expansion|	Nagii Union:60.1;Polecteri Fortune Compa:9.2;Caballeros de Sion:9.2;Polecteri Justice Party:7.5;Polecteri Bureau:5.3;Independence Separatist:5.3;Left Party of Polecteri:3.4	1798389530:920
 S	Parrot's Head PS-T b3-3	61.2	975.4	48.50	49.00	ce	1798512098	1798512098	1798566000	541	541	3,6,3,0,0,0,0,0,0	1	1	0	10	ACTIVIDAD INUSUAL	6 pilotos ayer (media 0,4)				|Expansion|	Caballeros de Sion:48.5;The Fatherhood:27.4;The Guild of Sefry:19.7;The Dukes of Mikunn:4.3	1793126694:4759;1795975642:4774;1796564667:4860;1798432352:4900;1798512098:4850
 S	Tucanae VP-O b6-0	58.3	202.6	33.40	30.64	c	1795885213	1795885213	0	7613	-1	0,0,0,0,0,0,0,0,0	1	1	0	11	VENTAJA BAJA	por detras de Atese Industries por 24,6 puntos - dato de hace 30 dias: hay que visitarlo				||Expansion	Atese Industries:58.0;Caballeros de Sion:33.4;Atese Labour:8.6	1790517845:3407;1791325358:3247;1794971609:3064;1795885213:3340
@@ -80,7 +80,7 @@ S	SPOCS 253	-15.4	-83.8	14.49	13.68	ep	1798395310	1798395310	1798494630	646	92	0
 S	Diaguthivar	-8.7	-108.4	10.60	5.30	a	1797930096	1797927541	0	1477	-1	0,0,0,0,0,0,0,11,0	1	1	1	13	SIN CONFIRMAR	Guerra contra Diaguthivar Industry - dato de hace 7 dias: ya debio terminar, hay que visitarlo	0,0,7	ganar = victoria - perder = derrota - sin resultado = empate	Ramaswamy Enterprise	Expansion,Guerra||	Sirius Special Forces:62.0;Diaguthivar Industry:10.6;Caballeros de Sion:10.6;Beasts of Bestia:8.1;Diaguthivar Dynasty:4.5;Apadecavi Blue General:3.2;Diaguthivar Gold Crew:1.0	1790887352:560;1792936161:541;1794160512:532;1797534496:530;1797927541:1060
 S	Tastis	-4.7	-96.0	9.61	10.21	p	1797860596	1797860596	1797927180	329	329	0,0,0,0,0,0,0,0,2	1	1	2	14	SIN CONFIRMAR	Elecciones contra Tastis Shared - dato de hace 7 dias: ya debio empezar, hay que visitarlo	0,0,0		Banach Bastion	Expansion|Elecciones|	Flotta Stellare:73.9;Tastis Shared:9.6;Caballeros de Sion:9.6;Tastis Company:4.8;Mafia of Tastis:2.1	1795467501:1019;1795759908:1219;1796262747:1271;1796586926:1690;1796637860:1660;1796943460:1680;1797139572:1370;1797442213:1271;1797758580:1021;1797860596:961
 S	Swoilz BM-C d34	47.6	268.1	7.21	11.01	p	1797994765	1797994765	1798050570	508	508	0,0,0,0,0,0,2,2,6	1	1	1	15	SIN CONFIRMAR	Guerra contra Atese Industries - dato de hace 6 dias: ya debio empezar, hay que visitarlo	0,0,0		Wafa Horizons	|Guerra|Expansion	Natural Atese Front:57.5;The Pensioner's Corp:21.9;Atese Industries:7.2;Caballeros de Sion:7.2;Atese Camorra:6.2	1796917314:904;1797159436:1060;1797536345:1062;1797823999:1431;1797933704:1101;1797994765:721
-S	HIP 102444	62.5	292.2	56.94	51.51	ce	1798536961	1798534011	1798571250	324	18	41,121,125,22,79,105,199,180,50	1	1	0	16	HUECO EN HISTORICO	Atese Camorra se retira (1,0 %) - ninguna expansion enemiga cerca, por ahora				|Expansion|	Caballeros de Sion:56.9;Natural Atese Front:25.1;Wolves of Jonai:17.0;Atese Camorra:1.0	1797228161:3443;1797321342:3487;1797708394:3888;1797873514:4569;1797927720:4589;1798010907:4895;1798102252:5035;1798191803:5125;1798274181:5151;1798534011:5694
+S	HIP 102444	62.5	292.2	56.94	51.51	ce	1798543474	1798534011	1798571250	324	18	45,121,125,22,79,105,199,180,50	1	1	0	16	HUECO EN HISTORICO	Atese Camorra se retira (1,0 %) - ninguna expansion enemiga cerca, por ahora				|Expansion|	Caballeros de Sion:56.9;Natural Atese Front:25.1;Wolves of Jonai:17.0;Atese Camorra:1.0	1797228161:3443;1797321342:3487;1797708394:3888;1797873514:4569;1797927720:4589;1798010907:4895;1798102252:5035;1798191803:5125;1798274181:5151;1798534011:5694
 S	Wolf 280	-24.6	-131.0	33.10	32.71	ce	1797188397	1796921917	0	3820	-1	0,0,0,0,0,0,0,0,0	1	1	0	17	VENTAJA BAJA	solo 4,7 sobre Nagii Union - dato de hace 15 dias: hay que visitarlo				|Expansion|	Caballeros de Sion:33.1;Nagii Union:28.4;Wolf 280 Partners:19.6;CHIMERA:13.7;Union of Wolf 280 Coali:4.2;Drug Empire of Wolf 280:1.0	1791049969:3418;1791809366:3353;1792705164:3271;1796921917:3310
 S	HIP 33282	-16.6	-123.9	30.80	31.10	c	1797622227	1797622227	0	9206	-1	0,0,0,0,0,0,0,0,0	1	1	0	18	VENTAJA BAJA	solo 6,8 sobre HIP 33282 Commodities - dato de hace 10 dias: hay que visitarlo				Expansion||	Caballeros de Sion:30.8;HIP 33282 Commodities:24.0;Quaqu Federal Group:16.3;Official HIP 33282 Firs:10.3;HIP 33282 Creative Netw:8.1;HIP 33282 Future:6.1;HIP 33282 Mafia:4.4	1790274542:3166;1791151575:3195;1793988653:3218;1795044967:3208;1796517447:3110;1797622227:3080
 S	Wolf 258	15.4	-98.3	11.56	11.36	e	1798462897	1798406521	1798492890	40	40	0,39,22,38,24,1,0,0,0	1	1	0	19	ACTIVIDAD INUSUAL	39 pilotos ayer (media 12,1)				|Expansion|	Sirius Special Forces:71.9;Caballeros de Sion:11.6;Wolf 258 Dynasty:8.1;Wolf 258 Dynamic Corpor:3.7;Wolf 258 Silver Organis:2.8;Co-op of Wolf 258:1.9	1790553274:1300;1791375243:1282;1792465350:1148;1796932202:1137;1798408980:1156

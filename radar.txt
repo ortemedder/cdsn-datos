@@ -1,4 +1,4 @@
-V	1	1798512126	1798481168	1798567568
+V	1	1798513031	1798481168	1798567568
 N	1798489634	PM	Guerra igualada en Tucanae Sector HR-W d1-68 y Polecteri; dia decisivo en Ngargambo
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -36,8 +36,8 @@ P	Tucanae SU-O b6-0	14	0
 P	Tucanae WA-N b7-2	14	0
 P	Col 285 MZ-D b13-0	11	0
 P	Tucanae TU-O b6-0	10	0
+P	BD+47 1285	8	0
 P	Tucanae SU-O b6-4	8	0
-P	BD+47 1285	7	0
 P	Hyades XV-L b8-3	7	0
 P	BD+44 1353	7	0
 P	Tucanae HH-V c2-12	5	0
@@ -49,10 +49,10 @@ P	HIP 33282	10	0
 P	Windumu	8	0
 P	Ac Yanyamam	8	0
 P	Skang	8	0
-P	Kamilagro	7	0
+P	Kamilagro	8	0
 P	Koamul	7	0
-P	HIP 31143	7	0
 P	Tastis	7	0
+P	HIP 31143	7	0
 P	Lati	7	0
 P	Diaguthivar	6	0
 P	Kher	5	0
@@ -66,7 +66,7 @@ S	Condharwal	-15.1	-81.2	25.25	25.05	ce	1798498059	1798410590	0	4846	-1	0,3,1,0,
 S	Trianguli SU-O a6-1	33.1	-57.1	44.22	44.83	ce	1798315584	1798270078	1798377540	6754	539	0,0,0,3,0,0,0,0,0	2	4	0	6	VENTAJA BAJA	solo 6,6 sobre Sirius Corporation				|Expansion|	Caballeros de Sion:44.2;Sirius Corporation:37.6;East India Company:18.1	1792361271:4782;1792434324:4802;1793245852:4716;1794079598:4523;1795389973:4473;1796048575:4335;1796548777:4406;1796951628:4077;1797459511:4483;1798270078:4422
 S	Tucanae HR-W d1-68	38.8	215.3	37.86	40.70	cea	1798502558	1798439186	1798501980	305	119	3,52,75,72,67,0,14,6,37	2	2	1	7	EMPATE - COLABORA!	Guerra contra Natural Atese Front - dia 1/7 - 0-0	0,0,1		Pippin Installation	Guerra|Expansion|	Natural Atese Front:37.9;Caballeros de Sion:37.9;Atese Industries:24.3	1797214466:6010;1797362928:6120;1797788706:5990;1797817945:6060;1797931772:5690;1798052791:5560;1798164730:5220;1798261768:4600;1798402581:4070;1798439186:3786
 S	Polecteri	-20.5	-142.5	9.20		ea	1798396567	0	0	-1	-1	0,0,11,0,0,0,0,0,0	2	2	1	8	EMPATE - COLABORA!	Guerra contra Polecteri Fortune Company - dia >=2/7 - 0-0	0,0,2			Guerra|Expansion|	Nagii Union:62.8;Polecteri Fortune Compa:9.2;Caballeros de Sion:9.2;Polecteri Justice Party:7.8;Independence Separatist:4.9;Left Party of Polecteri:3.5;Polecteri Bureau:2.6	1798389530:920
-S	Parrot's Head PS-T b3-3	61.2	975.4	48.50	49.00	ce	1798512098	1798512098	1798566000	541	541	1,6,3,0,0,0,0,0,0	1	1	0	9	ACTIVIDAD INUSUAL	6 pilotos ayer (media 0,4)				|Expansion|	Caballeros de Sion:48.5;The Fatherhood:27.4;The Guild of Sefry:19.7;The Dukes of Mikunn:4.3	1793126694:4759;1795975642:4774;1796564667:4860;1798432352:4900;1798512098:4850
+S	Parrot's Head PS-T b3-3	61.2	975.4	48.50	49.00	ce	1798512098	1798512098	1798566000	541	541	3,6,3,0,0,0,0,0,0	1	1	0	9	ACTIVIDAD INUSUAL	6 pilotos ayer (media 0,4)				|Expansion|	Caballeros de Sion:48.5;The Fatherhood:27.4;The Guild of Sefry:19.7;The Dukes of Mikunn:4.3	1793126694:4759;1795975642:4774;1796564667:4860;1798432352:4900;1798512098:4850
 S	Tucanae VP-O b6-0	58.3	202.6	33.40	30.64	c	1795885213	1795885213	0	7613	-1	0,0,0,0,0,0,0,0,0	1	1	0	10	VENTAJA BAJA	por detras de Atese Industries por 24,6 puntos - dato de hace 30 dias: hay que visitarlo				||Expansion	Atese Industries:58.0;Caballeros de Sion:33.4;Atese Labour:8.6	1790517845:3407;1791325358:3247;1794971609:3064;1795885213:3340
 S	SPOCS 253	-15.4	-83.8	14.49	13.68	ep	1798395310	1798395310	1798494630	646	92	0,0,1,1,2,1,0,0,0	1	1	2	11	SIN CONFIRMAR	Elecciones contra SPOCS 253 Free - dato de hace 1 dia: ya debio empezar, hay que visitarlo	0,0,0		Dibrova Chemical Hub	|Expansion,Elecciones|	Flotta Stellare:43.3;SPOCS 253 Free:14.5;Caballeros de Sion:14.5;SPOCS 253 Constitution:9.8;SPOCS 253 Central Compa:9.1;SPOCS 253 Federal Indus:7.2;SPOCS 253 Crew:1.7	1796919002:1283;1797135618:1292;1797400115:1300;1797595349:1280;1797683362:1260;1797783062:1271;1798109780:1381;1798207055:1360;1798317701:1368;1798395310:1449
 S	Diaguthivar	-8.7	-108.4	10.60	5.30	a	1797930096	1797927541	0	1477	-1	0,0,0,0,0,0,0,11,0	1	1	1	12	SIN CONFIRMAR	Guerra contra Diaguthivar Industry - dato de hace 6 dias: ya debio terminar, hay que visitarlo	0,0,7	ganar = victoria - perder = derrota - sin resultado = empate	Ramaswamy Enterprise	Expansion,Guerra||	Sirius Special Forces:62.0;Diaguthivar Industry:10.6;Caballeros de Sion:10.6;Beasts of Bestia:8.1;Diaguthivar Dynasty:4.5;Apadecavi Blue General:3.2;Diaguthivar Gold Crew:1.0	1790887352:560;1792936161:541;1794160512:532;1797534496:530;1797927541:1060

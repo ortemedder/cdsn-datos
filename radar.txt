@@ -1,4 +1,4 @@
-V	1	1798584537	1798570206	1798656606
+V	1	1798585442	1798570206	1798656606
 N	1798578350	PM	Dos guerras empatadas a 0-0 piden combate: Tucanae Sector HR-W d1-68 y HIP 37216
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -34,8 +34,8 @@ P	Tucanae SU-O b6-0	15	0
 P	Tucanae WA-N b7-2	15	0
 P	Col 285 MZ-D b13-0	12	0
 P	Tucanae TU-O b6-0	11	0
-P	Tucanae SU-O b6-4	8	0
 P	BD+47 1285	8	0
+P	Tucanae SU-O b6-4	8	0
 P	Hyades XV-L b8-3	8	0
 P	BD+44 1353	8	0
 P	Tucanae HH-V c2-12	6	0
@@ -44,7 +44,7 @@ P	Col 285 DR-V d2-45	189	0
 P	Celticassag	23	0
 P	HIP 33282	11	0
 P	Windumu	9	0
-P	Ac Yanyamam	8	0
+P	Ac Yanyamam	9	0
 P	Skang	8	0
 P	Koamul	8	0
 P	Tastis	8	0
@@ -79,7 +79,7 @@ S	HIP 102444	62.5	292.2	56.94	51.51	ce	1798578773	1798534011	1798571250	324	18	1
 S	HIP 33282	-16.6	-123.9	30.80	31.10	c	1797622227	1797622227	0	9206	-1	0,0,0,0,0,0,0,0,0	1	1	0	21	VENTAJA BAJA	solo 6,8 sobre HIP 33282 Commodities - dato de hace 11 dias: hay que visitarlo				Expansion||	Caballeros de Sion:30.8;HIP 33282 Commodities:24.0;Quaqu Federal Group:16.3;Official HIP 33282 Firs:10.3;HIP 33282 Creative Netw:8.1;HIP 33282 Future:6.1;HIP 33282 Mafia:4.4	1790274542:3166;1791151575:3195;1793988653:3218;1795044967:3208;1796517447:3110;1797622227:3080
 S	Ngargambo	15.2	-119.8	9.87	11.88	e	1798507555	1798492137	1798515750	708	394	1,1,11,0,1,2,0,0,2	1	1	2	22	EMPATE	Elecciones contra Co-op of Ngargambo - terminada 0-0 - conservamos Koontz Installation	0,0,0		Koontz Installation	|Expansion|Elecciones	Sirius Special Forces:64.0;Co-op of Ngargambo:13.9;Caballeros de Sion:9.9;Raiders of Ngargambo:4.9;Ngargambo Power Systems:4.1;Ngargambo Pro-Independe:3.3	1790244578:490;1794776934:460;1794824325:519;1797108860:740;1797550490:739;1797879053:1188;1798492137:987
 S	Hidatsa	-5.6	-111.1	6.68	6.78	e	1798503568	1798422693	1798512180	900	471	1,6,0,2,0,0,2,0,10	1	1	0	23	ACTIVIDAD INUSUAL	6 pilotos ayer (media 2,0)				|Expansion|	Sirius Special Forces:70.0;Hidatsa Liberals:14.7;Caballeros de Sion:6.7;Defence Party of Hidats:4.0;Hidatsa Services:3.3;Hidatsa Crimson Council:1.4	1792507862:1249;1792693924:1258;1792979933:1200;1793523941:1131;1794272922:731;1795948481:720;1796219659:709;1796559002:699;1797263851:679;1798422693:668
-S	Yin WO-A b1	-0.3	-89.0	14.47	13.59	ep	1798556265	1798554137	1798589430	532	176	3,3,0,2,3,0,4,0,1	1	1	2	24	SIN CONFIRMAR	Elecciones contra LP 254-27 Free - dato de hace 7 h: ya debio empezar, hay que visitarlo	0,0,0		Gaspardeportola Beacon	|Expansion,Elecciones|	LP 254-40 Co:41.3;LP 254-27 Free:14.5;Caballeros de Sion:14.5;THE AZGHARIE:12.8;Haraka Incorporated:9.9;Flotta Stellare:7.1	1795459004:1380;1795891585:1481;1795922626:1333;1796076769:1373;1796356435:1371;1797801243:1410;1798038541:1400;1798428588:1380;1798490297:1359;1798554137:1447
+S	Yin WO-A b1	-0.3	-89.0	14.47	13.59	ep	1798556265	1798554137	1798589430	532	176	3,3,0,2,3,0,4,0,1	1	1	2	24	SIN CONFIRMAR	Elecciones contra LP 254-27 Free - dato de hace 8 h: ya debio empezar, hay que visitarlo	0,0,0		Gaspardeportola Beacon	|Expansion,Elecciones|	LP 254-40 Co:41.3;LP 254-27 Free:14.5;Caballeros de Sion:14.5;THE AZGHARIE:12.8;Haraka Incorporated:9.9;Flotta Stellare:7.1	1795459004:1380;1795891585:1481;1795922626:1333;1796076769:1373;1796356435:1371;1797801243:1410;1798038541:1400;1798428588:1380;1798490297:1359;1798554137:1447
 S	Hyades RZ-N b7-5	-0.8	-117.7	8.02	8.21	e	1798472826	1798442286	0	4555	-1	0,7,0,0,0,0,0,0,4	1	1	0	25	ACTIVIDAD INUSUAL	7 pilotos ayer (media 0,6)				|Expansion|	Sirius Special Forces:62.6;Federal Liberal Command:21.3;Caballeros de Sion:8.0;Sarugh & Co:8.0	1790357955:692;1792608877:681;1792998899:721;1793565793:731;1795803944:852;1796751401:843;1797547096:840;1797718686:830;1797860136:821;1798442286:802
 S	Kamilagro	-24.7	-129.4	53.31	51.73	ce	1798576647	1797760495	0	1308	-1	21,0,0,0,0,0,0,0,1	1	3	0	26	ACTIVIDAD A FAVOR	21 pilotos hoy (media 0,0) y la influencia sube 1,6 puntos (gente propia o ayuda externa)				|Expansion|	Caballeros de Sion:53.3;Kamilagro Values Party:16.3;CHIMERA:11.8;Kamilagro Universal Gro:8.6;Privateer's Alliance:5.5;Traditional Kamilagro D:3.5;Kamilagro Organisation:1.0	1790379808:5059;1791476202:5119;1791898098:5168;1793466570:5173;1797603447:5331
 S	Wolf 258	15.4	-98.3	12.06	11.56	e	1798559861	1798559596	1798665690	805	40	4,39,22,38,24,1,0,0,0	1	3	0	27	ACTIVIDAD A FAVOR	39 pilotos ayer (media 12,1) y la influencia sube 0,5 puntos (gente propia o ayuda externa)				|Expansion|	Sirius Special Forces:71.1;Caballeros de Sion:12.1;Wolf 258 Dynasty:7.8;Wolf 258 Dynamic Corpor:3.8;Wolf 258 Silver Organis:3.4;Co-op of Wolf 258:1.8	1790553274:1300;1791375243:1282;1792465350:1148;1796932202:1137;1798408980:1156;1798559596:1206

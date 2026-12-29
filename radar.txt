@@ -1,4 +1,4 @@
-V	1	1798530223	1798481168	1798567568
+V	1	1798531128	1798481168	1798567568
 N	1798489634	PM	Guerra igualada en Tucanae Sector HR-W d1-68 y Polecteri; dia decisivo en Ngargambo
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -39,12 +39,13 @@ P	Tucanae SU-O b6-0	15	0
 P	Tucanae WA-N b7-2	15	0
 P	Col 285 MZ-D b13-0	12	0
 P	Tucanae TU-O b6-0	10	0
-P	Tucanae SU-O b6-4	8	0
 P	BD+47 1285	8	0
+P	Tucanae SU-O b6-4	8	0
 P	Hyades XV-L b8-3	7	0
 P	BD+44 1353	7	0
 P	Tucanae HH-V c2-12	6	0
 P	Col 285 PL-I b11-5	4	0
+P	Lyncis SI-T b3-0	3	0
 P	Col 285 DR-V d2-45	188	0
 P	Celticassag	23	0
 P	Wolf 280	15	0

@@ -1,6 +1,6 @@
 # Avisa al periódico de papel (repositorio cdsn-papel) de que toca hacer la edición.
 # El reloj de GitHub (schedule) llega tarde o se salta avisos, así que se mira cada vez que el escucha sube faccion.json (cada 15 min).
-# Solo lee: no cambia ningún dato de este repositorio. Avisa si falta la edición del día y hay parte nuevo, o si hay un SITREP FLASH sin edición.
+# El calendario está en config.json de cdsn-papel. Solo lee: no cambia ningún dato de este repositorio. Avisa si falta la edición del día y hay parte nuevo (hasta diaria_hasta), si es sábado y falta la semanal (desde semanal_desde), o si hay un SITREP FLASH sin edición.
 # Necesita el secreto PAPEL_TOKEN: un token de GitHub solo para cdsn-papel, con permiso «Actions: Read and write».
 name: papel
 on:
@@ -47,7 +47,12 @@ jobs:
           flash = [p for p in partes if p.get("edicion") == "FLASH"]
           motivo = ""
           hoy, hora = dia(ahora), datetime.datetime.now(MADRID).strftime("%H:%M")
-          if hoy not in hechas and normales and hora >= lee("cdsn-papel/main/config.json").get("hora", "07:00"):
+          cfg = lee("cdsn-papel/main/config.json")
+          a_su_hora = hoy not in hechas and hora >= cfg.get("hora", "07:00")
+          semanal = datetime.datetime.now(MADRID).weekday() == 5 and hoy >= cfg.get("semanal_desde", "9999")
+          if a_su_hora and semanal:
+              motivo = "toca la edición semanal"
+          elif a_su_hora and normales and hoy <= cfg.get("diaria_hasta", "9999"):
               diarias = [e["id"] for e in indice if e["tipo"] != "C"]
               ultimo = cuando(lee(f"cdsn-papel/main/ediciones/{diarias[-1]}.json")["parte"]) if diarias else 0
               t = cuando(normales[-1])

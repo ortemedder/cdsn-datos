@@ -1,4 +1,4 @@
-V	1	1798591779	1798570206	1798656606
+V	1	1798592684	1798570206	1798656606
 N	1798578350	PM	Dos guerras empatadas a 0-0 piden combate: Tucanae Sector HR-W d1-68 y HIP 37216
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -48,7 +48,7 @@ P	Celticassag	23	0
 P	HIP 33282	11	0
 P	Windumu	9	0
 P	Ac Yanyamam	9	0
-P	Skang	8	0
+P	Skang	9	0
 P	Koamul	8	0
 P	Tastis	8	0
 P	HIP 31143	8	0
@@ -80,7 +80,7 @@ S	Swoilz BM-C d34	47.6	268.1	7.21	11.01	p	1797994765	1797994765	1798050570	508	5
 S	HIP 102444	62.5	292.2	56.94	51.51	ce	1798578773	1798534011	1798571250	324	18	0,177,121,125,22,79,105,199,180	1	1	0	19	HUECO EN HISTORICO	Atese Camorra se retira (1,0 %) - ninguna expansion enemiga cerca, por ahora				|Expansion|	Caballeros de Sion:56.9;Natural Atese Front:25.1;Wolves of Jonai:17.0;Atese Camorra:1.0	1797228161:3443;1797321342:3487;1797708394:3888;1797873514:4569;1797927720:4589;1798010907:4895;1798102252:5035;1798191803:5125;1798274181:5151;1798534011:5694
 S	HIP 33282	-16.6	-123.9	30.80	31.10	c	1797622227	1797622227	0	9206	-1	0,0,0,0,0,0,0,0,0	1	1	0	20	VENTAJA BAJA	solo 6,8 sobre HIP 33282 Commodities - dato de hace 11 dias: hay que visitarlo				Expansion||	Caballeros de Sion:30.8;HIP 33282 Commodities:24.0;Quaqu Federal Group:16.3;Official HIP 33282 Firs:10.3;HIP 33282 Creative Netw:8.1;HIP 33282 Future:6.1;HIP 33282 Mafia:4.4	1790274542:3166;1791151575:3195;1793988653:3218;1795044967:3208;1796517447:3110;1797622227:3080
 S	Ngargambo	15.2	-119.8	9.87	11.88	e	1798507555	1798492137	1798515750	708	394	0,1,1,11,0,1,2,0,0	1	1	2	21	EMPATE	Elecciones contra Co-op of Ngargambo - terminada 0-0 - conservamos Koontz Installation	0,0,0		Koontz Installation	|Expansion|Elecciones	Sirius Special Forces:64.0;Co-op of Ngargambo:13.9;Caballeros de Sion:9.9;Raiders of Ngargambo:4.9;Ngargambo Power Systems:4.1;Ngargambo Pro-Independe:3.3	1790244578:490;1794776934:460;1794824325:519;1797108860:740;1797550490:739;1797879053:1188;1798492137:987
-S	Yin WO-A b1	-0.3	-89.0	14.47	13.59	ep	1798556265	1798554137	1798589430	532	176	0,3,3,0,2,3,0,4,0	1	1	2	22	SIN CONFIRMAR	Elecciones contra LP 254-27 Free - dato de hace 9 h: ya debio empezar, hay que visitarlo	0,0,0		Gaspardeportola Beacon	|Expansion,Elecciones|	LP 254-40 Co:41.3;LP 254-27 Free:14.5;Caballeros de Sion:14.5;THE AZGHARIE:12.8;Haraka Incorporated:9.9;Flotta Stellare:7.1	1795459004:1380;1795891585:1481;1795922626:1333;1796076769:1373;1796356435:1371;1797801243:1410;1798038541:1400;1798428588:1380;1798490297:1359;1798554137:1447
+S	Yin WO-A b1	-0.3	-89.0	14.47	13.59	ep	1798556265	1798554137	1798589430	532	176	0,3,3,0,2,3,0,4,0	1	1	2	22	SIN CONFIRMAR	Elecciones contra LP 254-27 Free - dato de hace 10 h: ya debio empezar, hay que visitarlo	0,0,0		Gaspardeportola Beacon	|Expansion,Elecciones|	LP 254-40 Co:41.3;LP 254-27 Free:14.5;Caballeros de Sion:14.5;THE AZGHARIE:12.8;Haraka Incorporated:9.9;Flotta Stellare:7.1	1795459004:1380;1795891585:1481;1795922626:1333;1796076769:1373;1796356435:1371;1797801243:1410;1798038541:1400;1798428588:1380;1798490297:1359;1798554137:1447
 S	Kamilagro	-24.7	-129.4	53.31	51.73	ce	1798576647	1797760495	0	1308	-1	0,21,0,0,0,0,0,0,0	1	3	0	23	ACTIVIDAD A FAVOR	21 pilotos ayer (media 0,0) y la influencia sube 1,6 puntos (gente propia o ayuda externa)				|Expansion|	Caballeros de Sion:53.3;Kamilagro Values Party:16.3;CHIMERA:11.8;Kamilagro Universal Gro:8.6;Privateer's Alliance:5.5;Traditional Kamilagro D:3.5;Kamilagro Organisation:1.0	1790379808:5059;1791476202:5119;1791898098:5168;1793466570:5173;1797603447:5331
 S	Hima	-15.2	-114.5	75.35	76.02	c	1798567642	1798441961	0	4901	-1	0,2,3,0,0,0,0,0,0	0	0	0	999						Expansion||	Caballeros de Sion:75.3;Hima Comms Network:8.0;Sirius Special Forces:8.0;CHIMERA:3.1;Hima Incorporated:2.7;Hima Co-operative:2.0;Cartel of Hima:1.0	1790441802:5918;1791533754:6401;1791540175:6504;1791921531:7211;1794514529:7542;1796463103:7545;1797179294:7602;1798441961:7535
 S	Kunuvii	-11.4	-107.1	66.80	66.70	c	1798567686	1798039992	0	1978	-1	0,1,0,0,0,0,0,1,0	0	0	0	999						Expansion||	Caballeros de Sion:66.8;Sirius Special Forces:17.2;People's Kunuvii Democr:6.7;Kunuvii Jet Comms Co:4.2;Kunuvii Pro-Independent:4.1;Posse of Kunuvii:1.0	1792283132:5291;1792706235:5356;1794272876:5191;1794985921:5729;1795972123:5793;1796322467:5827;1796651037:6410;1797154232:6550;1797361057:6670;1798039992:6680

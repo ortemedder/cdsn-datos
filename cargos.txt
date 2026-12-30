@@ -1,0 +1,41 @@
+# LOS CARGOS DE CABALLEROS DE SION
+# Lista única: de aquí salen la mancheta de La Crónica, el cuadro de mandos y «Conoce a tus mandos».
+# Para cambiar a alguien, mueve su línea debajo de otro cargo, o bórrala. Lo que empieza por # no se lee.
+#
+#   cargo: nombre en plural | nombre en singular     (los 4 primeros salen todos los días en la mancheta)
+#   Nombre | lo que se cuenta de esa persona         (sin texto no sale en «Conoce a tus mandos»)
+#
+# La foto es la de la web: miembros/nombre-con-guiones.jpg
+
+cargo: Almirante | Almirante
+Ortem Ed Der
+
+cargo: Segundos comandantes | Segundo comandante
+Kash Vega | Años de dedicación constante, sin ruido y sin faltar. Estuvo en las guerras de Burr y sigue estando hoy.
+Kerwin Len-Dao | Veterano de las guerras de Burr, con años de dedicación constante. Cuando el almirante no esté en el puente, la flota estará en buenas manos.
+
+cargo: Lugarteniente | Lugarteniente
+Korzo1957 | Sabiduría, paciencia y sensatez en quien se dedica a probar naves poniendo en riesgo su propia integridad. Si una nave vuelve entera de sus manos, es que está lista para la flota.
+
+cargo: Jefes de Operaciones | Jefe de Operaciones
+Baykko | Veterano de las guerras de Burr y experto ingeniero de taller. Lo que sale de sus manos corre más, pega más fuerte y aguanta mejor.
+CannaXplorer | Ingeniero de taller y maestro del vuelo libre, sin asistencia. Donde otros ven un asteroide, CannaXplorer ve una curva.
+Cero Patatero | Veterano de las guerras de Burr y experto ingeniero de taller. De sus manos salen naves que corren más, pegan más fuerte y aguantan mejor.
+Paco99 | Luchó en Burr como el que más, pero no nació para el estrés. Es nuestro piloto más pacífico, y recuerda a la flota que la galaxia también se puede disfrutar despacio.
+Piratemoon | Experto ingeniero de taller y alma de las veladas. Siempre con alegría y con un chiste a punto, incluso cuando los escudos dicen lo contrario.
+
+cargo: Consejo de Estado | Consejero de Estado
+Arikm Taylor | Líder de los primeros años, que marcó el rumbo cuando había que decidirlo todo. Compartió trinchera en las tres guerras de Burr.
+Iognaid Teller | Líder de los primeros años, de los que marcaron el rumbo cuando estaba todo por decidir. Defendió Burr en sus tres guerras.
+JaviRom | Embajador y gran explorador, que llevó nuestro nombre lejos y volvió para contarlo. También estuvo en las tres guerras de Burr.
+Jmalonso | Maestro en los años de la minería de asteroides. Fue pieza clave en la batalla por la conquista de Ndabangluya.
+Ripador | Maestro divulgador, que con sus contenidos enseñó el camino a muchos otros. También defendió Burr en sus tres guerras.
+
+cargo: Jefes de Escuadra | Jefe de Escuadra
+Gypsy1968 | Vive en tierras muy lejanas, pero nunca está lejos cuando hace falta una mano. Pregunta sin reparo todo lo que no sabe, y esa es la forma más rápida de acabar sabiendo más que nadie.
+MK1 El Padrino | Persigue Raxxla cuando otros ya la dan por perdida, y ha dado a esta escuadra historia, juego y sentido. Si algún día aparece, sabremos a quién preguntar.
+
+cargo: Capitanes de Sion | Capitán de Sion
+Gaston-B | Constructor de ocho de nuestros sistemas, viaje a viaje y carga a carga. Buena parte del mapa que hoy defendemos lleva su firma.
+Trueno_3400 | Constructor de siete de nuestros sistemas, viaje a viaje y carga a carga. Buena parte del mapa que hoy defendemos lleva su firma.
+Tzanquol | Constructor de siete de nuestros sistemas, viaje a viaje y carga a carga. Buena parte del mapa que hoy defendemos lleva su firma.

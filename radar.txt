@@ -1,4 +1,4 @@
-V	1	1798589063	1798570206	1798656606
+V	1	1798589970	1798570206	1798656606
 N	1798578350	PM	Dos guerras empatadas a 0-0 piden combate: Tucanae Sector HR-W d1-68 y HIP 37216
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -21,7 +21,7 @@ P	HIP 105541	71	0
 P	Tucanae RU-O b6-3	69	0
 P	Tucanae WA-N b7-3	67	0
 P	Col 285 FT-F b12-6	47	0
-P	Col 285 NY-Q c5-8	41	0
+P	Col 285 NY-Q c5-8	42	0
 P	Col 285 KE-E b13-0	39	0
 P	Col 285 DR-V d2-28	32	0
 P	Col 285 NQ-I b11-1	32	0
@@ -261,7 +261,7 @@ S	Lyncis XJ-R b4-3	-36.0	-118.7	7.76	8.37	e	1798552738	1797372494	0	197290	-1	0,
 S	Hyades VF-M b8-4	0.3	-95.2	7.10	6.90	e	1798429068	1798429068	0	2026	-1	0,0,3,0,0,1,0,0,0	0	0	0	999						|Expansion|	Flotta Stellare:54.9;Tastis Company:17.8;Revolutionary Furuhjelm:10.1;Flat Galaxy Society:10.1;Caballeros de Sion:7.1	1791400528:572;1791921856:512;1792002075:501;1792045363:491;1792414925:592;1793216455:582;1793537183:722;1793913414:701;1795792199:690;1798429068:710
 S	Lati	16.3	-91.7	7.02	7.21		1797863221	1797863221	1797916500	551	551	0,0,0,0,0,0,0,0,0	0	0	0	999						Expansion||	Green Party of BD+27 13:39.6;Lati One:21.1;BD+24 1451 Major Corpor:15.3;Lati Silver General Int:9.6;Caballeros de Sion:7.0;Aristocrats of Lati:5.5;Lati Gold Brotherhood:1.9	1790513666:374;1790678837:365;1791235415:335;1792287518:424;1792792918:474;1795342614:582;1795469105:573;1797289892:603;1797797058:721;1797863221:702
 S	Satvaneka	7.7	-115.1	6.99	7.19	e	1798390888	1798146536	0	4359	-1	0,0,0,2,0,3,1,0,0	0	0	0	999						|Expansion|	Flat Galaxy Society:60.6;Satvaneka Vision Inters:11.0;Satvaneka Incorporated:7.8;Caballeros de Sion:7.0;Revolutionary Satvaneka:6.8;Satvaneka Nationalists:4.8;Satvaneka Gold Ring:2.1	1794020611:920;1794444248:720;1798146536:699
-S	Hidatsa	-5.6	-111.1	6.68	6.78	e	1798503568	1798422693	1798512180	900	471	0,1,6,0,2,0,0,2,0	0	0	0	999						|Expansion|	Sirius Special Forces:70.0;Hidatsa Liberals:14.7;Caballeros de Sion:6.7;Defence Party of Hidats:4.0;Hidatsa Services:3.3;Hidatsa Crimson Council:1.4	1792507862:1249;1792693924:1258;1792979933:1200;1793523941:1131;1794272922:731;1795948481:720;1796219659:709;1796559002:699;1797263851:679;1798422693:668
+S	Hidatsa	-5.6	-111.1	6.68	6.78		1798589105	1798422693	1798512180	900	471	2,1,6,0,2,0,0,2,0	0	0	0	999						Expansion||	Sirius Special Forces:70.0;Hidatsa Liberals:14.7;Caballeros de Sion:6.7;Defence Party of Hidats:4.0;Hidatsa Services:3.3;Hidatsa Crimson Council:1.4	1792507862:1249;1792693924:1258;1792979933:1200;1793523941:1131;1794272922:731;1795948481:720;1796219659:709;1796559002:699;1797263851:679;1798422693:668
 S	Runab	-18.9	-114.8	6.19	6.09	e	1798487811	1798311080	0	6359	-1	0,0,1,0,1,0,0,0,0	0	0	0	999						|Expansion|	Barons of Runab:44.4;Revolutionary Eluskapu:18.4;Social Runab Progressiv:12.8;Celticassag Jet Bridge:10.5;Caballeros de Sion:6.2;Runab Company:5.9;Runab Purple Crew:1.9	1790435170:609;1798311080:619
 S	Torenai	-17.7	-135.9	6.08	4.38	e	1798384317	1798384317	0	4938	-1	0,0,0,1,0,0,0,0,0	0	0	0	999						|Expansion|	Sirius Special Forces:46.4;Independents of Torenai:15.2;Torenai Public Exchange:11.5;New Torenai Dominion:11.5;Torenai Party:9.4;Caballeros de Sion:6.1	1768648501:1403;1790362207:360;1790409357:350;1796955943:318;1797380622:438;1798384317:608
 S	Yin ZU-Y b3	-5.1	-82.4	5.93		e	1798556318	1797635609	0	10778	-1	0,3,0,0,0,0,0,0,0	0	0	0	999						|Expansion|	THE AZGHARIE:41.3;Order of Enblackenment:18.3;New Pilots Initiative:11.0;LP 254-27 Free:8.1;Furuhjelm II-432 Camorr:7.8;LP 254-40 Co:7.6;Caballeros de Sion:5.9	1791475702:595;1793205961:593

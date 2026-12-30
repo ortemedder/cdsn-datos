@@ -1,4 +1,4 @@
-V	1	1798607166	1798570206	1798656606
+V	1	1798608073	1798570206	1798656606
 N	1798578350	PM	Dos guerras empatadas a 0-0 piden combate: Tucanae Sector HR-W d1-68 y HIP 37216
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510

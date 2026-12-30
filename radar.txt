@@ -1,4 +1,4 @@
-V	1	1798600832	1798570206	1798656606
+V	1	1798601736	1798570206	1798656606
 N	1798578350	PM	Dos guerras empatadas a 0-0 piden combate: Tucanae Sector HR-W d1-68 y HIP 37216
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -37,8 +37,8 @@ P	Tucanae SU-O b6-0	15	0
 P	Tucanae WA-N b7-2	15	0
 P	Col 285 MZ-D b13-0	12	0
 P	Tucanae TU-O b6-0	11	0
-P	BD+47 1285	9	0
 P	Tucanae SU-O b6-4	9	0
+P	BD+47 1285	9	0
 P	Hyades XV-L b8-3	8	0
 P	BD+44 1353	8	0
 P	Tucanae HH-V c2-12	7	0
@@ -51,8 +51,8 @@ P	Windumu	9	0
 P	Ac Yanyamam	9	0
 P	Skang	9	0
 P	Koamul	8	0
-P	Tastis	8	0
 P	HIP 31143	8	0
+P	Tastis	8	0
 P	Lati	8	0
 P	Diaguthivar	7	0
 P	Kher	6	0

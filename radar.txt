@@ -1,4 +1,4 @@
-V	1	1798666902	1798654883	1798741283
+V	1	1798667806	1798654883	1798741283
 N	1798662530	PM	Tres guerras empatadas en Tucanae Sector HR-W d1-68, HIP 37216 y Polecteri: sin combate no las ganamos
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -35,8 +35,8 @@ P	Tucanae SU-O b6-0	16	0
 P	Tucanae WA-N b7-2	16	0
 P	Col 285 MZ-D b13-0	13	0
 P	Tucanae TU-O b6-0	12	0
-P	Tucanae SU-O b6-4	9	0
 P	BD+47 1285	9	0
+P	Tucanae SU-O b6-4	9	0
 P	Hyades XV-L b8-3	9	0
 P	BD+44 1353	9	0
 P	Tucanae HH-V c2-12	7	0

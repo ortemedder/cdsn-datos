@@ -28,6 +28,9 @@ jobs:
       - name: Apuntar las novedades del astillero (astillero.json, 🔔 Novedades del concesionario)
         continue-on-error: true
         run: python3 -B tools/astillero.py
+      - name: Apuntar el día en el histórico común (evolucion.json, pestaña Evolución)
+        continue-on-error: true
+        run: python3 -B tools/evolucion.py
       - name: Preparar radar.txt (lo que pinta el radar de la pantalla, con estas mismas alertas)
         continue-on-error: true
         run: python3 -B tools/radar.py
@@ -38,6 +41,7 @@ jobs:
           git add alertas.json noticias_extra.json codice.json
           [ -f astillero.json ] && git add astillero.json
           [ -f radar.txt ] && git add radar.txt
+          [ -f evolucion.json ] && git add evolucion.json
           git diff --cached --quiet && { echo "Sin cambios"; exit 0; }
           git commit -q -m "Alertas $(date -u +%d/%m/%Y\ %H:%M)"
           for i in 1 2 3 4 5; do

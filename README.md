@@ -11,6 +11,9 @@
 ## Alertas
 `tools/alertas.py` + `.github/workflows/alertas.yml`: calcula `alertas.json` (lo leen la web, el radar y el parte) cada vez que cambia `faccion.json` o una lista a mano. En `operaciones.txt` y `ordenes.txt`, «hasta DD/MM» sin año es la fecha más cercana al día en que se escribe la línea; para más de 6 meses, poner el año (DD/MM/AAAA). Una operación sin fecha dura 7 días. El campo `eddn` dice cuántos mensajes de toda la red han llegado desde la subida anterior (`n`, en `min` minutos) y el último dato en que llegaban (`ult`).
 
+## Histórico común
+`tools/evolucion.py` (dentro de `alertas.yml`) apunta en `evolucion.json` un resumen por día (UTC): sistemas (`n`), controlados (`c`) y alertas (`a`, sin las expansiones leves que van juntas). Es la gráfica de la pestaña Evolución de la web, igual para todos. Los días del 25/11/2026 al 31/12/2026 se recuperaron del historial de git; antes de esa fecha el escucha aún estaba descubriendo los sistemas y la cuenta no vale. Las alertas empiezan el 27/11/2026.
+
 ## Radar de la pantalla
 `tools/radar.py` (dentro de `alertas.yml`) escribe `radar.txt`, un resumen de unos 70 KB para el radar ESP32 (repo `radar-cdsn`, v3.9 o posterior): todos los sistemas con las alertas de `alertas.json`, los que hay que visitar, los cambios desde el último tick, el titular del SITREP y la señal de la sonda. El formato está explicado al principio del script. En `radar_config.json` se cambian las horas de pantalla en negro sin instalar nada en el radar.
 

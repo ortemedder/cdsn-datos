@@ -1,4 +1,4 @@
-V	1	1798705810	1798654883	1798741283
+V	1	1798706714	1798654883	1798741283
 N	1798662530	PM	Tres guerras empatadas en Tucanae Sector HR-W d1-68, HIP 37216 y Polecteri: sin combate no las ganamos
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510

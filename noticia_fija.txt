@@ -177,7 +177,6 @@ Veritas est vita. Fly safe. o7
 ---
 NUEVOS MANDOS PARA UNA FLOTA QUE CRECE
 img: comunicados/nombramientos1226-20261230.jpg
-[fijo]
 
 El almirante Ortem Ed Der anuncia los nombramientos de Caballeros de Sion.
 
@@ -230,5 +229,61 @@ A TODOS LOS DEMÁS
 Un cargo no hace mejor a nadie: solo reparte el trabajo. Detrás de cada nombre de esta lista hay muchos otros que vuelan, combaten, comercian y exploran cada semana. Esta escala está viva, y siempre habrá sitio para quien quiera dar un paso al frente.
 
 Enhorabuena, comandantes. Y ahora, a trabajar.
+
+Veritas est vita. Fly safe. o7
+---
+CABALLEROS DE SION DESPIDE 3312 CON 73 SISTEMAS Y 36 VICTORIAS
+img: comunicados/explanada1226-20261231.jpg
+img: comunicados/obeliscocmdr1226-20261231.jpg
+img: comunicados/obeliscosistemas1226-20261231.jpg
+[fijo]
+
+El almirante Ortem Ed Der hace balance del año y anuncia que la Reserva de Honor está en preparación.
+
+CUARTEL GENERAL, PHILLIPS HUB (BENAPUS). 31 de diciembre de 3312. Se apagan las luces de la sala de reuniones y se encienden las del hangar. Antes de brindar, toca mirar atrás.
+
+EL AÑO EN CIFRAS
+
+Caballeros de Sion cierra el año con 73 sistemas bajo su control y presencia en 210. En los que controlamos viven más de 21.000 millones de personas.
+
+En estos doce meses hemos ganado el control de al menos nueve sistemas y perdido el de dos. Se nos vio en 157 guerras y elecciones. De las que se conoce el final, 36 fueron victorias, 33 empates y 23 derrotas.
+
+Estas cifras salen de lo que nuestros pilotos y los de toda la galaxia comparten a través de EDDN, y del plugin propio para EDMC que tenemos en desarrollo. Lo que nadie vio no consta, así que seguro que la historia real es aún mejor.
+
+A partir de ahora será distinto. Con los datos que incorporamos a diario, la información de cada día será cada vez más precisa: sabremos antes dónde hacemos falta y contaremos mejor lo que logramos. El balance de 3313 no tendrá tantos huecos.
+
+Cada comandante que comparte sus datos enciende una luz más en el mapa. Quien quiera ayudar puede instalar el plugin desde la pestaña Descargas de nuestra web.
+
+LAS CONQUISTAS DEL AÑO
+
+El 5 de febrero, Parrot's Head Sector PS-T b3-3 cayó en las urnas por 4 a 0 frente a The Fatherhood. El 27 de abril llegó Hyades Sector ND-S c4-15, también por 4 a 0 y esta vez con las armas, contra Wathiparian Power Corp. En octubre ganamos HIP 105541 a Atese Camorra, y en noviembre, Parrot's Head Sector DQ-Y c9 en otras elecciones.
+
+El 19 de diciembre, HIP 102444: once días después de llegar, 4 a 0 a Wolves of Jonai, y Meitner Enterprise y el sistema pasaron a ser nuestros.
+
+LA REMONTADA DE SWOILZ HE-D C1-13
+
+Si hay que quedarse con una sola batalla, es esta. El 15 de octubre teníamos allí un 13 % de influencia y Natural Atese Front, un 60 %. Diez días después les ganábamos la guerra. El 1 de noviembre rozábamos el 80 %. Hoy ese sistema, de 131 millones de habitantes, es nuestro.
+
+UNA PROMESA CUMPLIDA
+
+Ortem Ed Der llegó a Caballeros de Sion el 24 de octubre de 3303. El 18 de mayo de 3306, ARIKM TAYLOR le confió el mando y lo hizo almirante. Así fue en la práctica, aunque no en los registros: las normas de Frontier no permitían entonces cambiar de líder.
+
+Cuando esas normas cambiaron, el azar puso el mando en manos de KERWIN LEN-DAO. Pudo quedárselo. En noviembre se lo entregó a Ortem, cumpliendo el deseo de Taylor, más de seis años después. Hay gestos que explican una escuadra mejor que cualquier victoria.
+
+UN AÑO TAMBIÉN DE PUERTAS ADENTRO
+
+En noviembre nacieron nuestra web y La Crónica de Sion, y Rey Rivers, piloto de escolta de TRUENO_3400, alcanzó el rango de Élite en Combate. En diciembre llegó el plugin propio de la flota y lanzamos la sonda que busca Raxxla.
+
+LA RESERVA DE HONOR
+
+Esta semana hemos presentado el Consejo de Estado y los nuevos mandos de la flota, y seguimos pendientes de nuevas incorporaciones.
+
+También está en preparación la Reserva de Honor, para los comandantes que sirvieron bajo esta bandera y ahora siguen otras rutas. La presentaremos más adelante, con la calma que merece. No será una despedida: siguen siendo Caballeros de Sion, y para ellos también habrá siempre luz en el muelle.
+
+LO QUE VIENE
+
+El año no termina en calma: quedan frentes abiertos y hacen falta pilotos de combate. El reto de 3313 es defender lo ganado y repartir mejor el esfuerzo. Lo haremos como siempre: juntos.
+
+Gracias a todos, a los que están y a los que estuvieron. Feliz año nuevo, comandantes.
 
 Veritas est vita. Fly safe. o7

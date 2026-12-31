@@ -1,4 +1,4 @@
-V	1	1798714858	1798654883	1798741283
+V	1	1798715762	1798654883	1798741283
 N	1798662530	PM	Tres guerras empatadas en Tucanae Sector HR-W d1-68, HIP 37216 y Polecteri: sin combate no las ganamos
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -26,7 +26,7 @@ P	Col 285 FT-F b12-4	99	0
 P	HIP 105541	72	0
 P	Tucanae RU-O b6-3	70	0
 P	Tucanae WA-N b7-3	68	0
-P	Col 285 FT-F b12-6	48	0
+P	Col 285 FT-F b12-6	49	0
 P	Col 285 NY-Q c5-8	43	0
 P	Col 285 KE-E b13-0	40	0
 P	Col 285 DR-V d2-28	33	0

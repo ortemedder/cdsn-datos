@@ -1,4 +1,4 @@
-V	1	1798783634	1798740278	1798826678
+V	1	1798784538	1798740278	1798826678
 N	1798748477	PM	Guerra en Tucanae Sector HR-W d1-68 empatada a 37,9 % y caida de 8,8 en Catun
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510
@@ -50,7 +50,7 @@ P	Hyades UF-M b8-0	5	0
 P	Hyades AC-K b9-6	4	0
 P	Col 285 VD-R c5-10	3	0
 P	Col 285 DR-V d2-45	191	0
-P	Celticassag	25	0
+P	Celticassag	26	0
 P	HIP 33282	13	0
 P	Windumu	11	0
 P	Ac Yanyamam	11	0

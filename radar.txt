@@ -1,4 +1,4 @@
-V	1	1798787251	1798740278	1798826678
+V	1	1798788155	1798740278	1798826678
 N	1798748477	PM	Guerra en Tucanae Sector HR-W d1-68 empatada a 37,9 % y caida de 8,8 en Catun
 X	1798261429	Un callejon sin salida tambien es un mapa: ahora sabemos donde no hay que volver a mirar.
 O	30	510

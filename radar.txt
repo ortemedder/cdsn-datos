@@ -1,4 +1,4 @@
-V	1	1798864159	1798827076	1798913476
+V	1	1798865066	1798827076	1798913476
 N	1798835353	PM	Ndabangluya y Catun bajo presion, y HIP 37216 a un dia de ganar
 X	1798863279	Si la Rueda no gira, la engrasamos nosotros. Y mientras tanto, se sigue buscando.
 O	30	510
@@ -18,6 +18,7 @@ C	HIP 101655	50.5	+1.4
 C	HIP 107328	24.1	-1.2
 C	Hyades SU-N b7-5	49.5	+1.1
 C	HIP 102444	57.9	+1.0
+P	Pirawoth	3	1
 P	Tucanae WA-N b7-0	244	0
 P	Tucanae SU-O b6-1	189	0
 P	Synuefe UL-C c29-17	146	0
@@ -37,7 +38,7 @@ P	Col 285 RZ-O c6-25	22	0
 P	Ceti DV-Y b0	21	0
 P	Tucanae SU-O b6-0	19	0
 P	Tucanae WA-N b7-2	18	0
-P	Col 285 MZ-D b13-0	15	0
+P	Col 285 MZ-D b13-0	16	0
 P	Tucanae TU-O b6-0	14	0
 P	Tucanae SU-O b6-4	12	0
 P	Tucanae HH-V c2-12	10	0
@@ -58,7 +59,7 @@ P	Diaguthivar	10	0
 P	Torenai	5	0
 P	BD+27 881	5	0
 P	Arietis CQ-Y d60	5	0
-P	LP 254-40	3	0
+P	LP 254-40	4	0
 P	Lyncis XJ-R b4-3	3	0
 S	Ndabangluya	2.8	-103.2	49.95	51.49	c	1798833483	1798807330	1798857060	374	47	0,27,9,4,10,7,7,12,9	2	4	0	0	PROBABLE POWERPLAY	27 pilotos ayer (media 8,3) y la influencia baja 1,5 puntos - 10 portanaves y Powerplay de Aisling Duval (refuerzo 2972 / socavami				Expansion||	Caballeros de Sion:50.0;Sirius Special Forces:27.8;Natural Ndabangluya Lea:6.2;Ndabangluya Independent:5.6;League of Ndabangluya L:4.6;Ndabangluya Corp.:4.6;Ndabangluya Blue Organi:1.4	1798011195:5353;1798168752:5487;1798223876:5413;1798309094:5383;1798341525:5353;1798518520:5199;1798557584:5218;1798618255:5258;1798687697:5149;1798807330:4995
 S	Catun	-4.7	-105.1	56.42	59.40	c	1798849974	1798760760	1798846890	11	7	7,45,38,8,16,32,5,22,17	2	4	0	1	BAJADA	-3,0 desde ayer - * bastion				Auge,Expansion||	Caballeros de Sion:56.4;Sirius Special Forces:10.9;Catun PLC:9.2;Catun Mafia:6.4;Escuadron Centinelas:6.3;Catun Resistance:5.9;New Catun First:4.9	1797995409:6383;1798103740:6508;1798231498:6620;1798297982:6736;1798360727:6802;1798439774:6879;1798504609:7276;1798588171:6819;1798681153:5940;1798761427:5642

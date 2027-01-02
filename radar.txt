@@ -1,4 +1,4 @@
-V	1	1798876826	1798827076	1798913476
+V	1	1798877730	1798827076	1798913476
 N	1798835353	PM	Ndabangluya y Catun bajo presion, y HIP 37216 a un dia de ganar
 X	1798863279	Si la Rueda no gira, la engrasamos nosotros. Y mientras tanto, se sigue buscando.
 O	30	510
@@ -50,6 +50,7 @@ P	Col 285 JZ-D b13-1	4	0
 P	Tascheter BQ-Y c18	4	0
 P	Parrot's Head PS-T b3-3	4	0
 P	Hyades DW-V c2-14	4	0
+P	Lyncis SI-T b3-0	3	0
 P	Col 285 DR-V d2-45	192	0
 P	Celticassag	27	0
 P	HIP 33282	14	0

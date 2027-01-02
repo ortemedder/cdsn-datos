@@ -1,6 +1,53 @@
 {
  "busquedas": [
   {
+   "fecha": "2027-01-02",
+   "hora": "05:14",
+   "modo": "auto",
+   "modelo": "sonnet",
+   "coste": 0.38,
+   "lote_id": "msgbatch_01RKh1qc9QzyZpg1ZVUxBzWm",
+   "consultas": [
+    "Rackham's Peak Raxxla",
+    "Elite Dangerous Raxxla reddit",
+    "The Quest To Find Raxxla forum",
+    "Raxxla Elite Dangerous news",
+    "Guardian obelisks undiscovered locations Raxxla",
+    "Maelstrom Titans Raxxla investigation",
+    "Raxxla Dark Wheel spokes Smoke Fumus Sphaukuia PQ-J c23-B",
+    "Order of Twelve Elite Dangerous Raxxla",
+    "Raxxla January 2027",
+    "Raxxla Elite Dangerous Law & Disorder clue",
+    "Elite Dangerous Dark Wheel station Law & Disorder Raxxla",
+    "Raxxla Frontier Braben Law & Disorder",
+    "Flyue Phoe DD-M c10-23",
+    "Blau Phoea LJ-W b19-10"
+   ],
+   "lecturas": [
+    "https://www.elitedangerous.com/news",
+    "https://community.elitedangerous.com/galnet",
+    "https://www.reddit.com/r/EliteDangerous/search/?q=raxxla&sort=new",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest",
+    "https://old.reddit.com/r/EliteDangerous/search?q=raxxla&restrict_sr=on&sort=new&t=month",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/page-1545",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/page-1546",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/page-1547"
+   ],
+   "propuestas": [
+    {
+     "como": "actualiza",
+     "titular": "Lo que se discute ahora en el foro de Frontier",
+     "tipo": "",
+     "fuentes": [
+      "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest"
+     ],
+     "resumen": "En la última página del hilo que pude abrir (sin fechas visibles, así que no se puede asegurar que sea de estos 8 días) se comenta una coincidencia: seis sistemas cercanos, todos en los Old Worlds salvo Gurney Slade, tienen planetas con la misma masa y el mismo radio. Un usuario señala que rodean un sistema de ingeniero. Otro replica que cualquier grupo de seis sistemas con un ingeniero puede decir lo mismo. La explicación más defendida es un copia y pega de definiciones de planetas hecho a mano: cinco de los seis sistemas fueron colocados en coordenadas concretas, y Gurney Slade podría ser el procedural original del que se copió el planeta. Se propuso comprobar si comparten casilla (boxel) deshaciendo el ID de sistema. Otro jugador respondió que no hace falta: separados más de 10 años luz en dos de los tres ejes, no pueden estar en la misma casilla de tipo a-mass. Es especulación, sin relación demostrada con Raxxla. Otro jugador, que dice llevar semanas en la Norma Expanse junto al bloqueo del sector Dryman, vuelve a pedir que Polaris muestre en el juego un texto como el de LFT 509 («sistema bloqueado por la Federación de Pilotos, sin permisos»), para que nadie crea que hay un método secreto para obtener el permiso. Afirma que un ticket de soporte de Frontier decía que no hay diferencia. Por último, alguien defiende que las interpretaciones de las novelas, aunque no aporten nada concreto, siguen siendo teoría nueva, y otro responde que no hay nada nuevo.",
+     "destino": "actualiza «Lo que se discute ahora en el foro de Frontier»"
+    }
+   ],
+   "texto": "Empiezo abriendo las páginas fijas.**Páginas abiertas y lo que vi**\n- **Hilo «The Quest To Find Raxxla» (/latest):** abre, pero sin fechas ni números de mensaje visibles. Hay una discusión sobre seis sistemas de los Old Worlds con planetas de igual masa y radio. También hay un debate sobre el texto de los sistemas con permiso bloqueado, como Polaris, y alguna teoría sobre las novelas. No puedo confirmar que esos mensajes sean de los últimos 8 días.\n- **Reddit (old.reddit.com y www.reddit.com):** las dos direcciones fueron rechazadas por la herramienta (url_not_allowed). No pude ver nada de Reddit.\n- **Galnet:** abre, pero la copia solo llega a febrero de 3311 (febrero de 2025). No hay nada sobre Raxxla.\n- **elitedangerous.com/news:** abre, pero la copia es antigua (la actualización 3.3 de Trailblazers). No hay nada de Raxxla.\n- **Búsquedas:** hice una tanda sobre Raxxla, los radios de Smoke Fumus, la Orden de los Doce, Rackham's Peak, los obeliscos y los Titanes. Los resultados eran todos antiguos o ya conocidos, y radioraxxla.com solo trae notas de parche. Después se agotó el límite de herramientas, así que no pude hacer las búsquedas de los tres sistemas de Smoke Fumus ni ninguna más.\n- **Radios de la Rueda Oscura** (Sphaukuia PQ-J c23-B, Flyue Phoe DD-M c10-23, Blau Phoea LJ-W b19-10): no encontré ninguna mención ni hallazgo.\n\n```json"
+  },
+  {
    "fecha": "2026-12-26",
    "hora": "06:03",
    "modo": "auto",

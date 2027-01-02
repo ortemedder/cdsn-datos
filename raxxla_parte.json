@@ -1,6 +1,43 @@
 {
  "partes": [
   {
+   "n": 3,
+   "fecha": "2027-01-02",
+   "t": 1798863279,
+   "desde": "2026-12-25",
+   "hasta": "2027-01-02",
+   "senal": "Frecuencias casi mudas esta semana. En el hilo del foro solo se oye el eco de una rareza estadística: seis sistemas de los Old Worlds con planetas de idéntica masa y radio. Los propios pilotos la atribuyen, con buenos argumentos, a un copia y pega de los desarrolladores. Persiste la petición de que Polaris explique en el juego por qué sigue sellado. No se ha detectado nada nuevo en los supuestos radios de la Rueda Oscura ni declaración alguna de Frontier.",
+   "abiertas": [
+    "Los seis sistemas con planetas gemelos en los Old Worlds: coincidencia de diseño o pista que aún nadie sabe leer.",
+    "Petición de que Polaris muestre un texto en el juego sobre su bloqueo de permiso, como ya ocurre con LFT 509."
+   ],
+   "cerradas": [
+    "Que los seis sistemas compartan casilla (boxel) queda descartado por geometría: están separados más de 10 años luz en dos ejes."
+   ],
+   "abiertas_url": [
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest",
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest"
+   ],
+   "cerradas_url": [
+    "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest"
+   ],
+   "nivel": 1,
+   "frase": "Si la Rueda no gira, la engrasamos nosotros. Y mientras tanto, se sigue buscando.",
+   "frecuencias": [
+    "Foro de Frontier",
+    "Reddit",
+    "Galnet",
+    "Noticias de Frontier"
+   ],
+   "nuevas": [],
+   "actualizadas": [
+    "Lo que se discute ahora en el foro de Frontier"
+   ],
+   "enlaces": {
+    "Lo que se discute ahora en el foro de Frontier": "https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest"
+   }
+  },
+  {
    "n": 2,
    "fecha": "2026-12-26",
    "t": 1798261429,

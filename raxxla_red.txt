@@ -14,8 +14,21 @@
 # amplía una ficha que ya existe, la actualiza: le añade sus enlaces y un «**Novedad del …:**», la sube arriba y
 # le pone «actualizado: fecha». Esas marcas se quitan solas en la búsqueda siguiente.
 
+20/12/2026 · Lo que se discute ahora en el foro de Frontier
+actualizado: 02/01/2027
+tipo: comunidad
+fuente: https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/post-10429793
+fuente: https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest
+El hilo «The Quest To Find Raxxla», abierto el 20 de julio de 2015, sigue vivo y pasa de las 1.900 páginas. Las líneas de trabajo de los últimos mensajes son estas:
+- **La imagen del Codex.** Se buscó una estación Coriolis u Orbis en órbita muy cerrada alrededor de una octava luna junto a una enana roja. Los propios buscadores concluyen que no es físicamente posible y que la imagen probablemente muestra una Orbis normal junto a un planeta.
+- **La Rueda Oscura de Shinrarta como tapadera.** La facción The Dark Wheel de Shinrarta Dezhra sería un señuelo y la «verdadera» Rueda Oscura, una red suelta de facciones.
+- **El brindis como mapa.** Leer «Por…» como «Hacia…», de modo que el brindis sería una ruta en varias etapas. Alguien propone el cuerpo **Ra 10 a** por el juego de palabras.
+- **Las novelas Sun Dragon y Tau Ceti Mission** como fuente de la metáfora de la «Princesa Astrophel».
+Casi todo es especulación sin verificar.
+**Novedad del 26/12/2026:** Los últimos mensajes del hilo no muestran fecha en la página, así que no puedo asegurar que sean de los últimos 8 días. Un forero señala seis sistemas cercanos, todos de las Old Worlds, con planetas de idéntica masa y radio; Gurney Slade sería la excepción. Otro lo atribuye a un simple copia-pega de definiciones planetarias, ya que no forman un hexágono. Otro apunta que rodean un sistema de ingenieros, pero se le replica que casi cualquier grupo de seis sistemas lo haría. Se discute si están en la misma «boxel» (la celda del mapa generado por procedimiento) y se concluye que no: están a más de 10 años luz de separación en dos ejes. Otro participante sostiene que cinco de los seis sistemas fueron colocados a mano en coordenadas concretas y que Gurney Slade podría ser procedural, de donde se habría copiado el planeta. Nadie presenta una prueba de conexión con Raxxla, así que es especulación. Aparte, un forero pide que Frontier ponga en Polaris un texto como el de LFT 509 («sistema bloqueado por la Pilots' Federation, no se emiten permisos»). Dice que un campo vacío invita a pensar que hay un modo secreto de conseguir el permiso. Añade que, según un ticket de soporte, Frontier le dijo que no hay diferencia. Por último, otro usuario defiende que las interpretaciones de la novela, por ejemplo las de un canal de episodios con música, siguen siendo teorías nuevas aunque otros digan que no hay nada nuevo.
+**Novedad del 02/01/2027:** En la última página del hilo que pude abrir (sin fechas visibles, así que no se puede asegurar que sea de estos 8 días) se comenta una coincidencia: seis sistemas cercanos, todos en los Old Worlds salvo Gurney Slade, tienen planetas con la misma masa y el mismo radio. Un usuario señala que rodean un sistema de ingeniero. Otro replica que cualquier grupo de seis sistemas con un ingeniero puede decir lo mismo. La explicación más defendida es un copia y pega de definiciones de planetas hecho a mano: cinco de los seis sistemas fueron colocados en coordenadas concretas, y Gurney Slade podría ser el procedural original del que se copió el planeta. Se propuso comprobar si comparten casilla (boxel) deshaciendo el ID de sistema. Otro jugador respondió que no hace falta: separados más de 10 años luz en dos de los tres ejes, no pueden estar en la misma casilla de tipo a-mass. Es especulación, sin relación demostrada con Raxxla. Otro jugador, que dice llevar semanas en la Norma Expanse junto al bloqueo del sector Dryman, vuelve a pedir que Polaris muestre en el juego un texto como el de LFT 509 («sistema bloqueado por la Federación de Pilotos, sin permisos»), para que nadie crea que hay un método secreto para obtener el permiso. Afirma que un ticket de soporte de Frontier decía que no hay diferencia. Por último, alguien defiende que las interpretaciones de las novelas, aunque no aporten nada concreto, siguen siendo teoría nueva, y otro responde que no hay nada nuevo.
+---
 26/12/2026 · La guía de los cazadores de Raxxla de CMDR Bluecrash
-nuevo: 26/12/2026
 tipo: comunidad
 fuente: https://docs.google.com/document/d/1JH1mY2wGinYDkCDI2WanCPsj-M9wstCnVk2DG5pAdWM/edit?usp=sharing
 «The Raxxla Hunter's Guide to the Galaxy (3308-Beyond)», versión 4.65, de **CMDR Bluecrash**, que se presenta como «Elder Zero» de un grupo llamado la **Orden de los Doce**. Nos la pasó el almirante en PDF. Es un documento vivo hecho en Google Docs: el PDF es sobre todo un índice con imágenes, y cada capítulo es otro documento enlazado. El autor pide que no se guarde copia porque lo va cambiando, así que aquí solo resumimos qué cubre.
@@ -31,23 +44,9 @@ Es material de la comunidad, con mucho humor interno y alguna pulla a otros grup
 - **Lenguaje de los Guardianes, obeliscos y Titanes del Maelstrom:** son trabajos de otros comandantes (Brettius Maximus, CGORE) sobre los Guardianes y los Thargoides. No hablan de Raxxla.
 ---
 26/12/2026 · El menú de 2015 con la «estación oscura»: la imagen estaba tomada en Sol
-nuevo: 26/12/2026
 tipo: comunidad
 fuente: https://alphapixeldev.com/celestial-vision-navigation-elite-dangerous-dark-wheel-station/
 Artículo de CMDR XenonOfArcticus (AlphaPixel), publicado en octubre de 2026 según la propia página. Retoma el vídeo del menú de Elite Dangerous: Horizons (diciembre de 2015 a abril de 2019), con un SRV sobre una luna oscura y una estación Orbis sin luces, que muchos tomaron por la Rueda Oscura. Con visión por ordenador y el catálogo Hipparcos, el autor identificó 39 estrellas y concluyó que el cielo del menú es el de Sol (el sistema de la Tierra), mirando hacia Lira y Cisne, reflejado y recortado. Su conclusión es que no hay mensaje oculto, solo dirección de arte, y que la pista queda cerrada como callejón sin salida. Señala que Frontier nunca comentó la estación. No aporta ninguna pista nueva sobre la Rueda Oscura ni sobre Raxxla.
----
-20/12/2026 · Lo que se discute ahora en el foro de Frontier
-actualizado: 26/12/2026
-tipo: comunidad
-fuente: https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/post-10429793
-fuente: https://forums.frontier.co.uk/threads/the-quest-to-find-raxxla.168253/latest
-El hilo «The Quest To Find Raxxla», abierto el 20 de julio de 2015, sigue vivo y pasa de las 1.900 páginas. Las líneas de trabajo de los últimos mensajes son estas:
-- **La imagen del Codex.** Se buscó una estación Coriolis u Orbis en órbita muy cerrada alrededor de una octava luna junto a una enana roja. Los propios buscadores concluyen que no es físicamente posible y que la imagen probablemente muestra una Orbis normal junto a un planeta.
-- **La Rueda Oscura de Shinrarta como tapadera.** La facción The Dark Wheel de Shinrarta Dezhra sería un señuelo y la «verdadera» Rueda Oscura, una red suelta de facciones.
-- **El brindis como mapa.** Leer «Por…» como «Hacia…», de modo que el brindis sería una ruta en varias etapas. Alguien propone el cuerpo **Ra 10 a** por el juego de palabras.
-- **Las novelas Sun Dragon y Tau Ceti Mission** como fuente de la metáfora de la «Princesa Astrophel».
-Casi todo es especulación sin verificar.
-**Novedad del 26/12/2026:** Los últimos mensajes del hilo no muestran fecha en la página, así que no puedo asegurar que sean de los últimos 8 días. Un forero señala seis sistemas cercanos, todos de las Old Worlds, con planetas de idéntica masa y radio; Gurney Slade sería la excepción. Otro lo atribuye a un simple copia-pega de definiciones planetarias, ya que no forman un hexágono. Otro apunta que rodean un sistema de ingenieros, pero se le replica que casi cualquier grupo de seis sistemas lo haría. Se discute si están en la misma «boxel» (la celda del mapa generado por procedimiento) y se concluye que no: están a más de 10 años luz de separación en dos ejes. Otro participante sostiene que cinco de los seis sistemas fueron colocados a mano en coordenadas concretas y que Gurney Slade podría ser procedural, de donde se habría copiado el planeta. Nadie presenta una prueba de conexión con Raxxla, así que es especulación. Aparte, un forero pide que Frontier ponga en Polaris un texto como el de LFT 509 («sistema bloqueado por la Pilots' Federation, no se emiten permisos»). Dice que un campo vacío invita a pensar que hay un modo secreto de conseguir el permiso. Añade que, según un ticket de soporte, Frontier le dijo que no hay diferencia. Por último, otro usuario defiende que las interpretaciones de la novela, por ejemplo las de un canal de episodios con música, siguen siendo teorías nuevas aunque otros digan que no hay nada nuevo.
 ---
 20/12/2026 · ¿Qué fue de la Rueda Oscura? Los jugadores piden una estación oculta
 tipo: comunidad

@@ -1,4 +1,4 @@
-V	1	1798867778	1798827076	1798913476
+V	1	1798868683	1798827076	1798913476
 N	1798835353	PM	Ndabangluya y Catun bajo presion, y HIP 37216 a un dia de ganar
 X	1798863279	Si la Rueda no gira, la engrasamos nosotros. Y mientras tanto, se sigue buscando.
 O	30	510
@@ -47,8 +47,8 @@ P	Hyades AC-K b9-6	5	0
 P	Col 285 VD-R c5-10	4	0
 P	Col 285 JZ-D b13-1	4	0
 P	Tascheter BQ-Y c18	4	0
-P	Parrot's Head PS-T b3-3	4	0
 P	Hyades DW-V c2-14	4	0
+P	Parrot's Head PS-T b3-3	4	0
 P	Col 285 DR-V d2-45	192	0
 P	Celticassag	26	0
 P	HIP 33282	14	0
@@ -176,7 +176,7 @@ S	Hyades RU-N b7-3	-29.3	-119.9	22.43	22.73		1798609163	1796992866	0	3889	-1	0,0
 S	Chothe	-15.8	-87.9	22.38	22.85		1798845979	1797799249	0	1531	-1	0,2,0,0,0,0,0,0,0	0	0	0	999						Expansion||	Order of Enblackenment:53.3;Caballeros de Sion:22.4;Chothe Confederation:8.3;United BD+47 1236 Indep:6.7;Ba Jonandja Republic Pa:5.3;Chothe Corporation:3.0;Mafia of Chothe:1.0	1759860250:2777;1759937163:2725;1790491175:2373;1790542026:2440;1797150583:2299;1797284041:2285;1797799249:2238
 S	Col 285 JZ-D b13-1	-232.9	-76.5	22.18	22.10	e	1798490050	0	0	-1	-1	0,0,0,0,0,1,0,0,0	0	0	0	999						|Expansion|	Alchemy Den:58.7;Caballeros de Sion:22.2;HIP 110094 Governance:12.0;HIP 110094 Camorra:7.1	1791149254:2190;1793459971:2170;1793475429:2210;1798490050:2218
 S	Col 285 DR-V d2-22	-268.8	-119.0	21.71	21.73	e	1797383649	1796615590	0	6652	-1	0,0,0,0,0,0,0,0,0	0	0	0	999						|Expansion|	Children of Raxxla:47.8;Caballeros de Sion:21.7;HR 6421 Progressive Par:21.3;HR 6421 Purple Partners:9.2	1792718943:2046;1793591789:2036;1795650748:2144;1795811689:2193;1796615590:2173;1797383649:2171
-S	Lyncis FG-Y d56	-27.1	-138.0	21.07	20.78		1798813151	1798813151	0	13862	-1	0,1,0,0,0,0,0,0,0	0	0	0	999						Expansion||	Sirius Special Forces:60.5;Caballeros de Sion:21.1;Kwaritreni Creative Ind:10.9;Family of Kwaritreni:7.5	1790970586:2090;1792254448:2078;1794132694:2078;1798813151:2107
+S	Lyncis FG-Y d56	-27.1	-138.0	21.07	20.78		1798813151	1798813151	0	13862	-1	0,1,0,0,0,0,0,0,0	0	0	0	999						Expansion||	Sirius Special Forces:60.5;Caballeros de Sion:21.1;Kwaritreni Creative Ind:10.9;Family of Kwaritreni:7.5	1790970586:2090;1792254448:2078;1798813151:2107
 S	Col 285 DY-F b12-0	-240.8	-95.2	20.88			1793556020	0	0	-1	-1	0,0,0,0,0,0,0,0,0	0	0	0	999						||Expansion	Canonn:53.0;Alchemy Den:22.5;Caballeros de Sion:20.9;Gang of Undalibaluf:3.6	1792537504:2088;1793556020:2088
 S	Hyades TK-M b8-3	-0.1	-95.6	20.70	20.82		1797916085	1797564710	0	3660	-1	0,0,0,0,0,0,0,0,0	0	0	0	999						Expansion||	Flotta Stellare:53.4;Caballeros de Sion:20.7;Revolutionary Furuhjelm:10.2;Flat Galaxy Society:8.3;Tastis Company:7.4	1790414133:1145;1790874344:1136;1790967962:1107;1791730281:2364;1794100820:2352;1794195547:2201;1797045592:2082;1797564710:2070
 S	Parrot's Head PS-T b3-5	60.3	979.0	20.46	20.56	e	1798511421	1798511421	0	21212	-1	0,0,0,0,2,0,0,0,0	0	0	0	999						|Expansion|	The Fatherhood:59.9;Caballeros de Sion:20.5;The Dukes of Mikunn:13.4;The Guild of Sefry:6.3	1786219995:2050;1795965967:2056;1798511421:2046

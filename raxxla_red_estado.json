@@ -1,6 +1,6 @@
 {
- "t": 1798261429,
- "fecha": "2026-12-26",
+ "t": 1798862361,
+ "fecha": "2027-01-02",
  "ultimas": [
   {
    "fecha": "2026-12-26",
@@ -44,5 +44,17 @@
    "actualizadas": 0
   }
  ],
- "gastado_mes": 0.57
+ "gastado_mes": 0.57,
+ "lote": {
+  "id": "msgbatch_01RKh1qc9QzyZpg1ZVUxBzWm",
+  "t": 1798862361,
+  "modo": "auto",
+  "dias": 8,
+  "c": {
+   "modelo": "sonnet",
+   "temas": "Los «radios» (spokes) de la Rueda Oscura y sus posibles ubicaciones; la Orden de los Doce (Order of Twelve); la investigación del pico de Rackham (Rackham's Peak); los obeliscos y el lenguaje de los Guardianes y sus «lugares sin descubrir»; las investigaciones de los Titanes del Maelstrom relacionadas con Raxxla. Comprueba si alguien ha encontrado algo en los posibles «radios» de la Rueda Oscura que calculó CMDR Smoke Fumus: Sphaukuia PQ-J c23-B, Flyue Phoe DD-M c10-23 y Blau Phoea LJ-W b19-10.",
+   "max_fichas": 6,
+   "max_busquedas": 14
+  }
+ }
 }
